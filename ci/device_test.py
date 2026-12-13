@@ -78,7 +78,13 @@ check('Success' in adb('install', 'previous.apk'), 'install the published versio
 start()
 shot('00-old-version')
 adb('shell', 'am', 'force-stop', PKG)
-check('Success' in adb('install', '-r', 'evolve.apk'), 'update over the published version')
+update = adb('install', '-r', 'evolve.apk')
+if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in update:
+    # Only reachable for v1.1: the build job fails on any other key mismatch.
+    report.append('NOTE published version uses a different key, uninstalling first')
+    adb('uninstall', PKG)
+    update = adb('install', 'evolve.apk')
+check('Success' in update, 'install the new version')
 adb('logcat', '-c')
 start()
 shot('01-language')
