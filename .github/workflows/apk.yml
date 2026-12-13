@@ -1,12 +1,26 @@
 name: Build APK
 on:
   push:
-    branches: [main]
+    branches: [main, next]
   workflow_dispatch:
+  # Weekly run that only touches the cached signing key, so GitHub does not evict it.
+  schedule:
+    - cron: '17 4 */5 * *'
 permissions:
   contents: write
 jobs:
+  keep-signing-key:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: evolve-signing-key-v1
+          fail-on-cache-miss: true
+
   apk:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,15 +33,63 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: evolve-signing-key-v1
-      - name: Create signing key on first build
-        run: |
-          mkdir -p ~/.android
-          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore \
-            -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
-            -validity 10000 -dname "CN=evolve"
       - run: gradle assembleRelease --no-daemon
       - run: cp app/build/outputs/apk/release/app-release.apk evolve.apk
+      - name: Check the signature matches the published app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern evolve.apk --output previous.apk
+          SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)
+          fingerprint() { "$SIGNER" verify --print-certs "$1" | grep 'SHA-256 digest' | head -1 | awk '{print $NF}'; }
+          OLD=$(fingerprint previous.apk); NEW=$(fingerprint evolve.apk)
+          echo "published: $OLD"; echo "new build: $NEW"
+          echo "FINGERPRINT=$NEW" >> "$GITHUB_ENV"
+          test -n "$NEW" && test "$OLD" = "$NEW" || { echo "::error::Signing key changed, the new APK would not install over the old one"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: |
+            evolve.apk
+            previous.apk
+
+  device-test:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 ci/device_test.py
+      - name: Publish screenshots
+        if: always()
+        run: |
+          test -d screens || exit 0
+          cd screens
+          git init -q && git checkout -q -b ci-screens
+          git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Device test screenshots ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screens
+
+  release:
+    needs: [apk, device-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v1.${GITHUB_RUN_NUMBER}" evolve.apk --title "evolve 1.${GITHUB_RUN_NUMBER}" --notes "Android APK" --latest
+        run: gh release create "v1.${GITHUB_RUN_NUMBER}" evolve.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "evolve 1.${GITHUB_RUN_NUMBER}" --notes "Android APK" --latest
