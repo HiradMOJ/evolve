@@ -80,6 +80,15 @@ class Page:
         self.n = 0
 
     def js(self, expression):
+        try:
+            return self.evaluate(expression)
+        except websocket.WebSocketTimeoutException:
+            # A software emulator can stall for a long time. Say so, reconnect once and ask again.
+            note('NOTE the emulator did not answer for 60s, reconnecting')
+            self.__init__()
+            return self.evaluate(expression)
+
+    def evaluate(self, expression):
         self.n += 1
         self.ws.send(json.dumps({'id': self.n, 'method': 'Runtime.evaluate',
                                  'params': {'expression': expression, 'returnByValue': True, 'awaitPromise': True}}))
@@ -144,10 +153,20 @@ if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in update:
 check('Success' in update, 'install the new release')
 time.sleep(15)
 # The file people install: several cold starts, and it has to stay on screen every time.
-for attempt in range(1, 5):
+def open_release():
     adb('shell', 'am', 'force-stop', PKG)
     note(' '.join(adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/.MainActivity').split()))
     time.sleep(20)
+
+
+for attempt in range(1, 6):
+    open_release()
+    info = adb('shell', 'dumpsys', 'activity', 'exit-info', PKG)
+    latest = next((b for b in info.split('ApplicationExitInfo')[1:] if f'process={PKG} ' in b), '')
+    if PKG not in foreground() and 'DEPENDENCY DIED' in latest and 'com.google.android.gms' in latest:
+        # Android closes apps when Google Play services restarts, which a fresh emulator does.
+        note('NOTE Android closed the app because Google Play services restarted; starting again')
+        open_release()
     if not check(PKG in foreground() and adb('shell', 'pidof', PKG).strip() != '',
                  f'release app is still on screen after start {attempt}'):
         note('foreground: ' + foreground().strip())
