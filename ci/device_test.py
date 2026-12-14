@@ -22,6 +22,7 @@ def check(ok, text):
 
 
 def shot(name):
+    time.sleep(1)
     with open(f'{OUT}/{name}.png', 'wb') as f:
         f.write(adb('exec-out', 'screencap', '-p', binary=True))
 
@@ -53,8 +54,13 @@ def find(pattern=None, cls=None):
     return None
 
 
-def tap(pattern=None, cls=None, wait=2.5):
-    n = find(pattern, cls)
+def tap(pattern=None, cls=None, wait=3):
+    n = None
+    for _ in range(5):
+        n = find(pattern, cls)
+        if n is not None:
+            break
+        time.sleep(3)
     if n is None:
         check(False, f'could not find {pattern or cls} on screen')
         return False
@@ -86,6 +92,9 @@ if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in update:
     update = adb('install', 'evolve.apk')
 check('Success' in update, 'install the new version')
 adb('logcat', '-c')
+# Stream the log to a file from the start, so it survives even if the emulator stops answering.
+logfile = open(f'{OUT}/logcat.txt', 'w')
+logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime', 'ActivityManager'], stdout=logfile)
 start()
 shot('01-language')
 
@@ -101,6 +110,11 @@ if web is not None:
     report.append(f'web view bounds {web.get("bounds")} screen {w}x{h}')
     check((x1, y1, x2, y2) == (0, 0, w, h), 'app covers the whole screen')
 
+# The emulator draws in software; with system animations off the app uses its reduced-motion mode.
+for scale in ('animator_duration_scale', 'transition_animation_scale', 'window_animation_scale'):
+    adb('shell', 'settings', 'put', 'global', scale, '0')
+adb('shell', 'am', 'force-stop', PKG)
+start()
 tap(r'^English')
 shot('02-onboarding')
 if tap(cls='EditText'):
@@ -143,7 +157,10 @@ if tap(r'^(○ )?Start mission$', wait=3):
     shot('12-after-restart')
     check(find(r'Resume') is not None, 'paused mission survives closing the app')
 
-log = adb('logcat', '-d')
+time.sleep(2)
+logger.terminate()
+logfile.close()
+log = open(f'{OUT}/logcat.txt', errors='replace').read()
 errors = [l for l in log.splitlines()
           if ('CONSOLE' in l and re.search(r'Error|Uncaught', l)) or ('FATAL EXCEPTION' in l)]
 check(not errors, 'no crash and no script error')

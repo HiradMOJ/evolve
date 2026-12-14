@@ -225,6 +225,9 @@ nav{background:#1d1850f5}
 .hero>.pt{position:absolute;inset:0}
 .pt img.fl{will-change:transform;animation-delay:calc(var(--t,0s)*-1)}
 .pt img.fl.f2{animation-duration:11s}
+/* small avatars stay still, and nothing drifts behind an open sheet: less work for the phone */
+.ava .pt img.fl{animation:none;will-change:auto}
+body:has(#layer>*) #app .pt img.fl,body:has(#focus>*) #app .pt img.fl{animation-play-state:paused}
 button,.ghost,.btn,.card,.ms,.cat{transition:transform .28s var(--spring),opacity .2s,box-shadow .25s}
 button:active:not(:disabled),a.ghost:active{transform:scale(.955);transition-duration:.09s}
 .ms:active,.cat:active{transform:scale(.97)}
