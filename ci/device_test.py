@@ -57,21 +57,25 @@ class Page:
     """Talks to the WebView of the debuggable build."""
 
     def __init__(self):
-        sock = None
-        for _ in range(20):
-            found = re.findall(r'@(webview_devtools_remote_\d+)', adb('shell', 'cat', '/proc/net/unix'))
-            if found:
-                sock = found[-1]
+        url, problem, pid = None, 'app is not running', ''
+        for _ in range(30):
+            pid = adb('shell', 'pidof', PKG).strip()
+            if pid:
+                adb('forward', 'tcp:9222', f'localabstract:webview_devtools_remote_{pid.split()[0]}')
+                try:
+                    with urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10) as reply:
+                        pages = json.load(reply)
+                    url = next((p.get('webSocketDebuggerUrl') for p in pages if 'appassets' in p.get('url', '')), None)
+                    problem = f'pages: {pages}'
+                except Exception as error:
+                    problem = repr(error)
+            if url:
                 break
-            time.sleep(2)
-        adb('forward', 'tcp:9222', f'localabstract:{sock}')
-        for _ in range(20):
-            try:
-                pages = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
-                url = next(p['webSocketDebuggerUrl'] for p in pages if 'appassets' in p.get('url', ''))
-                break
-            except Exception:
-                time.sleep(2)
+            time.sleep(3)
+        if not url:
+            sockets = [l.split()[-1] for l in adb('shell', 'cat', '/proc/net/unix').splitlines() if 'devtools' in l]
+            check(False, f'cannot read the page. pid={pid} sockets={sockets} {problem}')
+            raise SystemExit(1)
         self.ws = websocket.create_connection(url, timeout=60, suppress_origin=True)
         self.n = 0
 
@@ -140,11 +144,15 @@ check('Success' in update, 'install the new release')
 start(20)
 shot('01-release-first-screen', 8)
 check(PKG in foreground(), 'release app is running')
-frame = adb('shell', 'dumpsys', 'window', 'windows')
-block = frame.split(f'{PKG}/{PKG}.MainActivity')[-1][:3000]
 size = re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]
 note(f'screen {size[0]}x{size[1]}')
-check(f'[0,0][{size[0]},{size[1]}]' in block, 'release window covers the whole screen')
+for _ in range(5):
+    adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')
+    web = re.findall(r'class="android.webkit.WebView"[^>]*?bounds="([^"]+)"', adb('shell', 'cat', '/sdcard/ui.xml'))
+    if web:
+        break
+    time.sleep(3)
+check(bool(web) and web[0] == f'[0,0][{size[0]},{size[1]}]', f'release app covers the whole screen {web[:1]}')
 adb('uninstall', PKG)
 
 # --- part 2: same code, debuggable ---
