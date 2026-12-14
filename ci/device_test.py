@@ -135,6 +135,16 @@ def close_keyboard():
         time.sleep(2)
 
 
+def crashed(kind, error, trace):
+    # Record whether the emulator is still there, so the workflow knows if a second run makes sense.
+    state = adb('get-state').strip()
+    note('NOTE test stopped: ' + repr(error)[:200])
+    if state != 'device':
+        note(f"NOTE device 'emulator-5554' not found ({state[:100]})")
+    sys.__excepthook__(kind, error, trace)
+
+
+sys.excepthook = crashed
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
 # A slow emulator shows "Pixel Launcher isn't responding" on top of the app and swallows every tap.
 # Crashes of our own app are still caught: they are read from logcat.
