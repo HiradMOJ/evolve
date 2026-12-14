@@ -1,6 +1,10 @@
-"""Install the published APK, update it with the new one and click through it on an emulator."""
-import os, re, subprocess, sys, time
-import xml.etree.ElementTree as ET
+"""Emulator test.
+
+1. Installs the published APK, then the new release APK: full screen and keyboard checks.
+2. Installs a debuggable build of the same code, taps through it and reads the page state.
+"""
+import json, os, re, subprocess, sys, time, urllib.request
+import websocket
 
 PKG = 'com.hiradmoj.evolve'
 OUT = 'screens'
@@ -10,161 +14,225 @@ failed = []
 
 
 def adb(*args, binary=False):
-    r = subprocess.run(['adb', *args], capture_output=True, timeout=120)
+    r = subprocess.run(['adb', *args], capture_output=True, timeout=180)
     return r.stdout if binary else (r.stdout + r.stderr).decode('utf-8', 'replace')
 
 
+def note(text):
+    report.append(text)
+    print(text, flush=True)
+    with open(f'{OUT}/report.txt', 'w') as f:
+        f.write('\n'.join(report) + '\n')
+
+
 def check(ok, text):
-    report.append(('PASS ' if ok else 'FAIL ') + text)
-    print(report[-1], flush=True)
+    note(('PASS ' if ok else 'FAIL ') + text)
     if not ok:
         failed.append(text)
+    return ok
 
 
-def shot(name):
-    time.sleep(1)
+def shot(name, settle=4):
+    time.sleep(settle)
     with open(f'{OUT}/{name}.png', 'wb') as f:
         f.write(adb('exec-out', 'screencap', '-p', binary=True))
 
 
-def nodes():
-    for _ in range(4):
-        adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')
-        xml = adb('shell', 'cat', '/sdcard/ui.xml')
-        try:
-            found = list(ET.fromstring(xml[xml.index('<?xml'):]).iter('node'))
-            if found:
-                return found
-        except (ValueError, ET.ParseError):
-            pass
-        time.sleep(2)
-    return []
-
-
-def centre(node):
-    x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
-    return (x1 + x2) // 2, (y1 + y2) // 2
-
-
-def find(pattern=None, cls=None):
-    for n in nodes():
-        label = (n.get('text') or '') + ' ' + (n.get('content-desc') or '')
-        if (pattern is None or re.search(pattern, label)) and (cls is None or cls in n.get('class', '')):
-            return n
-    return None
-
-
-def tap(pattern=None, cls=None, wait=3):
-    n = None
-    for _ in range(5):
-        n = find(pattern, cls)
-        if n is not None:
-            break
-        time.sleep(3)
-    if n is None:
-        check(False, f'could not find {pattern or cls} on screen')
-        return False
-    x, y = centre(n)
-    adb('shell', 'input', 'tap', str(x), str(y))
-    time.sleep(wait)
-    return True
-
-
-def start():
+def start(wait=10):
     adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity')
-    time.sleep(9)
+    time.sleep(wait)
+
+
+def foreground():
+    out = adb('shell', 'dumpsys', 'activity', 'activities')
+    lines = [l for l in out.splitlines() if 'ResumedActivity' in l]
+    return lines[0] if lines else ''
 
 
 def keyboard_shown():
     return 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method')
 
 
+class Page:
+    """Talks to the WebView of the debuggable build."""
+
+    def __init__(self):
+        sock = None
+        for _ in range(20):
+            found = re.findall(r'@(webview_devtools_remote_\d+)', adb('shell', 'cat', '/proc/net/unix'))
+            if found:
+                sock = found[-1]
+                break
+            time.sleep(2)
+        adb('forward', 'tcp:9222', f'localabstract:{sock}')
+        for _ in range(20):
+            try:
+                pages = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
+                url = next(p['webSocketDebuggerUrl'] for p in pages if 'appassets' in p.get('url', ''))
+                break
+            except Exception:
+                time.sleep(2)
+        self.ws = websocket.create_connection(url, timeout=60, suppress_origin=True)
+        self.n = 0
+
+    def js(self, expression):
+        self.n += 1
+        self.ws.send(json.dumps({'id': self.n, 'method': 'Runtime.evaluate',
+                                 'params': {'expression': expression, 'returnByValue': True, 'awaitPromise': True}}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get('id') == self.n:
+                return msg['result']['result'].get('value')
+
+    def wait(self, expression, timeout=40):
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            if self.js(f'!!({expression})'):
+                return True
+            time.sleep(0.5)
+        return False
+
+    def tap(self, selector):
+        """A real touch on the screen at the middle of the element."""
+        if not self.wait(f"document.querySelector('{selector}')"):
+            return check(False, f'element {selector} is missing')
+        self.js(f"document.querySelector('{selector}').scrollIntoView({{block:'nearest'}})")
+        time.sleep(1.5)
+        x, y = self.js(f"(()=>{{const r=document.querySelector('{selector}').getBoundingClientRect();"
+                       "return [(r.x+r.width/2)*devicePixelRatio,(r.y+r.height/2)*devicePixelRatio]})()")
+        adb('shell', 'input', 'tap', str(int(x)), str(int(y)))
+        time.sleep(1)
+        return True
+
+
+def type_text(page, selector, text):
+    page.tap(selector)
+    time.sleep(2)
+    up = keyboard_shown()
+    adb('shell', 'input', 'text', text)
+    time.sleep(2)
+    visible = page.js(f"(()=>{{const r=document.querySelector('{selector}').getBoundingClientRect();"
+                      "return r.top>=0&&r.bottom<=innerHeight})()")
+    return up, visible
+
+
+def close_keyboard():
+    if keyboard_shown():
+        adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+        time.sleep(2)
+
+
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
+adb('logcat', '-c')
+logfile = open(f'{OUT}/logcat.txt', 'w')
+logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime'], stdout=logfile)
+
+# --- part 1: the file people download ---
 check('Success' in adb('install', 'previous.apk'), 'install the published version')
 start()
-shot('00-old-version')
-adb('shell', 'am', 'force-stop', PKG)
 update = adb('install', '-r', 'evolve.apk')
 if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in update:
     # Only reachable for v1.1: the build job fails on any other key mismatch.
-    report.append('NOTE published version uses a different key, uninstalling first')
+    note('NOTE published version uses a different key, uninstalling first')
     adb('uninstall', PKG)
     update = adb('install', 'evolve.apk')
-check('Success' in update, 'install the new version')
-adb('logcat', '-c')
-# Stream the log to a file from the start, so it survives even if the emulator stops answering.
-logfile = open(f'{OUT}/logcat.txt', 'w')
-logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime', 'ActivityManager'], stdout=logfile)
-start()
-shot('01-language')
+check('Success' in update, 'install the new release')
+start(20)
+shot('01-release-first-screen', 8)
+check(PKG in foreground(), 'release app is running')
+frame = adb('shell', 'dumpsys', 'window', 'windows')
+block = frame.split(f'{PKG}/{PKG}.MainActivity')[-1][:3000]
+size = re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]
+note(f'screen {size[0]}x{size[1]}')
+check(f'[0,0][{size[0]},{size[1]}]' in block, 'release window covers the whole screen')
+adb('uninstall', PKG)
 
-size = adb('shell', 'wm', 'size')
-window = adb('shell', 'dumpsys', 'window', 'windows')
-bars = adb('shell', 'dumpsys', 'window')
-report.append(size.strip())
-web = find(cls='WebView')
-check(web is not None, 'web view is on screen')
-if web is not None:
-    w, h = map(int, re.findall(r'(\d+)x(\d+)', size)[-1])
-    x1, y1, x2, y2 = map(int, re.findall(r'\d+', web.get('bounds')))
-    report.append(f'web view bounds {web.get("bounds")} screen {w}x{h}')
-    check((x1, y1, x2, y2) == (0, 0, w, h), 'app covers the whole screen')
-
-# The emulator draws in software; with system animations off the app uses its reduced-motion mode.
-for scale in ('animator_duration_scale', 'transition_animation_scale', 'window_animation_scale'):
-    adb('shell', 'settings', 'put', 'global', scale, '0')
-adb('shell', 'am', 'force-stop', PKG)
-start()
-tap(r'^English')
+# --- part 2: same code, debuggable ---
+check('Success' in adb('install', 'test-build.apk'), 'install the test build')
+start(20)
+page = Page()
+check(page.wait("document.querySelector('.langs')"), 'language screen loads')
+check(page.js('innerHeight*devicePixelRatio') >= int(size[1]) - 3, 'page is as tall as the screen')
+page.tap('.langs [data-v=fa]')
+check(page.wait("S.lang==='fa'&&document.querySelector('#on')"), 'Persian selected by touch')
+check(page.js("document.fonts.check('16px Estedad','سلام')"), 'Persian font loaded')
 shot('02-onboarding')
-if tap(cls='EditText'):
-    check(keyboard_shown(), 'keyboard opens')
-    adb('shell', 'input', 'text', 'User')
-    time.sleep(1)
-    shot('03-keyboard')
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-    time.sleep(2)
-tap(r'Start playing', wait=4)
-shot('04-home')
-if tap(r'New mission'):
-    shot('05-pick')
-    if tap(r'Workout'):
-        shot('06-add')
-        if tap(cls='EditText'):
-            adb('shell', 'input', 'text', 'walk')
-            time.sleep(1)
-            shot('07-add-keyboard')
-            adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-            time.sleep(2)
-        adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300')
-        time.sleep(2)
-        tap(r'^Save')
-        shot('08-saved')
-        adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-        time.sleep(2)
-        shot('09-after-back')
-        check(PKG in adb('shell', 'dumpsys', 'activity', 'activities').split('ResumedActivity')[-1].split('\n')[0],
-              'back closes the sheet and stays in the app')
-if tap(r'^(○ )?Start mission$', wait=3):
-    shot('10-focus')
-    finish = find(r'I did it')
-    check(finish is not None and finish.get('enabled') == 'false', 'finish is locked while time runs')
-    tap(r'Pause')
-    shot('11-paused')
-    check(find(r'Resume') is not None, 'pause switches to resume')
-    adb('shell', 'am', 'force-stop', PKG)
-    start()
-    shot('12-after-restart')
-    check(find(r'Resume') is not None, 'paused mission survives closing the app')
+up, visible = type_text(page, '#on', 'User')
+check(up, 'keyboard opens')
+check(visible, 'name field stays above the keyboard')
+shot('03-keyboard', 2)
+close_keyboard()
 
-time.sleep(2)
+page.tap('#pp + span')
+time.sleep(5)
+check(PKG not in foreground(), 'photo picker opens')
+shot('04-photo-picker', 1)
+adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+time.sleep(4)
+check(PKG in foreground(), 'back from the photo picker returns to the app')
+# The picker itself has no photos on an emulator, so hand the cropper one directly.
+page.js("(()=>{const c=document.createElement('canvas');c.width=900;c.height=600;const g=c.getContext('2d');"
+        "g.fillStyle='#c33';g.fillRect(0,0,900,600);g.fillStyle='#3c6';g.fillRect(550,100,220,220);"
+        "c.toBlob(b=>cropPhoto(b).then(v=>{window.cropped=v}))})()")
+check(page.wait("document.querySelector('#crop img')"), 'cropper opens')
+shot('05-crop')
+before = page.js("document.querySelector('#crop img').style.transform")
+adb('shell', 'input', 'swipe', '700', '1100', '350', '1100', '600')
+time.sleep(3)
+check(page.js("document.querySelector('#crop img').style.transform") != before, 'photo can be dragged with a finger')
+page.tap('#crop [data-x=yes]')
+check(page.wait("window.cropped&&!document.querySelector('#crop')"), 'cropper confirms')
+
+page.tap('#of .btn')
+check(page.wait("S.name==='User'&&document.querySelector('.hero')"), 'home opens')
+shot('06-home')
+page.tap('.hero .plus')
+page.tap('.sheet [data-v=sport]')
+check(page.wait("document.querySelector('#ap')&&document.querySelector('#ap').value"), 'a place is suggested')
+up, visible = type_text(page, '#at', 'walk')
+check(up and visible, 'mission name stays above the keyboard')
+shot('07-add-keyboard', 2)
+close_keyboard()
+page.js("document.querySelector('#am').value=1")
+t0 = time.time()
+page.tap('#af .btn')
+check(page.wait('S.missions.length===1'), 'mission saved by touch')
+note(f'save took {time.time() - t0:.1f}s on the emulator, including the tap')
+shot('08-saved')
+adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+check(page.wait('!layerOpen()'), 'back closes the sheet')
+check(PKG in foreground(), 'back keeps the app open')
+page.tap('.ms .ck')
+check(page.wait("S.active&&document.querySelector('#fin')"), 'mission starts')
+check(page.js("document.querySelector('#fin').disabled"), 'finish is locked while time runs')
+shot('09-focus')
+page.tap('#pz')
+check(page.wait('S.active&&!S.active.start'), 'pause works')
+left = page.js("document.querySelector('#clock').textContent")
+shot('10-paused')
+adb('shell', 'am', 'force-stop', PKG)
+start(15)
+page = Page()
+check(page.wait("document.querySelector('#clock')"), 'paused mission is back after closing the app')
+check(page.js("document.querySelector('#clock').textContent") == left, f'paused time did not move ({left})')
+page.tap('#pz')
+check(page.wait("!document.querySelector('#fin').disabled", 120), 'finish unlocks when the time is done')
+shot('11-time-done', 2)
+page.tap('#fin')
+check(page.wait('S.xp>0&&!S.active'), 'mission finished and XP given')
+shot('12-passed')
+page.tap('[data-a=go]')
+for tab in ('missions', 'stats', 'profile', 'home'):
+    page.tap(f'nav [data-v={tab}]')
+    check(page.wait(f"tab==='{tab}'"), f'{tab} tab opens')
+    shot(f'13-{tab}', 3)
+
 logger.terminate()
 logfile.close()
 log = open(f'{OUT}/logcat.txt', errors='replace').read()
 errors = [l for l in log.splitlines()
-          if ('CONSOLE' in l and re.search(r'Error|Uncaught', l)) or ('FATAL EXCEPTION' in l)]
-check(not errors, 'no crash and no script error')
-report.extend(errors[:30])
-with open(f'{OUT}/report.txt', 'w') as f:
-    f.write('\n'.join(report) + '\n')
+          if ('CONSOLE' in l and re.search(r'Error|Uncaught', l)) or f'Process: {PKG}' in l]
+check(not errors, 'no app crash and no script error')
+for line in errors[:20]:
+    note(line)
 sys.exit(1 if failed else 0)

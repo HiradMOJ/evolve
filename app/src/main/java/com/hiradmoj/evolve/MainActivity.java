@@ -3,6 +3,7 @@ package com.hiradmoj.evolve;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -43,6 +44,10 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         setUpWindow();
 
+        // Test builds only: lets the automated device test read the page. Release builds are not debuggable.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
         web = new WebView(this);
         web.setBackgroundColor(BACKGROUND);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -185,8 +190,9 @@ public class MainActivity extends Activity {
         if (web == null) return;
         float density = getResources().getDisplayMetrics().density;
         web.evaluateJavascript(String.format(Locale.US,
-                "document.documentElement.style.setProperty('--sat','%.1fpx');"
-                        + "document.documentElement.style.setProperty('--sab','%.1fpx');",
+                // The first insets can arrive before the page exists.
+                "(function(d){if(d){d.style.setProperty('--sat','%.1fpx');"
+                        + "d.style.setProperty('--sab','%.1fpx');}})(document.documentElement)",
                 insetTop / density, insetBottom / density), null);
     }
 
