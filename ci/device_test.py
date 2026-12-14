@@ -129,7 +129,8 @@ def close_keyboard():
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
 adb('logcat', '-c')
 logfile = open(f'{OUT}/logcat.txt', 'w')
-logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime'], stdout=logfile)
+logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime', 'ActivityManager',
+                           'ActivityTaskManager', 'libc', 'DEBUG'], stdout=logfile)
 
 # --- part 1: the file people download ---
 check('Success' in adb('install', 'previous.apk'), 'install the published version')
@@ -141,9 +142,17 @@ if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in update:
     adb('uninstall', PKG)
     update = adb('install', 'evolve.apk')
 check('Success' in update, 'install the new release')
-start(20)
-shot('01-release-first-screen', 8)
-check(PKG in foreground(), 'release app is running')
+time.sleep(15)
+# The file people install: several cold starts, and it has to stay on screen every time.
+for attempt in range(1, 5):
+    adb('shell', 'am', 'force-stop', PKG)
+    note(' '.join(adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/.MainActivity').split()))
+    time.sleep(20)
+    if not check(PKG in foreground() and adb('shell', 'pidof', PKG).strip() != '',
+                 f'release app is still on screen after start {attempt}'):
+        note('foreground: ' + foreground().strip())
+        note(adb('shell', 'dumpsys', 'activity', 'exit-info', PKG)[:2500])
+    shot(f'01-release-start-{attempt}', 1)
 size = re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]
 note(f'screen {size[0]}x{size[1]}')
 for _ in range(5):
