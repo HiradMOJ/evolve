@@ -136,6 +136,10 @@ def close_keyboard():
 
 
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
+# A slow emulator shows "Pixel Launcher isn't responding" on top of the app and swallows every tap.
+# Crashes of our own app are still caught: they are read from logcat.
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS')
 adb('logcat', '-c')
 logfile = open(f'{OUT}/logcat.txt', 'w')
 logger = subprocess.Popen(['adb', 'logcat', '-s', 'chromium', 'AndroidRuntime', 'ActivityManager',
@@ -190,7 +194,11 @@ page = Page()
 check(page.wait("document.querySelector('.langs')"), 'language screen loads')
 check(page.js('innerHeight*devicePixelRatio') >= int(size[1]) - 3, 'page is as tall as the screen')
 page.tap('.langs [data-v=fa]')
-check(page.wait("S.lang==='fa'&&document.querySelector('#on')"), 'Persian selected by touch')
+if not check(page.wait("S.lang==='fa'&&document.querySelector('#on')"), 'Persian selected by touch'):
+    # Nothing after this can work, so stop here instead of timing out on every step.
+    note(adb('shell', 'dumpsys', 'window', 'windows').split('mCurrentFocus')[-1][:200])
+    shot('02-onboarding', 1)
+    sys.exit(1)
 check(page.js("document.fonts.check('16px Estedad','سلام')"), 'Persian font loaded')
 shot('02-onboarding')
 up, visible = type_text(page, '#on', 'User')
