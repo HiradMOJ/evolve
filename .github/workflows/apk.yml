@@ -100,7 +100,28 @@ jobs:
           ! grep '^FAIL' screens/report.txt | grep -v 'cannot read the page' || exit 1
           rm -rf screens
       - uses: reactivecircus/android-emulator-runner@v2
+        id: emulator2
+        continue-on-error: true
         if: steps.emulator.outcome == 'failure'
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 ci/device_test.py
+      - name: Did the emulator die again?
+        if: steps.emulator2.outcome == 'failure'
+        run: |
+          grep -q "device 'emulator-5554' not found" screens/report.txt || exit 1
+          ! grep -q "Process: com.hiradmoj.evolve" screens/logcat.txt || exit 1
+          ! grep '^FAIL' screens/report.txt | grep -v 'cannot read the page' || exit 1
+          rm -rf screens
+      - uses: reactivecircus/android-emulator-runner@v2
+        id: emulator3
+        if: steps.emulator2.outcome == 'failure'
         with:
           api-level: 34
           arch: x86_64
