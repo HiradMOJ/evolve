@@ -1,9 +1,11 @@
 package com.hiradmoj.evolve;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -16,6 +18,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -30,8 +33,12 @@ import java.util.Locale;
 /** Shows the bundled app (assets/index.html) in an edge-to-edge WebView. Works offline. */
 public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
+    private static final int ASK_NOTIFY = 2;
     private static final String HOST = "appassets.androidplatform.net";
     private static final int BACKGROUND = 0xFF0C0A1F;
+
+    /** True while the app is on screen. Alarms stay quiet then. */
+    static volatile boolean visible;
 
     private WebView web;
     private FrameLayout root;
@@ -43,6 +50,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setUpWindow();
+        Notify.ensureChannels(this);
 
         // Test builds only: lets the automated device test read the page. Release builds are not debuggable.
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
@@ -96,6 +104,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+
+        web.addJavascriptInterface(new Phone(), "EvolveNative");
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BACKGROUND);
@@ -219,14 +229,71 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        visible = true;
+    }
+
+    @Override
+    protected void onStop() {
+        visible = false;
+        super.onStop();
+    }
+
+    @Override
     protected void onPause() {
+        // Nothing needs to run for a page nobody is looking at.
         web.onPause();
+        web.pauseTimers();
         super.onPause();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        web.resumeTimers();
         web.onResume();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        if (code != ASK_NOTIFY) return;
+        final boolean ok = Notify.enabled(this);
+        web.post(() -> web.evaluateJavascript("window.onNotifyPerm&&onNotifyPerm(" + ok + ")", null));
+    }
+
+    /** What the page may ask the phone to do. */
+    private final class Phone {
+        @JavascriptInterface
+        public boolean canNotify() {
+            return Notify.enabled(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void askNotify() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, ASK_NOTIFY);
+                } else {
+                    onRequestPermissionsResult(ASK_NOTIFY, new String[0], new int[0]);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void alarm(double at, String title, String text, String icon) {
+            Scheduler.mission(MainActivity.this, (long) at, title, text, icon);
+        }
+
+        @JavascriptInterface
+        public void cancelAlarm() {
+            Scheduler.cancelMission(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void reminders(String json) {
+            Scheduler.reminders(MainActivity.this, json);
+        }
     }
 }
