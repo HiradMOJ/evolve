@@ -199,6 +199,8 @@ adb('uninstall', PKG)
 
 # --- part 2: same code, debuggable ---
 check('Success' in adb('install', 'test-build.apk'), 'install the test build')
+# Android 13+ would show its permission dialog on the first mission and cover the page for the tap-driven test below.
+adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS')
 start(20)
 page = Page()
 check(page.wait("document.querySelector('.langs')"), 'language screen loads')
