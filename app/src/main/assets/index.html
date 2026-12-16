@@ -1167,7 +1167,7 @@ function avatarPng(id){
  if(AVC.has(id))return AVC.get(id);
  const p=new Promise(res=>{try{
   const s=portraitSVG(id,0).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" '),img=new Image();
-  img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.beginPath();x.arc(64,64,64,0,6.2832);x.clip();x.drawImage(img,10,8,180,180,0,0,128,128);res(c.toDataURL('image/png').split(',')[1])}catch(e){res('')}};
+  img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d',{willReadFrequently:true});x.beginPath();x.arc(64,64,64,0,6.2832);x.clip();x.drawImage(img,10,8,180,180,0,0,128,128);res(c.toDataURL('image/png').split(',')[1])}catch(e){res('')}};
   img.onerror=()=>res('');img.src=uri(s);
  }catch(e){res('')}});
  AVC.set(id,p);return p;
