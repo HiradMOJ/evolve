@@ -223,8 +223,40 @@ page.tap('#pp + span')
 time.sleep(5)
 check(PKG not in foreground(), 'photo picker opens')
 shot('04-photo-picker', 1)
-adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-time.sleep(4)
+def try_pick():
+    """Choose a real picture in the system picker. Informational: pickers differ between Android builds."""
+    import zlib, struct
+    def chunk(k, b):
+        return struct.pack('>I', len(b)) + k + b + struct.pack('>I', zlib.crc32(k + b) & 0xffffffff)
+    rows = b''.join(b'\x00' + bytes([200, 60, 60] * 64) for _ in range(64))
+    png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 64, 64, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(rows)) + chunk(b'IEND', b'')
+    open('pick.png', 'wb').write(png)
+    adb('push', 'pick.png', '/sdcard/Pictures/evolve_pick.png')
+    adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', 'file:///sdcard/Pictures/evolve_pick.png')
+    time.sleep(4)
+    adb('shell', 'uiautomator', 'dump', '/sdcard/p.xml')
+    xml = adb('shell', 'cat', '/sdcard/p.xml')
+    hits = re.findall(r'(?:content-desc="(?:Photo|Image)[^"]*"|resource-id="[^"]*(?:thumbnail|icon_thumb)[^"]*")[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+    if not hits:
+        return False
+    x1, y1, x2, y2 = map(int, hits[0])
+    adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+    time.sleep(5)
+    return PKG in foreground() and page.wait("document.querySelector('#crop img')", 20)
+
+try:
+    picked = try_pick()
+except Exception as e:
+    picked = False
+    note(f'picker attempt error: {e!r}')
+if picked:
+    check(True, 'a picture chosen in the system picker reaches the cropper')
+    page.tap('#crop [data-x=no]')
+    page.wait("!document.querySelector('#crop')")
+else:
+    note('could not choose a picture in this emulator picker; the cropper itself is tested below')
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    time.sleep(4)
 check(PKG in foreground(), 'back from the photo picker returns to the app')
 # The picker itself has no photos on an emulator, so hand the cropper one directly.
 page.js("(()=>{const c=document.createElement('canvas');c.width=900;c.height=600;const g=c.getContext('2d');"

@@ -139,6 +139,7 @@ public class MainActivity extends Activity {
             }
         }
         params.preferredDisplayModeId = best.getModeId();
+        params.preferredRefreshRate = best.getRefreshRate();
         window.setAttributes(params);
     }
 
@@ -251,6 +252,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        setUpWindow();
         web.resumeTimers();
         web.onResume();
     }
