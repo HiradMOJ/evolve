@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
     private static final int ASK_NOTIFY = 2;
     private static final String HOST = "appassets.androidplatform.net";
-    private static final int BACKGROUND = 0xFF0C0A1F;
+    private static final int BACKGROUND = 0xFF0F0F14;
 
     /** True while the app is on screen. Alarms stay quiet then. */
     static volatile boolean visible;

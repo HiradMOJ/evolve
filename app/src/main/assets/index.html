@@ -470,6 +470,175 @@ label.agree input{margin-top:3px;flex:none}
 
 .hero .brand h1.logo{display:flex;align-items:center;gap:10px}.lmk{flex:none;filter:drop-shadow(0 4px 10px #4f86ff55)}h1.logo.pop .lmk{display:block;margin:0 auto}
 
+/* ===== v8: matte palette (night and evening), new screens ===== */
+:root{--bg:#0f0f14;--sf:#17171f;--sf2:#1f1f29;--line:#2c2c3a;--fg:#ececf2;--mu:#9c9cb0;--blue:#6f86d6;--vi:#a08cd6;--gold:#d6b97a;--ok:#69b896;--grad:linear-gradient(120deg,#5b6ec2,#7b66bd);--amb1:#6a5cc01c;--amb2:#8a62b61a;--amb3:#4d68c41a;--off:#2a2a36}
+:root[data-tod="eve"]{--bg:#17120f;--sf:#221a16;--sf2:#2c221c;--line:#40322a;--fg:#f2e9df;--mu:#b5a597;--blue:#b9703f;--vi:#d6a671;--gold:#dcc28f;--grad:linear-gradient(120deg,#a65f38,#c68c5b);--amb1:#c0784a18;--amb2:#a6683c16;--amb3:#7a4a2a18;--off:#3a2d25}
+:root:not([data-tod="day"]) :is(#gB,#gP,#gS,#gF,#gG) stop:first-child{stop-color:#b7bfe6}
+:root:not([data-tod="day"]) #gB stop:last-child{stop-color:#5668bd}
+:root:not([data-tod="day"]) #gP stop:last-child,:root:not([data-tod="day"]) #gS stop:last-child{stop-color:#7662b8}
+:root:not([data-tod="day"]) #gF stop:first-child{stop-color:#e2a577}:root:not([data-tod="day"]) #gF stop:last-child{stop-color:#bf5d4a}
+:root:not([data-tod="day"]) #gG stop:first-child{stop-color:#ecd9a2}:root:not([data-tod="day"]) #gG stop:last-child{stop-color:#c39a4c}
+:root[data-tod="eve"] :is(#gB,#gP,#gS) stop:first-child{stop-color:#ecd0ac}
+:root[data-tod="eve"] :is(#gB,#gP,#gS) stop:last-child{stop-color:#b2683c}
+:root:not([data-tod="day"]) nav{background:color-mix(in srgb,var(--bg) 88%,#fff 4%);box-shadow:0 10px 30px #0008}
+:root:not([data-tod="day"]) .lv{background:color-mix(in srgb,var(--sf) 94%,transparent)}
+:root:not([data-tod="day"]) .ic{background:color-mix(in srgb,var(--sf) 82%,transparent)}
+:root:not([data-tod="day"]) .pill{color:var(--mu)}
+:root:not([data-tod="day"]) .sheet{background:var(--sf)}
+:root:not([data-tod="day"]) .over{background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--blue) 22%,var(--bg)),var(--bg) 70%)}
+:root:not([data-tod="day"]) .note{background:color-mix(in srgb,var(--sf2) 96%,transparent);border-color:var(--line)}
+:root[data-tod="eve"] .ms .txt,:root[data-tod="eve"] .cat .txt{background:linear-gradient(transparent,#17120fcc 40%,#17120ff5)}
+:root[data-tod="eve"] .ms .txt em{color:var(--gold)}
+:root:not([data-tod="day"]) .fab,:root[data-tod="eve"] .fab{box-shadow:inset 0 2px 0 #ffffff33,0 6px 20px #0007}
+:root:not([data-tod="day"]) .emblem{filter:none}
+:root:not([data-tod="day"]) .ms>.ck{border-color:#ffffff55;box-shadow:none}
+:root:not([data-tod="day"]) .lv .bar i{box-shadow:none}
+:root:not([data-tod="day"]) .btn{box-shadow:0 6px 18px #0006}
+/* ---- soft theme reveal ---- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+/* ---- segmented control, day chips ---- */
+.seg2{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:16px;background:var(--sf)}
+.seg2 button{flex:1;padding:9px 6px;border-radius:12px;font-weight:600;color:var(--mu);transition:background .3s var(--ease),color .3s}
+.seg2 .sel{background:var(--grad);color:#fff;box-shadow:0 3px 10px #0004}
+.seg2.sm{padding:3px}.seg2.sm button{padding:8px 4px;font-size:13.5px}
+.days{display:flex;gap:6px;justify-content:space-between}
+.dc{flex:1;min-width:0;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);color:var(--mu);font-weight:600;transition:background .25s,color .25s,border-color .25s}
+.dc.on{background:var(--grad);color:#fff;border-color:transparent}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}.dc.wide{flex:none;padding:0 14px;height:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#e58a8a;font-size:13px}
+#dayrow{display:flex;flex-direction:column;gap:6px}
+/* ---- done missions go grey but stay ---- */
+.ms.donec{filter:grayscale(.92) brightness(.82);opacity:.82}
+.ms.donec .txt em{opacity:.5}
+.donep{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 4px}
+.donep .dk{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);border:1px solid var(--line)}
+.donep .dk svg{width:28px;height:28px;fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.donep b{font-size:17px}
+/* ---- weekly plan ---- */
+.pv{display:flex;flex-direction:column;gap:12px;animation:fade .3s both}
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0 8px;border-radius:14px;border:1px solid transparent;color:var(--mu);font-weight:600;transition:background .3s var(--ease),color .3s}
+.wd i{width:5px;height:5px;border-radius:50%;background:transparent}.wd i.on{background:var(--vi)}
+.wd.td{border-color:var(--line)}
+.wd.sel{background:var(--grad);color:#fff}.wd.sel i.on{background:#fff}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pr{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:10px 12px 10px 10px;transition:opacity .4s,filter .4s}
+.pr .pb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:start}
+.tmc{display:flex;flex-direction:column;align-items:center;min-width:46px;font-size:12px;color:var(--mu);line-height:1.5}.tmc b{color:var(--fg);font-size:14px}
+.pbar{width:3px;align-self:stretch;border-radius:3px;background:var(--grad)}
+.pt2{display:flex;flex-direction:column;gap:2px;min-width:0}.pt2 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt2 .mu{font-size:12.5px}
+.pr .ck{position:static;flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #ffffff66;display:grid;place-items:center;color:#fff;font-weight:700}
+.pr .ck.on{background:var(--grad);border-color:transparent}
+.pr .ck.lkc{border-color:var(--line)}.pr .ck.lkc svg{width:15px;height:15px;fill:none;stroke:var(--mu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pr.now{border-color:var(--vi);box-shadow:0 0 0 3px color-mix(in srgb,var(--vi) 20%,transparent)}
+.pr.now .ck{border-color:var(--vi);animation:breathe 2.4s ease-in-out infinite}
+.pr.soon .pbar{opacity:.45}
+.pr.missed,.pr.done{filter:grayscale(1);opacity:.62}
+.pr.missed .pbar,.pr.done .pbar{background:var(--mu)}
+.pe{text-align:center;padding:26px 0}
+.padd{text-align:center;border-style:dashed;color:var(--vi);font-weight:600}
+.plancard{text-align:start;gap:12px}
+.plancard .grow{display:flex;flex-direction:column;gap:2px}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--vi);flex:none}.plancard.now .pdot{animation:breathe 2s ease-in-out infinite}
+/* ---- stats details ---- */
+.sdcard{text-align:start;gap:12px}.sdcard .grow{display:flex;flex-direction:column;gap:3px}
+.sdcard .mini{width:54px;height:54px;flex:none;opacity:.9}.sdcard .mini svg{width:100%;height:100%}.sdcard .chev{font-size:26px;color:var(--mu)}
+.sdh{gap:10px;align-items:center}.sdh h2{margin:0}
+.sdnone{text-align:center;padding:28px 16px}
+.sdc .lead{font-size:14.5px;line-height:1.7;margin:2px 0 0}
+.rdw{display:flex;justify-content:center}.rdw .rd{width:100%;max-width:300px;height:auto}
+.rd{direction:ltr;overflow:visible}
+.rd .rg polygon{fill:none;stroke:var(--line);stroke-width:1}.rd .rg line{stroke:var(--line);stroke-width:1}
+.rd .pl{fill:var(--vi);fill-opacity:.2;stroke:var(--vi);stroke-width:2;stroke-linejoin:round}
+.rd .rv circle{fill:var(--vi)}
+.rd text{fill:var(--mu);font:600 11px var(--f,inherit)}
+.rd .rv{animation:rdin .8s var(--ease) both}
+@keyframes rdin{from{transform:scale(.35);opacity:0}}
+.sdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sdr{position:relative;aspect-ratio:3/4.1;border-radius:20px;overflow:hidden;background:var(--sf);border:1px solid var(--line);text-align:start;animation:rise .5s both}
+.sdr .a,.sdr .b{position:absolute;inset:8px 4px 34% 4px;display:block}
+.sdr .a svg,.sdr .b svg{width:100%;height:100%}
+.sdr .a{-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 85%);mask-image:linear-gradient(#000 0,#000 30%,transparent 85%);opacity:.9}
+.sdr .b{filter:blur(5px);inset:8px 4px 6px 4px;-webkit-mask-image:linear-gradient(transparent 28%,#000 78%);mask-image:linear-gradient(transparent 28%,#000 78%);opacity:.85}
+.sdr .lb{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:3px;padding:10px 10px 11px;background:linear-gradient(transparent,color-mix(in srgb,var(--sf) 70%,transparent) 55%)}
+.sdr .lb .ic{width:30px;height:30px;border-radius:10px}.sdr .lb b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdr .lb .mu{font-size:12px}
+.sdl>div{display:flex;flex-direction:column;gap:6px}.sdl{gap:12px}
+:root[data-tod="day"] .seg2{background:#ffffffcc;border-color:#fff}
+:root[data-tod="day"] .pr,:root[data-tod="day"] .sdr{background:linear-gradient(145deg,#ffffffee,#ffffffaa);border-color:#fff;box-shadow:0 6px 20px #3a6fc42b}
+@media (prefers-reduced-motion:reduce){.rd .rv,.pr.now .ck,.pdot{animation:none}}
+
+/* ---- v9: charts, activity, home plan cards, dust ---- */
+.ell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw{white-space:nowrap;flex:none}
+.sb>.ell{flex:1}.sdh h2.ell{flex:1}
+.ms .txt span,.cat .txt b,.pt2 b,.tiles b{overflow-wrap:anywhere}
+.sdc{gap:12px}
+.cseg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--line)}
+.cseg button{position:relative;z-index:1;padding:8px 4px;font-size:13.5px;font-weight:600;color:var(--mu);opacity:.62;transition:color .3s var(--ease),opacity .3s var(--ease)}
+.cseg button.sel{color:var(--fg);opacity:1}
+.cseg i{position:absolute;z-index:0;top:3px;bottom:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:11px;background:var(--sf2,var(--sf));box-shadow:0 2px 8px #0003,inset 0 0 0 1px var(--line);transition:transform .45s var(--spring,cubic-bezier(.34,1.4,.5,1))}
+.cseg[data-m=line] i{transform:translateX(100%)}[dir=rtl] .cseg[data-m=line] i{transform:translateX(-100%)}
+.cv{display:grid;width:100%;max-width:340px;margin-inline:auto;aspect-ratio:300/272}
+.cv>.pn{grid-area:1/1;display:grid;place-items:center;transition:opacity .38s var(--ease),transform .5s var(--ease),filter .38s var(--ease),visibility 0s}
+.cv>.pn svg{width:100%;height:100%;display:block}
+.cv[data-m=radar]>.p-line,.cv[data-m=line]>.p-radar{opacity:0;transform:scale(.93);filter:blur(5px);visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease),filter .3s var(--ease),visibility 0s .4s}
+.rd{direction:ltr;overflow:visible}
+.rd text{fill:var(--mu);font:600 10.5px var(--f,inherit)}
+.cv[data-m=radar] .rv{animation:rdin .75s var(--ease) both}
+.lc{direction:ltr;overflow:visible}
+.lc .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.lc .yl,.lc .xl{fill:var(--mu);font:500 10px var(--f,inherit)}
+.lc .s1{stop-color:var(--vi);stop-opacity:.3}.lc .s2{stop-color:var(--vi);stop-opacity:0}
+.lc .ln{fill:none;stroke:var(--vi);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.lc .pd{fill:var(--sf);stroke:var(--vi);stroke-width:1.6}
+.lc .pe{fill:var(--vi)}.lc .pe2{fill:var(--vi);opacity:.18}
+.cv[data-m=line] .ln{animation:lndraw .9s .1s var(--ease) both}
+.cv[data-m=line] .ar{animation:fade .8s .35s both}
+@keyframes lndraw{from{stroke-dashoffset:1}}
+.sumb{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--vi) 11%,transparent)}
+.sumb b{font-size:12.5px;letter-spacing:.01em}.sumb span{font-size:16px;font-weight:400}.sumb i{opacity:.5;font-style:normal}
+.facts{display:flex;flex-direction:column;border-radius:14px;background:color-mix(in srgb,var(--vi) 9%,transparent);padding:4px 14px}
+.fr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px}
+.fr+.fr{border-top:1px solid var(--line)}
+.fr span{color:var(--mu);flex:none}.fr b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end}
+.roundb.sm{width:34px;height:34px}.roundb:disabled{opacity:.3}
+/* monthly activity */
+:root{--hm:#7d70c4}:root[data-tod=eve]{--hm:#c28a5e}:root[data-tod=day]{--hm:#4f82c6}
+.hc{display:block;aspect-ratio:1;border-radius:7px;border:1px solid var(--line);background:transparent;padding:0;color:var(--fg)}
+.hc.e{border-color:transparent}
+.hc.l1{background:color-mix(in srgb,var(--hm) 24%,transparent);border-color:transparent}
+.hc.l2{background:color-mix(in srgb,var(--hm) 46%,transparent);border-color:transparent}
+.hc.l3{background:color-mix(in srgb,var(--hm) 70%,transparent);border-color:transparent}
+.hc.l4{background:var(--hm);border-color:transparent}
+.hc.fut{opacity:.35;border-style:dashed}
+.hmcard{text-align:start;gap:12px}.hmcard .grow{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}.hmcard .pill{margin-top:4px}
+.hmmini{display:grid;grid-template-columns:repeat(7,9px);gap:3px;flex:none;direction:ltr}.hmmini .hc{border-radius:2.5px;border-width:.5px}
+.hmcard .chev{font-size:26px;color:var(--mu)}
+.hmv{gap:12px}.hmnav{align-items:center}.hmnav b{font-size:16px}
+.hmg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hmh span{text-align:center;font-size:11px;color:var(--mu);font-weight:600}
+.hmg .hc{font-size:11px;font-weight:600;display:grid;place-items:center;transition:transform .25s var(--spring,ease),box-shadow .25s}
+.hmg .hc span{opacity:.62}.hmg .hc.l3 span,.hmg .hc.l4 span{opacity:.95;color:#fff}
+.hmg .hc.td{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--hm)}
+.hmg .hc.pick{transform:scale(1.14);box-shadow:0 0 0 2px var(--fg)}
+.hmd{min-height:42px;font-size:13.5px;color:var(--mu);display:flex;flex-direction:column;gap:2px;padding-top:4px}.hmd b{color:var(--fg)}
+.hmleg{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--mu)}.hmleg .hc{width:13px;height:13px;border-radius:4px}.hmleg span{padding:0 4px}
+/* home plan cards */
+.ms.plan .txt em svg{width:13px;height:13px;flex:none}
+.ms>.ck.lkc{display:grid;place-items:center;background:#0c0a1f88;border-color:#ffffff40;box-shadow:none}
+.ms>.ck.lkc svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.ms.pnow{box-shadow:0 0 0 2px color-mix(in srgb,var(--vi) 70%,transparent),0 10px 28px #0005}
+.ms.psoon .txt em{opacity:.85}
+.ms.plan.lockd .ck{display:none}
+/* dust */
+.dust{position:fixed;z-index:90;pointer-events:none}
+.dust i{position:absolute;border-radius:50%;will-change:transform,opacity}
+:root[data-tod=day] .sumb,:root[data-tod=day] .facts{background:#4f82c61a}
+:root[data-tod=day] .cseg{background:#ffffffcc;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.cv>.pn{transition:none}.cv[data-m=line] .ln,.cv[data-m=line] .ar,.cv[data-m=radar] .rv{animation:none}.cseg i{transition:none}}
+button.hc.l0{background:transparent}
+
 </style>
 
 <div id="splash" aria-label="Evolve">
@@ -519,6 +688,7 @@ wise:['Remember to enjoy your life too.','Have a cup of tea and do nothing. That
 
 Object.assign(T.fa,MORE.fa);Object.assign(T.en,MORE.en);Object.assign(T,I18N);
 const N7={"fa": {"enter": "شروعِ زندگیِ بهتر", "holdDel": "برای حذف نگه دار", "holdQuit": "برای تسلیم نگه دار", "holdCat": "برای حذف دسته نگه دار", "holdWipe": "برای پاک‌کردن همه‌ی داده‌هام نگه دار", "lockT": "یه ماموریت در جریانه", "lockB": "«{m}» رو شروع کردی. تمومش کن یا تسلیم شو تا بقیه باز شن.", "lockBack": "برگرد به ماموریت", "streakB": "🔥 جایزه‌ی {d} روز پشت‌سرهم: +{n}", "alarmT": "⏰ وقت تموم شد!", "alarmB": "«{m}» تموم شد. Evolve رو باز کن و تیک بزن.", "pushT": "{n} منتظرته", "pushB": "بیا «{m}» رو انجام بدیم.", "tutSkip": "رد شدن", "tutNext": "بعدی", "tutGo": "بزن بریم", "tutAllow": "اجازه‌ی نوتیفیکیشن", "tut1T": "کارهاتو بکن ماموریت", "tut1B": "هر کاری رو اضافه کن، دقیقه‌ش رو بذار و شروع کن.", "tut2T": "تایمر تمرکز", "tut2B": "دکمه‌ی پایان فقط وقتی وقت تموم بشه باز می‌شه. هر وقت کاری پیش اومد توقف بزن. بقیه‌ی ماموریت‌ها قفل می‌مونن.", "tut3T": "همراه‌هایی از تاریخ", "tut3B": "اینشتین، ابن‌سینا و بقیه تشویقت می‌کنن و گاهی یادآوری می‌کنن.", "tut4T": "XP بگیر و لول بزن", "tut4B": "ماموریت‌های طولانی‌تر و سخت‌تر XP بیشتری دارن. از «تازه‌وارد» تا «سقراط» بالا برو و شهرت رو روشن کن.", "tut5T": "همیشه تو مسیر", "tut5B": "آخر هر ماموریت زنگ می‌خوره و گاهی یه یادآوری دوستانه می‌گیری. نه بیشتر.", "notifRow": "نوتیفیکیشن گوشی", "notifBlocked": "نوتیفیکیشن Evolve تو گوشی خاموشه. از تنظیمات گوشی روشنش کن.", "account": "حساب", "about": "درباره و قوانین", "howRow": "Evolve چطوری کار می‌کنه", "privacy": "سیاست حریم خصوصی", "terms": "شرایط و ضوابط", "cookies": "کوکی و ذخیره‌سازی", "credits": "سازنده و کپی‌رایت", "agree": "{terms} و {privacy} رو قبول دارم"}, "en": {"enter": "Start living better", "holdDel": "Hold to delete", "holdQuit": "Hold to give up", "holdCat": "Hold to delete category", "holdWipe": "Hold to delete all my data", "lockT": "Mission in progress", "lockB": "You started “{m}”. Finish it or give up to unlock the others.", "lockBack": "Back to mission", "streakB": "🔥 {d}-day streak bonus: +{n}", "alarmT": "⏰ Time is up!", "alarmB": "“{m}” is done. Open Evolve and tap finish.", "pushT": "{n} is waiting for you", "pushB": "Come and do “{m}”.", "tutSkip": "Skip", "tutNext": "Next", "tutGo": "Let’s go", "tutAllow": "Allow notifications", "tut1T": "Turn tasks into missions", "tut1B": "Add what you need to do, set the minutes, and start.", "tut2T": "Focus timer", "tut2B": "Finish unlocks only when time is up. Pause whenever life happens. Other missions stay locked.", "tut3T": "Characters from history", "tut3B": "Einstein, Avicenna and others cheer you on and remind you now and then.", "tut4T": "Earn XP and level up", "tut4B": "Longer and harder missions give more XP. Climb from Newcomer to Socrates and light up your city.", "tut5T": "Stay on track", "tut5B": "An alarm rings when a mission ends, plus a few friendly reminders. Never a flood.", "notifRow": "Phone notifications", "notifBlocked": "Notifications are off for Evolve. Turn them on in phone settings.", "account": "Account", "about": "About & legal", "howRow": "How Evolve works", "privacy": "Privacy Policy", "terms": "Terms & Conditions", "cookies": "Cookies & storage", "credits": "Credits & copyright", "agree": "I agree to the {terms} and the {privacy}"}, "ar": {"enter": "ابدأ حياة أفضل", "holdDel": "اضغط مطولًا للحذف", "holdQuit": "اضغط مطولًا للاستسلام", "holdCat": "اضغط مطولًا لحذف القسم", "holdWipe": "اضغط مطولًا لحذف كل بياناتي", "lockT": "مهمة قيد التنفيذ", "lockB": "بدأت «{m}». أنهِها أو استسلم لتفتح باقي المهام.", "lockBack": "العودة إلى المهمة", "streakB": "🔥 مكافأة {d} أيام متتالية: +{n}", "alarmT": "⏰ انتهى الوقت!", "alarmB": "انتهت «{m}». افتح Evolve واضغط إنهاء.", "pushT": "{n} ينتظرك", "pushB": "تعال ننجز «{m}».", "tutSkip": "تخطّي", "tutNext": "التالي", "tutGo": "هيا بنا", "tutAllow": "السماح بالإشعارات", "tut1T": "حوّل مهامك إلى مهمّات", "tut1B": "أضف ما عليك فعله، حدّد الدقائق وابدأ.", "tut2T": "مؤقّت التركيز", "tut2B": "لا يُفتح زر الإنهاء إلا بانتهاء الوقت. أوقف المؤقّت متى احتجت. تبقى باقي المهام مقفلة.", "tut3T": "شخصيات من التاريخ", "tut3B": "أينشتاين وابن سينا وغيرهما يشجعونك ويذكّرونك من حين لآخر.", "tut4T": "اكسب نقاط الخبرة وارتقِ", "tut4B": "المهام الأطول والأصعب تمنح نقاطًا أكثر. اصعد من مبتدئ إلى سقراط وأضئ مدينتك.", "tut5T": "ابقَ على المسار", "tut5B": "يرنّ منبّه عند انتهاء كل مهمة، وتصلك تذكيرات ودّية قليلة. لا إزعاج.", "notifRow": "إشعارات الهاتف", "notifBlocked": "إشعارات Evolve متوقفة. فعّلها من إعدادات الهاتف.", "account": "الحساب", "about": "حول والشروط", "howRow": "كيف يعمل Evolve", "privacy": "سياسة الخصوصية", "terms": "الشروط والأحكام", "cookies": "الكوكيز والتخزين", "credits": "الصنّاع وحقوق النشر", "agree": "أوافق على {terms} و{privacy}"}, "es": {"enter": "Empieza a vivir mejor", "holdDel": "Mantén para eliminar", "holdQuit": "Mantén para rendirte", "holdCat": "Mantén para eliminar la categoría", "holdWipe": "Mantén para borrar todos mis datos", "lockT": "Misión en curso", "lockB": "Empezaste «{m}». Termínala o ríndete para desbloquear las demás.", "lockBack": "Volver a la misión", "streakB": "🔥 Bonus de racha de {d} días: +{n}", "alarmT": "⏰ ¡Se acabó el tiempo!", "alarmB": "«{m}» ha terminado. Abre Evolve y pulsa terminar.", "pushT": "{n} te está esperando", "pushB": "Ven a hacer «{m}».", "tutSkip": "Omitir", "tutNext": "Siguiente", "tutGo": "Vamos", "tutAllow": "Permitir notificaciones", "tut1T": "Convierte tareas en misiones", "tut1B": "Añade lo que debes hacer, pon los minutos y empieza.", "tut2T": "Temporizador de enfoque", "tut2B": "Terminar solo se activa cuando acaba el tiempo. Pausa cuando surja algo. Las demás misiones siguen bloqueadas.", "tut3T": "Personajes de la historia", "tut3B": "Einstein, Avicena y otros te animan y te recuerdan de vez en cuando.", "tut4T": "Gana XP y sube de nivel", "tut4B": "Las misiones más largas y difíciles dan más XP. Sube de principiante a Sócrates e ilumina tu ciudad.", "tut5T": "Mantén el rumbo", "tut5B": "Suena una alarma al acabar cada misión y recibes pocos recordatorios amables. Nunca un aluvión.", "notifRow": "Notificaciones del teléfono", "notifBlocked": "Las notificaciones de Evolve están desactivadas. Actívalas en los ajustes del teléfono.", "account": "Cuenta", "about": "Acerca de y legal", "howRow": "Cómo funciona Evolve", "privacy": "Política de privacidad", "terms": "Términos y condiciones", "cookies": "Cookies y almacenamiento", "credits": "Créditos y derechos de autor", "agree": "Acepto los {terms} y la {privacy}"}, "fr": {"enter": "Commencer à mieux vivre", "holdDel": "Maintenir pour supprimer", "holdQuit": "Maintenir pour abandonner", "holdCat": "Maintenir pour supprimer la catégorie", "holdWipe": "Maintenir pour effacer toutes mes données", "lockT": "Mission en cours", "lockB": "Vous avez commencé « {m} ». Terminez-la ou abandonnez pour débloquer les autres.", "lockBack": "Retour à la mission", "streakB": "🔥 Bonus de série de {d} jours : +{n}", "alarmT": "⏰ Le temps est écoulé !", "alarmB": "« {m} » est terminée. Ouvrez Evolve et touchez Terminer.", "pushT": "{n} vous attend", "pushB": "Venez faire « {m} ».", "tutSkip": "Passer", "tutNext": "Suivant", "tutGo": "C’est parti", "tutAllow": "Autoriser les notifications", "tut1T": "Transformez vos tâches en missions", "tut1B": "Ajoutez ce que vous devez faire, fixez les minutes et lancez-vous.", "tut2T": "Minuteur de concentration", "tut2B": "Terminer ne se débloque qu’à la fin du temps. Mettez en pause quand la vie s’en mêle. Les autres missions restent verrouillées.", "tut3T": "Des personnages de l’histoire", "tut3B": "Einstein, Avicenne et d’autres vous encouragent et vous rappellent de temps en temps.", "tut4T": "Gagnez de l’XP et montez de niveau", "tut4B": "Les missions plus longues et plus dures rapportent plus d’XP. Montez de débutant à Socrate et éclairez votre ville.", "tut5T": "Restez sur la bonne voie", "tut5B": "Une alarme sonne à la fin de chaque mission, avec quelques rappels amicaux. Jamais un déluge.", "notifRow": "Notifications du téléphone", "notifBlocked": "Les notifications d’Evolve sont désactivées. Activez-les dans les réglages du téléphone.", "account": "Compte", "about": "À propos et mentions légales", "howRow": "Comment fonctionne Evolve", "privacy": "Politique de confidentialité", "terms": "Conditions générales", "cookies": "Cookies et stockage", "credits": "Crédits et droits d’auteur", "agree": "J’accepte les {terms} et la {privacy}"}, "de": {"enter": "Besser leben – los geht’s", "holdDel": "Zum Löschen gedrückt halten", "holdQuit": "Zum Aufgeben gedrückt halten", "holdCat": "Kategorie löschen: gedrückt halten", "holdWipe": "Alle meine Daten löschen: gedrückt halten", "lockT": "Mission läuft", "lockB": "Du hast „{m}“ gestartet. Beende sie oder gib auf, um die anderen freizuschalten.", "lockBack": "Zurück zur Mission", "streakB": "🔥 Serienbonus für {d} Tage: +{n}", "alarmT": "⏰ Die Zeit ist um!", "alarmB": "„{m}“ ist fertig. Öffne Evolve und tippe auf Fertig.", "pushT": "{n} wartet auf dich", "pushB": "Komm, mach „{m}“.", "tutSkip": "Überspringen", "tutNext": "Weiter", "tutGo": "Los geht’s", "tutAllow": "Benachrichtigungen erlauben", "tut1T": "Aufgaben werden zu Missionen", "tut1B": "Trag ein, was du tun musst, stell die Minuten ein und starte.", "tut2T": "Fokus-Timer", "tut2B": "Fertig lässt sich erst drücken, wenn die Zeit um ist. Pausiere, wenn etwas dazwischenkommt. Die anderen Missionen bleiben gesperrt.", "tut3T": "Figuren aus der Geschichte", "tut3B": "Einstein, Avicenna und andere feuern dich an und erinnern dich hin und wieder.", "tut4T": "XP sammeln und aufsteigen", "tut4B": "Längere und härtere Missionen bringen mehr XP. Steige vom Neuling bis Sokrates auf und bring deine Stadt zum Leuchten.", "tut5T": "Bleib auf Kurs", "tut5B": "Am Ende jeder Mission klingelt ein Alarm, dazu wenige freundliche Erinnerungen. Nie eine Flut.", "notifRow": "Handy-Benachrichtigungen", "notifBlocked": "Benachrichtigungen für Evolve sind aus. Schalte sie in den Handy-Einstellungen ein.", "account": "Konto", "about": "Info und Rechtliches", "howRow": "So funktioniert Evolve", "privacy": "Datenschutzerklärung", "terms": "Nutzungsbedingungen", "cookies": "Cookies und Speicher", "credits": "Mitwirkende und Urheberrecht", "agree": "Ich stimme den {terms} und der {privacy} zu"}, "pt": {"enter": "Comece a viver melhor", "holdDel": "Segure para excluir", "holdQuit": "Segure para desistir", "holdCat": "Segure para excluir a categoria", "holdWipe": "Segure para apagar todos os meus dados", "lockT": "Missão em andamento", "lockB": "Você começou «{m}». Termine ou desista para liberar as outras.", "lockBack": "Voltar à missão", "streakB": "🔥 Bônus de {d} dias seguidos: +{n}", "alarmT": "⏰ O tempo acabou!", "alarmB": "«{m}» terminou. Abra o Evolve e toque em concluir.", "pushT": "{n} está esperando você", "pushB": "Venha fazer «{m}».", "tutSkip": "Pular", "tutNext": "Avançar", "tutGo": "Vamos lá", "tutAllow": "Permitir notificações", "tut1T": "Transforme tarefas em missões", "tut1B": "Adicione o que precisa fazer, defina os minutos e comece.", "tut2T": "Cronômetro de foco", "tut2B": "Concluir só libera quando o tempo acaba. Pause quando algo surgir. As outras missões ficam bloqueadas.", "tut3T": "Personagens da história", "tut3B": "Einstein, Avicena e outros animam você e lembram de vez em quando.", "tut4T": "Ganhe XP e suba de nível", "tut4B": "Missões mais longas e difíceis dão mais XP. Suba de iniciante a Sócrates e acenda sua cidade.", "tut5T": "Continue no caminho", "tut5B": "Um alarme toca ao fim de cada missão, com poucos lembretes amigáveis. Nunca uma enxurrada.", "notifRow": "Notificações do celular", "notifBlocked": "As notificações do Evolve estão desativadas. Ative-as nas configurações do celular.", "account": "Conta", "about": "Sobre e legal", "howRow": "Como o Evolve funciona", "privacy": "Política de Privacidade", "terms": "Termos e Condições", "cookies": "Cookies e armazenamento", "credits": "Créditos e direitos autorais", "agree": "Concordo com os {terms} e a {privacy}"}, "it": {"enter": "Inizia a vivere meglio", "holdDel": "Tieni premuto per eliminare", "holdQuit": "Tieni premuto per arrenderti", "holdCat": "Tieni premuto per eliminare la categoria", "holdWipe": "Tieni premuto per cancellare tutti i miei dati", "lockT": "Missione in corso", "lockB": "Hai iniziato «{m}». Finiscila o arrenditi per sbloccare le altre.", "lockBack": "Torna alla missione", "streakB": "🔥 Bonus serie di {d} giorni: +{n}", "alarmT": "⏰ Tempo scaduto!", "alarmB": "«{m}» è finita. Apri Evolve e tocca Fine.", "pushT": "{n} ti aspetta", "pushB": "Vieni a fare «{m}».", "tutSkip": "Salta", "tutNext": "Avanti", "tutGo": "Andiamo", "tutAllow": "Consenti notifiche", "tut1T": "Trasforma i compiti in missioni", "tut1B": "Aggiungi ciò che devi fare, imposta i minuti e parti.", "tut2T": "Timer di concentrazione", "tut2B": "Fine si sblocca solo a tempo scaduto. Metti in pausa quando serve. Le altre missioni restano bloccate.", "tut3T": "Personaggi della storia", "tut3B": "Einstein, Avicenna e altri ti incoraggiano e ti ricordano ogni tanto.", "tut4T": "Guadagna XP e sali di livello", "tut4B": "Le missioni più lunghe e difficili danno più XP. Sali da principiante a Socrate e illumina la tua città.", "tut5T": "Resta in carreggiata", "tut5B": "Suona una sveglia a fine missione, più pochi promemoria amichevoli. Mai una valanga.", "notifRow": "Notifiche del telefono", "notifBlocked": "Le notifiche di Evolve sono disattivate. Attivale nelle impostazioni del telefono.", "account": "Account", "about": "Info e note legali", "howRow": "Come funziona Evolve", "privacy": "Informativa sulla privacy", "terms": "Termini e condizioni", "cookies": "Cookie e archiviazione", "credits": "Crediti e copyright", "agree": "Accetto i {terms} e l’{privacy}"}, "tr": {"enter": "Daha iyi yaşamaya başla", "holdDel": "Silmek için basılı tut", "holdQuit": "Pes etmek için basılı tut", "holdCat": "Kategoriyi silmek için basılı tut", "holdWipe": "Tüm verilerimi silmek için basılı tut", "lockT": "Görev devam ediyor", "lockB": "“{m}” görevini başlattın. Diğerlerinin kilidini açmak için bitir ya da pes et.", "lockBack": "Göreve dön", "streakB": "🔥 {d} günlük seri bonusu: +{n}", "alarmT": "⏰ Süre doldu!", "alarmB": "“{m}” bitti. Evolve’u aç ve Bitir’e dokun.", "pushT": "{n} seni bekliyor", "pushB": "Gel, “{m}” görevini yapalım.", "tutSkip": "Geç", "tutNext": "İleri", "tutGo": "Hadi başlayalım", "tutAllow": "Bildirimlere izin ver", "tut1T": "Yapılacakları göreve çevir", "tut1B": "Yapman gerekeni ekle, dakikayı ayarla ve başla.", "tut2T": "Odak zamanlayıcısı", "tut2B": "Bitir düğmesi yalnızca süre dolunca açılır. Bir şey çıkarsa duraklat. Diğer görevler kilitli kalır.", "tut3T": "Tarihten karakterler", "tut3B": "Einstein, İbn-i Sina ve diğerleri seni cesaretlendirir, ara sıra hatırlatır.", "tut4T": "XP kazan, seviye atla", "tut4B": "Daha uzun ve zor görevler daha çok XP verir. Çaylaktan Sokrates’e yüksel, şehrini aydınlat.", "tut5T": "Yoldan çıkma", "tut5B": "Her görev bitince alarm çalar, birkaç da dostça hatırlatma gelir. Asla yağmur gibi değil.", "notifRow": "Telefon bildirimleri", "notifBlocked": "Evolve bildirimleri kapalı. Telefon ayarlarından aç.", "account": "Hesap", "about": "Hakkında ve yasal", "howRow": "Evolve nasıl çalışır", "privacy": "Gizlilik Politikası", "terms": "Şartlar ve Koşullar", "cookies": "Çerezler ve depolama", "credits": "Emeği geçenler ve telif", "agree": "{terms} ve {privacy} metnini kabul ediyorum"}, "ru": {"enter": "Начать жить лучше", "holdDel": "Удерживайте, чтобы удалить", "holdQuit": "Удерживайте, чтобы сдаться", "holdCat": "Удерживайте, чтобы удалить категорию", "holdWipe": "Удерживайте, чтобы стереть все мои данные", "lockT": "Миссия идёт", "lockB": "Вы начали «{m}». Завершите её или сдайтесь, чтобы открыть остальные.", "lockBack": "Вернуться к миссии", "streakB": "🔥 Бонус за {d} дн. подряд: +{n}", "alarmT": "⏰ Время вышло!", "alarmB": "«{m}» завершена. Откройте Evolve и нажмите «Готово».", "pushT": "{n} ждёт вас", "pushB": "Приходите, займёмся «{m}».", "tutSkip": "Пропустить", "tutNext": "Далее", "tutGo": "Поехали", "tutAllow": "Разрешить уведомления", "tut1T": "Превращайте дела в миссии", "tut1B": "Добавьте, что нужно сделать, задайте минуты и начинайте.", "tut2T": "Таймер концентрации", "tut2B": "Кнопка «Готово» открывается, только когда время вышло. Ставьте на паузу, если что-то случилось. Остальные миссии остаются закрытыми.", "tut3T": "Герои истории", "tut3B": "Эйнштейн, Авиценна и другие подбадривают вас и иногда напоминают о деле.", "tut4T": "Получайте XP и растите", "tut4B": "Долгие и трудные миссии дают больше XP. Поднимитесь от новичка до Сократа и зажгите огни своего города.", "tut5T": "Не сбивайтесь с пути", "tut5B": "В конце миссии звенит будильник, и приходит несколько дружеских напоминаний. Никакого потока.", "notifRow": "Уведомления на телефоне", "notifBlocked": "Уведомления Evolve выключены. Включите их в настройках телефона.", "account": "Аккаунт", "about": "О приложении и право", "howRow": "Как работает Evolve", "privacy": "Политика конфиденциальности", "terms": "Условия использования", "cookies": "Cookie и хранилище", "credits": "Авторы и авторские права", "agree": "Я принимаю {terms} и {privacy}"}, "zh": {"enter": "开始更好的生活", "holdDel": "长按删除", "holdQuit": "长按放弃", "holdCat": "长按删除分类", "holdWipe": "长按删除我的所有数据", "lockT": "任务进行中", "lockB": "你已开始“{m}”。完成或放弃它，才能解锁其他任务。", "lockBack": "回到任务", "streakB": "🔥 连续{d}天奖励：+{n}", "alarmT": "⏰ 时间到！", "alarmB": "“{m}”已完成。打开 Evolve 并点击完成。", "pushT": "{n}在等你", "pushB": "来完成“{m}”吧。", "tutSkip": "跳过", "tutNext": "下一步", "tutGo": "开始吧", "tutAllow": "允许通知", "tut1T": "把待办变成任务", "tut1B": "添加要做的事，设好分钟数，然后开始。", "tut2T": "专注计时", "tut2B": "时间到才能点完成。有事可随时暂停。其他任务保持锁定。", "tut3T": "历史人物伙伴", "tut3B": "爱因斯坦、阿维森纳等会为你加油，偶尔提醒你。", "tut4T": "赚取经验，升级", "tut4B": "更长、更难的任务经验更多。从新手一路升到苏格拉底，点亮你的城市。", "tut5T": "保持节奏", "tut5B": "任务结束时会响铃，另有少量友好提醒，绝不轰炸。", "notifRow": "手机通知", "notifBlocked": "Evolve 的通知已关闭。请在手机设置中开启。", "account": "账户", "about": "关于与法律", "howRow": "Evolve 如何运作", "privacy": "隐私政策", "terms": "条款与条件", "cookies": "Cookie 与存储", "credits": "制作者与版权", "agree": "我同意{terms}和{privacy}"}, "ja": {"enter": "もっと良い暮らしを始める", "holdDel": "長押しで削除", "holdQuit": "長押しで諦める", "holdCat": "長押しでカテゴリを削除", "holdWipe": "長押しで全データを削除", "lockT": "ミッション進行中", "lockB": "「{m}」を開始しました。終えるか諦めると、ほかのミッションが解除されます。", "lockBack": "ミッションに戻る", "streakB": "🔥 {d}日連続ボーナス：+{n}", "alarmT": "⏰ 時間です！", "alarmB": "「{m}」が終わりました。Evolveを開いて完了をタップ。", "pushT": "{n}が待っています", "pushB": "「{m}」をやりましょう。", "tutSkip": "スキップ", "tutNext": "次へ", "tutGo": "はじめる", "tutAllow": "通知を許可", "tut1T": "やることをミッションに", "tut1B": "やることを追加して、分数を決めてスタート。", "tut2T": "集中タイマー", "tut2B": "完了は時間が終わるまで押せません。用事ができたら一時停止。ほかのミッションはロックされたままです。", "tut3T": "歴史上の仲間たち", "tut3B": "アインシュタインやアヴィセンナたちが応援し、ときどき声をかけます。", "tut4T": "XPを稼いでレベルアップ", "tut4B": "長く難しいミッションほどXPが増えます。初心者からソクラテスまで登って街を灯しましょう。", "tut5T": "軌道を保つ", "tut5B": "ミッション終了時にアラームが鳴り、やさしいリマインドが少しだけ届きます。通知攻めにはしません。", "notifRow": "スマホの通知", "notifBlocked": "Evolveの通知がオフです。端末の設定でオンにしてください。", "account": "アカウント", "about": "このアプリについて・法的情報", "howRow": "Evolveの使い方", "privacy": "プライバシーポリシー", "terms": "利用規約", "cookies": "Cookieと保存データ", "credits": "制作・著作権", "agree": "{terms}と{privacy}に同意します"}, "ko": {"enter": "더 나은 삶 시작하기", "holdDel": "길게 눌러 삭제", "holdQuit": "길게 눌러 포기", "holdCat": "길게 눌러 카테고리 삭제", "holdWipe": "길게 눌러 내 모든 데이터 삭제", "lockT": "미션 진행 중", "lockB": "“{m}”을(를) 시작했어요. 끝내거나 포기하면 다른 미션이 열려요.", "lockBack": "미션으로 돌아가기", "streakB": "🔥 {d}일 연속 보너스: +{n}", "alarmT": "⏰ 시간이 다 됐어요!", "alarmB": "“{m}” 완료. Evolve를 열고 완료를 누르세요.", "pushT": "{n}이(가) 기다려요", "pushB": "“{m}” 하러 오세요.", "tutSkip": "건너뛰기", "tutNext": "다음", "tutGo": "시작하기", "tutAllow": "알림 허용", "tut1T": "할 일을 미션으로", "tut1B": "해야 할 일을 추가하고, 시간을 정하고, 시작하세요.", "tut2T": "집중 타이머", "tut2B": "완료는 시간이 끝나야 눌러져요. 일이 생기면 일시정지하세요. 다른 미션은 잠겨 있어요.", "tut3T": "역사 속 동료들", "tut3B": "아인슈타인, 아비센나 같은 인물이 응원하고 가끔 알려줘요.", "tut4T": "XP를 모아 레벨업", "tut4B": "길고 어려운 미션일수록 XP가 많아요. 초보자에서 소크라테스까지 올라 도시를 밝히세요.", "tut5T": "꾸준히 이어가기", "tut5B": "미션이 끝나면 알람이 울리고, 친근한 알림이 가끔 와요. 쏟아지지 않아요.", "notifRow": "휴대폰 알림", "notifBlocked": "Evolve 알림이 꺼져 있어요. 휴대폰 설정에서 켜 주세요.", "account": "계정", "about": "정보 및 법적 고지", "howRow": "Evolve 사용법", "privacy": "개인정보 처리방침", "terms": "이용 약관", "cookies": "쿠키 및 저장소", "credits": "만든 사람 및 저작권", "agree": "{terms} 및 {privacy}에 동의합니다"}, "hi": {"enter": "बेहतर जीना शुरू करें", "holdDel": "हटाने के लिए दबाए रखें", "holdQuit": "हार मानने के लिए दबाए रखें", "holdCat": "श्रेणी हटाने के लिए दबाए रखें", "holdWipe": "मेरा सारा डेटा मिटाने के लिए दबाए रखें", "lockT": "मिशन जारी है", "lockB": "आपने “{m}” शुरू किया है। बाकी खोलने के लिए इसे पूरा करें या हार मान लें।", "lockBack": "मिशन पर लौटें", "streakB": "🔥 लगातार {d} दिन का बोनस: +{n}", "alarmT": "⏰ समय पूरा!", "alarmB": "“{m}” पूरा हुआ। Evolve खोलें और पूरा करें दबाएँ।", "pushT": "{n} आपका इंतज़ार कर रहे हैं", "pushB": "आइए “{m}” करें।", "tutSkip": "छोड़ें", "tutNext": "आगे", "tutGo": "शुरू करें", "tutAllow": "सूचनाओं की अनुमति दें", "tut1T": "कामों को मिशन बनाएँ", "tut1B": "जो करना है जोड़ें, मिनट तय करें और शुरू करें।", "tut2T": "फ़ोकस टाइमर", "tut2B": "पूरा करें बटन समय खत्म होने पर ही खुलता है। कुछ आ जाए तो रोकें। बाकी मिशन बंद रहते हैं।", "tut3T": "इतिहास के साथी", "tut3B": "आइंस्टीन, इब्न सीना और अन्य आपका हौसला बढ़ाते हैं और कभी-कभी याद दिलाते हैं।", "tut4T": "XP कमाएँ, लेवल बढ़ाएँ", "tut4B": "लंबे और कठिन मिशन ज़्यादा XP देते हैं। नौसिखिए से सुकरात तक चढ़ें और अपना शहर रोशन करें।", "tut5T": "राह पर बने रहें", "tut5B": "हर मिशन के अंत में अलार्म बजता है, और कुछ दोस्ताना याद दिलाने वाले संदेश आते हैं। बाढ़ नहीं।", "notifRow": "फ़ोन सूचनाएँ", "notifBlocked": "Evolve की सूचनाएँ बंद हैं। फ़ोन की सेटिंग में चालू करें।", "account": "खाता", "about": "जानकारी और कानूनी", "howRow": "Evolve कैसे काम करता है", "privacy": "गोपनीयता नीति", "terms": "नियम और शर्तें", "cookies": "कुकीज़ और स्टोरेज", "credits": "निर्माता और कॉपीराइट", "agree": "मैं {terms} और {privacy} से सहमत हूँ"}};for(const l in N7)Object.assign(T[l]||(T[l]={}),N7[l]);
+const N8={"fa": {"modeTimer": "با تایمر", "modeTick": "فقط تیک", "tickBtn": "انجام شد", "doneT": "این ماموریت رو انجام دادی", "doneB": "آفرین! اگه تکراریه، دوباره سر وقتش برمی‌گرده.", "planTab": "برنامه‌ی هفتگی", "catsTab": "دسته‌ها", "planAdd": "افزودن به برنامه", "planEmpty": "برای این روز چیزی نداری.", "planFrom": "از ساعت", "planTo": "تا ساعت", "planRemb": "یادآوری قبل از شروع", "minN": "{n} دقیقه", "planNow": "الان", "planMissed": "از دست رفت", "planOpens": "از {t} باز می‌شه", "planT": "{m} نزدیکه", "planB": "{n} دقیقه‌ی دیگه (ساعت {t}). وقتشه آماده بشی.", "planErr": "ساعت پایان باید بعد از شروع باشه", "planTitle": "چی کار می‌کنی؟", "catL": "دسته", "repOn": "تکرار در روزهای", "sdMore": "جزئیات و نمودارها", "sdTitle": "پیشرفت تو", "sdLead": "بیشترین وقتت توی ۳۰ روز اخیر برای «{c}» بوده: {h}", "sdSkills": "توازن تو", "sdBy": "داخل «{c}»", "sdTop": "بیشتر از همه: {x}", "sdBest": "بیشترین پیشرفت: {x}", "sdNoData": "هنوز دیتای کافی نداریم. چند ماموریت انجام بده.", "sdLast30": "۳۰ روز اخیر", "tu1T": "ماموریت بساز", "tu1B": "با تایمر یا فقط با یه تیک. تکرارش کن، حتی فقط روزهای دلخواه. ماموریت‌های یک‌باره بعد از یه روز پاک می‌شن.", "tu2T": "تمرکز کن", "tu2B": "وقتی ماموریت شروع شد، بقیه قفل می‌شن. تموم شدن زمان، الارم می‌زنه.", "tu3T": "برنامه‌ی هفتگی", "tu3B": "برای هر کار بازه‌ی زمانی بذار. همون روز بین ماموریت‌های امروز میاد و کمی قبلش یادآوری می‌گیری.", "tu4T": "کاراکترها کنارتن", "tu4B": "هر دسته یه شخصیت داره که بهت پیام می‌ده و تشویقت می‌کنه.", "tu5T": "XP بگیر، لول بالا برو", "tu5B": "XP به مدت و نوع کار بستگی داره. از لول ۱ تا سقراط پیش برو.", "tu6T": "پیشرفتت رو ببین", "tu6B": "توی آمار بین نمودار رادار و خطی جابه‌جا شو، وارد هر دسته بشو و فعالیت ماهت رو یک‌جا ببین.", "tu7T": "یادآوری روی گوشی", "tu7B": "کاراکترها گاهی بهت پیام می‌دن، حتی وقتی اپ بسته‌ست. زیاد مزاحم نمی‌شن.", "sdSpent": "بیشترین زمان صرف‌شده", "sdTimeMost": "بیشترین زمان", "sdTimeLeast": "کمترین زمان", "sdProgMost": "بیشترین پیشرفت", "sdProgLeast": "کمترین پیشرفت", "chRadar": "رادار", "chLine": "خطی", "lineT": "زمان در هر روز", "actT": "فعالیت ماهانه", "actB": "هر روز ماه رو یک‌جا ببین", "actDay": "{n} ماموریت · {xp} XP", "actNoDay": "اون روز کاری نکردی", "actLess": "کمتر", "actMore": "بیشتر", "actTot": "{n} روز فعال"}, "en": {"modeTimer": "With timer", "modeTick": "Just tick", "tickBtn": "Mark as done", "doneT": "You already did this one", "doneB": "Well done! If it repeats, it comes back on time.", "planTab": "Weekly plan", "catsTab": "Categories", "planAdd": "Add to plan", "planEmpty": "Nothing planned for this day.", "planFrom": "From", "planTo": "To", "planRemb": "Remind me before", "minN": "{n} min", "planNow": "Now", "planMissed": "Missed", "planOpens": "Opens at {t}", "planT": "{m} is coming up", "planB": "In {n} minutes (at {t}). Time to get ready.", "planErr": "The end time must be after the start", "planTitle": "What will you do?", "catL": "Category", "repOn": "Repeat on", "sdMore": "Details and charts", "sdTitle": "Your progress", "sdLead": "Most of your last 30 days went to {c}: {h}", "sdSkills": "Your balance", "sdBy": "Inside {c}", "sdTop": "Most practised: {x}", "sdBest": "Biggest progress: {x}", "sdNoData": "Not enough data yet. Complete a few missions.", "sdLast30": "Last 30 days", "tu1T": "Create missions", "tu1B": "With a timer or just a tick. Repeat on chosen days. One-off missions disappear after a day.", "tu2T": "Stay focused", "tu2B": "Once a mission starts, the others lock. When time is up, an alarm rings.", "tu3T": "Plan your week", "tu3B": "Set a time window for each task. It shows in today’s missions, with a reminder just before.", "tu4T": "Meet your guides", "tu4B": "Each category has a character who sends you messages and cheers you on.", "tu5T": "Earn XP and level up", "tu5B": "XP depends on the time and type of task. Climb from level 1 up to Socrates.", "tu6T": "See your progress", "tu6B": "In Stats, switch between radar and line charts, dive into each category, and see your month at a glance.", "tu7T": "Reminders on your phone", "tu7B": "Characters message you now and then, even when the app is closed. Never too often.", "sdSpent": "Most time spent", "sdTimeMost": "Most time", "sdTimeLeast": "Least time", "sdProgMost": "Most progress", "sdProgLeast": "Least progress", "chRadar": "Radar", "chLine": "Line", "lineT": "Time per day", "actT": "Monthly activity", "actB": "See every day of the month", "actDay": "{n} missions · {xp} XP", "actNoDay": "Nothing that day", "actLess": "Less", "actMore": "More", "actTot": "{n} active days"}, "ar": {"modeTimer": "بمؤقّت", "modeTick": "تأشير فقط", "tickBtn": "تم الإنجاز", "doneT": "لقد أنجزت هذه المهمة", "doneB": "أحسنت! إذا كانت متكررة فستعود في موعدها.", "planTab": "الخطة الأسبوعية", "catsTab": "الفئات", "planAdd": "أضف إلى الخطة", "planEmpty": "لا شيء مخطط لهذا اليوم.", "planFrom": "من", "planTo": "إلى", "planRemb": "ذكّرني قبل البدء", "minN": "{n} د", "planNow": "الآن", "planMissed": "فاتت", "planOpens": "يبدأ عند {t}", "planT": "اقترب موعد {m}", "planB": "بعد {n} دقيقة (الساعة {t}). حان وقت الاستعداد.", "planErr": "يجب أن يكون الانتهاء بعد البدء", "planTitle": "ماذا ستفعل؟", "catL": "الفئة", "repOn": "تكرار في", "sdMore": "التفاصيل والرسوم", "sdTitle": "تقدّمك", "sdLead": "أغلب وقتك في آخر 30 يومًا كان في {c}: {h}", "sdSkills": "توازنك", "sdBy": "داخل {c}", "sdTop": "الأكثر ممارسة: {x}", "sdBest": "أكبر تقدّم: {x}", "sdNoData": "لا توجد بيانات كافية بعد. أنجز بعض المهام.", "sdLast30": "آخر 30 يومًا", "tu1T": "أنشئ مهامك", "tu1B": "بمؤقّت أو بتأشير فقط. كررها في أيام تختارها. المهام لمرة واحدة تختفي بعد يوم.", "tu2T": "ابقَ مركّزًا", "tu2B": "عند بدء مهمة تُقفل الأخرى. وعند انتهاء الوقت يرنّ منبّه.", "tu3T": "خطّط لأسبوعك", "tu3B": "حدّد فترة زمنية لكل مهمة. تظهر ضمن مهام اليوم، وتصلك تذكيرات قبلها بقليل.", "tu4T": "شخصيات ترافقك", "tu4B": "لكل فئة شخصية ترسل لك رسائل وتشجّعك.", "tu5T": "اكسب XP وارتقِ", "tu5B": "يعتمد XP على المدة ونوع المهمة. اصعد من المستوى 1 حتى سقراط.", "tu6T": "شاهد تقدّمك", "tu6B": "في الإحصاءات بدّل بين الرادار والخطي، وادخل كل فئة، وشاهد شهرك بنظرة واحدة.", "tu7T": "تذكيرات على هاتفك", "tu7B": "تراسلك الشخصيات أحيانًا حتى والتطبيق مغلق. دون إزعاج.", "sdSpent": "أكثر وقت قضيته", "sdTimeMost": "الأكثر وقتًا", "sdTimeLeast": "الأقل وقتًا", "sdProgMost": "الأكثر تقدمًا", "sdProgLeast": "الأقل تقدمًا", "chRadar": "رادار", "chLine": "خطي", "lineT": "الوقت يوميًا", "actT": "النشاط الشهري", "actB": "شاهد كل أيام الشهر", "actDay": "{n} مهام · {xp} XP", "actNoDay": "لا نشاط في هذا اليوم", "actLess": "أقل", "actMore": "أكثر", "actTot": "{n} أيام نشطة"}, "es": {"modeTimer": "Con temporizador", "modeTick": "Solo marcar", "tickBtn": "Hecho", "doneT": "Ya hiciste esta misión", "doneB": "¡Bien hecho! Si se repite, volverá a su hora.", "planTab": "Plan semanal", "catsTab": "Categorías", "planAdd": "Añadir al plan", "planEmpty": "Nada planeado para este día.", "planFrom": "Desde", "planTo": "Hasta", "planRemb": "Avisarme antes", "minN": "{n} min", "planNow": "Ahora", "planMissed": "Perdida", "planOpens": "Se abre a las {t}", "planT": "{m} empieza pronto", "planB": "En {n} minutos ({t}). Es hora de prepararse.", "planErr": "El final debe ser después del inicio", "planTitle": "¿Qué vas a hacer?", "catL": "Categoría", "repOn": "Repetir en", "sdMore": "Detalles y gráficos", "sdTitle": "Tu progreso", "sdLead": "Casi todo tu tiempo en 30 días fue para {c}: {h}", "sdSkills": "Tu equilibrio", "sdBy": "Dentro de {c}", "sdTop": "Lo más practicado: {x}", "sdBest": "Mayor progreso: {x}", "sdNoData": "Aún no hay datos suficientes. Completa algunas misiones.", "sdLast30": "Últimos 30 días", "tu1T": "Crea misiones", "tu1B": "Con temporizador o solo marcando. Repítela los días que elijas. Las de una vez desaparecen tras un día.", "tu2T": "Mantén el foco", "tu2B": "Al empezar una misión, las demás se bloquean. Al acabar, suena una alarma.", "tu3T": "Planifica tu semana", "tu3B": "Pon una franja horaria a cada tarea. Aparece en las misiones de hoy, con un aviso poco antes.", "tu4T": "Tus guías", "tu4B": "Cada categoría tiene un personaje que te escribe y te anima.", "tu5T": "Gana XP y sube de nivel", "tu5B": "El XP depende del tiempo y tipo de tarea. Sube del nivel 1 hasta Sócrates.", "tu6T": "Mira tu progreso", "tu6B": "En Estadísticas alterna entre radar y líneas, entra en cada categoría y mira tu mes de un vistazo.", "tu7T": "Avisos en tu móvil", "tu7B": "Los personajes te escriben de vez en cuando, incluso con la app cerrada. Sin agobiar.", "sdSpent": "Más tiempo dedicado", "sdTimeMost": "Más tiempo", "sdTimeLeast": "Menos tiempo", "sdProgMost": "Más progreso", "sdProgLeast": "Menos progreso", "chRadar": "Radar", "chLine": "Líneas", "lineT": "Tiempo por día", "actT": "Actividad mensual", "actB": "Mira cada día del mes", "actDay": "{n} misiones · {xp} XP", "actNoDay": "Nada ese día", "actLess": "Menos", "actMore": "Más", "actTot": "{n} días activos"}, "fr": {"modeTimer": "Avec minuteur", "modeTick": "Juste cocher", "tickBtn": "Terminé", "doneT": "Cette mission est déjà faite", "doneB": "Bravo ! Si elle se répète, elle reviendra à temps.", "planTab": "Plan de la semaine", "catsTab": "Catégories", "planAdd": "Ajouter au plan", "planEmpty": "Rien de prévu ce jour-là.", "planFrom": "De", "planTo": "À", "planRemb": "Me prévenir avant", "minN": "{n} min", "planNow": "Maintenant", "planMissed": "Manquée", "planOpens": "Ouvre à {t}", "planT": "{m} approche", "planB": "Dans {n} minutes ({t}). Il est temps de se préparer.", "planErr": "La fin doit être après le début", "planTitle": "Que vas-tu faire ?", "catL": "Catégorie", "repOn": "Répéter le", "sdMore": "Détails et graphiques", "sdTitle": "Ta progression", "sdLead": "L’essentiel de tes 30 derniers jours : {c}, {h}", "sdSkills": "Ton équilibre", "sdBy": "Dans {c}", "sdTop": "Le plus pratiqué : {x}", "sdBest": "Plus forte progression : {x}", "sdNoData": "Pas encore assez de données. Termine quelques missions.", "sdLast30": "30 derniers jours", "tu1T": "Crée des missions", "tu1B": "Avec minuteur ou juste cochée. Répète-la les jours de ton choix. Les missions uniques disparaissent après un jour.", "tu2T": "Reste concentré", "tu2B": "Quand une mission démarre, les autres se verrouillent. À la fin, une alarme sonne.", "tu3T": "Planifie ta semaine", "tu3B": "Fixe une plage horaire par tâche. Elle apparaît dans les missions du jour, avec un rappel juste avant.", "tu4T": "Tes guides", "tu4B": "Chaque catégorie a un personnage qui t’écrit et t’encourage.", "tu5T": "Gagne de l’XP et monte", "tu5B": "L’XP dépend de la durée et du type. Monte du niveau 1 jusqu’à Socrate.", "tu6T": "Vois ta progression", "tu6B": "Dans Stats, passe du radar à la courbe, ouvre chaque catégorie et vois ton mois d’un coup d’œil.", "tu7T": "Rappels sur ton téléphone", "tu7B": "Les personnages t’écrivent de temps en temps, même app fermée. Sans te harceler.", "sdSpent": "Temps le plus passé", "sdTimeMost": "Plus de temps", "sdTimeLeast": "Moins de temps", "sdProgMost": "Plus de progrès", "sdProgLeast": "Moins de progrès", "chRadar": "Radar", "chLine": "Courbe", "lineT": "Temps par jour", "actT": "Activité du mois", "actB": "Chaque jour du mois en un coup d’œil", "actDay": "{n} missions · {xp} XP", "actNoDay": "Rien ce jour-là", "actLess": "Moins", "actMore": "Plus", "actTot": "{n} jours actifs"}, "de": {"modeTimer": "Mit Timer", "modeTick": "Nur abhaken", "tickBtn": "Erledigt", "doneT": "Diese Mission ist erledigt", "doneB": "Gut gemacht! Wenn sie sich wiederholt, kommt sie rechtzeitig wieder.", "planTab": "Wochenplan", "catsTab": "Kategorien", "planAdd": "Zum Plan hinzufügen", "planEmpty": "Für diesen Tag ist nichts geplant.", "planFrom": "Von", "planTo": "Bis", "planRemb": "Vorher erinnern", "minN": "{n} Min.", "planNow": "Jetzt", "planMissed": "Verpasst", "planOpens": "Ab {t}", "planT": "{m} steht an", "planB": "In {n} Minuten ({t}). Zeit, sich bereit zu machen.", "planErr": "Das Ende muss nach dem Start liegen", "planTitle": "Was machst du?", "catL": "Kategorie", "repOn": "Wiederholen an", "sdMore": "Details und Diagramme", "sdTitle": "Dein Fortschritt", "sdLead": "Die meiste Zeit der letzten 30 Tage: {c}, {h}", "sdSkills": "Deine Balance", "sdBy": "In {c}", "sdTop": "Am meisten geübt: {x}", "sdBest": "Größter Fortschritt: {x}", "sdNoData": "Noch zu wenig Daten. Erledige ein paar Missionen.", "sdLast30": "Letzte 30 Tage", "tu1T": "Erstelle Missionen", "tu1B": "Mit Timer oder nur abhaken. Wiederhole sie an gewählten Tagen. Einmalige Missionen verschwinden nach einem Tag.", "tu2T": "Bleib fokussiert", "tu2B": "Läuft eine Mission, sind die anderen gesperrt. Am Ende klingelt ein Alarm.", "tu3T": "Plane deine Woche", "tu3B": "Lege für jede Aufgabe ein Zeitfenster fest. Sie erscheint in den heutigen Missionen, kurz vorher gibt es eine Erinnerung.", "tu4T": "Deine Begleiter", "tu4B": "Jede Kategorie hat eine Figur, die dir schreibt und dich anspornt.", "tu5T": "Sammle XP und steige auf", "tu5B": "XP hängt von Dauer und Art ab. Steige von Level 1 bis Sokrates auf.", "tu6T": "Sieh deinen Fortschritt", "tu6B": "In den Statistiken wechselst du zwischen Radar und Linie, öffnest jede Kategorie und siehst deinen Monat auf einen Blick.", "tu7T": "Erinnerungen aufs Handy", "tu7B": "Die Figuren melden sich ab und zu, auch bei geschlossener App. Nie zu oft.", "sdSpent": "Meiste Zeit", "sdTimeMost": "Meiste Zeit", "sdTimeLeast": "Wenigste Zeit", "sdProgMost": "Meister Fortschritt", "sdProgLeast": "Wenigster Fortschritt", "chRadar": "Radar", "chLine": "Linie", "lineT": "Zeit pro Tag", "actT": "Monatsaktivität", "actB": "Jeder Tag des Monats im Blick", "actDay": "{n} Missionen · {xp} XP", "actNoDay": "Nichts an diesem Tag", "actLess": "Weniger", "actMore": "Mehr", "actTot": "{n} aktive Tage"}, "pt": {"modeTimer": "Com timer", "modeTick": "Só marcar", "tickBtn": "Concluído", "doneT": "Você já fez esta missão", "doneB": "Muito bem! Se for recorrente, volta no dia certo.", "planTab": "Plano semanal", "catsTab": "Categorias", "planAdd": "Adicionar ao plano", "planEmpty": "Nada planejado para este dia.", "planFrom": "Das", "planTo": "Até", "planRemb": "Lembrar antes", "minN": "{n} min", "planNow": "Agora", "planMissed": "Perdida", "planOpens": "Abre às {t}", "planT": "{m} está chegando", "planB": "Em {n} minutos ({t}). Hora de se preparar.", "planErr": "O fim deve ser depois do início", "planTitle": "O que vai fazer?", "catL": "Categoria", "repOn": "Repetir em", "sdMore": "Detalhes e gráficos", "sdTitle": "Seu progresso", "sdLead": "Quase todo o seu tempo em 30 dias foi para {c}: {h}", "sdSkills": "Seu equilíbrio", "sdBy": "Dentro de {c}", "sdTop": "Mais praticado: {x}", "sdBest": "Maior progresso: {x}", "sdNoData": "Ainda há poucos dados. Conclua algumas missões.", "sdLast30": "Últimos 30 dias", "tu1T": "Crie missões", "tu1B": "Com timer ou só marcando. Repita nos dias que escolher. As de uma vez somem depois de um dia.", "tu2T": "Mantenha o foco", "tu2B": "Ao iniciar uma missão, as outras bloqueiam. No fim, um alarme toca.", "tu3T": "Planeje sua semana", "tu3B": "Defina um intervalo para cada tarefa. Ela aparece nas missões de hoje, com um lembrete pouco antes.", "tu4T": "Seus guias", "tu4B": "Cada categoria tem um personagem que te escreve e incentiva.", "tu5T": "Ganhe XP e suba de nível", "tu5B": "O XP depende do tempo e do tipo. Suba do nível 1 até Sócrates.", "tu6T": "Veja seu progresso", "tu6B": "Nas estatísticas, alterne entre radar e linhas, entre em cada categoria e veja seu mês num relance.", "tu7T": "Lembretes no celular", "tu7B": "Os personagens te escrevem de vez em quando, mesmo com o app fechado. Sem exagero.", "sdSpent": "Mais tempo gasto", "sdTimeMost": "Mais tempo", "sdTimeLeast": "Menos tempo", "sdProgMost": "Mais progresso", "sdProgLeast": "Menos progresso", "chRadar": "Radar", "chLine": "Linha", "lineT": "Tempo por dia", "actT": "Atividade do mês", "actB": "Veja cada dia do mês", "actDay": "{n} missões · {xp} XP", "actNoDay": "Nada nesse dia", "actLess": "Menos", "actMore": "Mais", "actTot": "{n} dias ativos"}, "it": {"modeTimer": "Con timer", "modeTick": "Solo spunta", "tickBtn": "Fatto", "doneT": "Hai già fatto questa missione", "doneB": "Bravo! Se si ripete, tornerà al momento giusto.", "planTab": "Piano settimanale", "catsTab": "Categorie", "planAdd": "Aggiungi al piano", "planEmpty": "Niente in programma per questo giorno.", "planFrom": "Dalle", "planTo": "Alle", "planRemb": "Ricordamelo prima", "minN": "{n} min", "planNow": "Ora", "planMissed": "Persa", "planOpens": "Si apre alle {t}", "planT": "{m} sta per iniziare", "planB": "Tra {n} minuti ({t}). È ora di prepararsi.", "planErr": "La fine deve essere dopo l’inizio", "planTitle": "Cosa farai?", "catL": "Categoria", "repOn": "Ripeti il", "sdMore": "Dettagli e grafici", "sdTitle": "I tuoi progressi", "sdLead": "Negli ultimi 30 giorni hai dedicato più tempo a {c}: {h}", "sdSkills": "Il tuo equilibrio", "sdBy": "In {c}", "sdTop": "Più praticato: {x}", "sdBest": "Maggiori progressi: {x}", "sdNoData": "Non ci sono ancora abbastanza dati. Completa qualche missione.", "sdLast30": "Ultimi 30 giorni", "tu1T": "Crea missioni", "tu1B": "Con timer o solo con una spunta. Ripetila nei giorni scelti. Le missioni singole spariscono dopo un giorno.", "tu2T": "Resta concentrato", "tu2B": "Quando una missione parte, le altre si bloccano. A fine tempo suona una sveglia.", "tu3T": "Pianifica la settimana", "tu3B": "Imposta una fascia oraria per ogni attività. Compare tra le missioni di oggi, con un promemoria poco prima.", "tu4T": "Le tue guide", "tu4B": "Ogni categoria ha un personaggio che ti scrive e ti incoraggia.", "tu5T": "Guadagna XP e sali", "tu5B": "L’XP dipende da durata e tipo. Sali dal livello 1 fino a Socrate.", "tu6T": "Guarda i progressi", "tu6B": "Nelle statistiche passa dal radar alle linee, entra in ogni categoria e guarda il tuo mese a colpo d’occhio.", "tu7T": "Promemoria sul telefono", "tu7B": "I personaggi ti scrivono ogni tanto, anche ad app chiusa. Mai troppo spesso.", "sdSpent": "Più tempo dedicato", "sdTimeMost": "Più tempo", "sdTimeLeast": "Meno tempo", "sdProgMost": "Più progressi", "sdProgLeast": "Meno progressi", "chRadar": "Radar", "chLine": "Linee", "lineT": "Tempo al giorno", "actT": "Attività mensile", "actB": "Ogni giorno del mese a colpo d’occhio", "actDay": "{n} missioni · {xp} XP", "actNoDay": "Niente quel giorno", "actLess": "Meno", "actMore": "Più", "actTot": "{n} giorni attivi"}, "tr": {"modeTimer": "Zamanlayıcılı", "modeTick": "Sadece işaretle", "tickBtn": "Tamamlandı", "doneT": "Bu görevi zaten yaptın", "doneB": "Aferin! Tekrarlıysa zamanı gelince geri döner.", "planTab": "Haftalık plan", "catsTab": "Kategoriler", "planAdd": "Plana ekle", "planEmpty": "Bu gün için plan yok.", "planFrom": "Başlangıç", "planTo": "Bitiş", "planRemb": "Öncesinde hatırlat", "minN": "{n} dk", "planNow": "Şimdi", "planMissed": "Kaçtı", "planOpens": "{t} saatinde açılır", "planT": "{m} yaklaşıyor", "planB": "{n} dakika sonra ({t}). Hazırlanma zamanı.", "planErr": "Bitiş, başlangıçtan sonra olmalı", "planTitle": "Ne yapacaksın?", "catL": "Kategori", "repOn": "Tekrar günleri", "sdMore": "Ayrıntılar ve grafikler", "sdTitle": "İlerlemen", "sdLead": "Son 30 günde en çok {c} için çalıştın: {h}", "sdSkills": "Dengen", "sdBy": "{c} içinde", "sdTop": "En çok çalışılan: {x}", "sdBest": "En büyük ilerleme: {x}", "sdNoData": "Henüz yeterli veri yok. Birkaç görev tamamla.", "sdLast30": "Son 30 gün", "tu1T": "Görev oluştur", "tu1B": "Zamanlayıcılı ya da sadece işaretle. Seçtiğin günlerde tekrarla. Tek seferlik görevler bir gün sonra silinir.", "tu2T": "Odaklan", "tu2B": "Bir görev başlayınca diğerleri kilitlenir. Süre bitince alarm çalar.", "tu3T": "Haftanı planla", "tu3B": "Her iş için bir zaman aralığı belirle. Bugünün görevlerinde görünür, hemen öncesinde hatırlatma gelir.", "tu4T": "Rehberlerin", "tu4B": "Her kategorinin sana yazıp seni cesaretlendiren bir karakteri var.", "tu5T": "XP kazan, seviye atla", "tu5B": "XP süreye ve türe bağlı. 1. seviyeden Sokrates’e çık.", "tu6T": "İlerlemeni gör", "tu6B": "İstatistiklerde radar ile çizgi grafiği arasında geç, her kategoriye gir, ayını tek bakışta gör.", "tu7T": "Telefonuna hatırlatma", "tu7B": "Karakterler uygulama kapalıyken bile ara sıra yazar. Asla sık değil.", "sdSpent": "En çok harcanan süre", "sdTimeMost": "En çok süre", "sdTimeLeast": "En az süre", "sdProgMost": "En çok ilerleme", "sdProgLeast": "En az ilerleme", "chRadar": "Radar", "chLine": "Çizgi", "lineT": "Günlük süre", "actT": "Aylık etkinlik", "actB": "Ayın her gününü gör", "actDay": "{n} görev · {xp} XP", "actNoDay": "O gün bir şey yok", "actLess": "Az", "actMore": "Çok", "actTot": "{n} aktif gün"}, "ru": {"modeTimer": "С таймером", "modeTick": "Просто отметить", "tickBtn": "Готово", "doneT": "Ты уже выполнил это задание", "doneB": "Молодец! Если задание повторяется, оно вернётся вовремя.", "planTab": "План на неделю", "catsTab": "Категории", "planAdd": "Добавить в план", "planEmpty": "На этот день ничего не запланировано.", "planFrom": "С", "planTo": "До", "planRemb": "Напомнить заранее", "minN": "{n} мин", "planNow": "Сейчас", "planMissed": "Пропущено", "planOpens": "С {t}", "planT": "Скоро: {m}", "planB": "Через {n} мин ({t}). Пора готовиться.", "planErr": "Конец должен быть позже начала", "planTitle": "Что будешь делать?", "catL": "Категория", "repOn": "Повторять в", "sdMore": "Подробности и графики", "sdTitle": "Твой прогресс", "sdLead": "Больше всего за 30 дней ушло на {c}: {h}", "sdSkills": "Твой баланс", "sdBy": "Внутри: {c}", "sdTop": "Чаще всего: {x}", "sdBest": "Больше всего прогресс: {x}", "sdNoData": "Данных пока мало. Выполни несколько заданий.", "sdLast30": "Последние 30 дней", "tu1T": "Создавай задания", "tu1B": "С таймером или просто отметкой. Повторяй в выбранные дни. Разовые миссии исчезают через день.", "tu2T": "Сохраняй фокус", "tu2B": "Пока идёт задание, остальные заблокированы. По окончании звонит будильник.", "tu3T": "Спланируй неделю", "tu3B": "Задай для каждого дела временное окно. Оно появится среди миссий дня, а чуть раньше придёт напоминание.", "tu4T": "Твои проводники", "tu4B": "У каждой категории есть персонаж, который пишет и подбадривает.", "tu5T": "Копи XP и расти", "tu5B": "XP зависит от времени и типа задания. От 1-го уровня до Сократа.", "tu6T": "Смотри прогресс", "tu6B": "В статистике переключайся между радаром и линией, заходи в каждую категорию и смотри месяц целиком.", "tu7T": "Напоминания на телефоне", "tu7B": "Персонажи пишут время от времени, даже при закрытом приложении. Не часто.", "sdSpent": "Больше всего времени", "sdTimeMost": "Больше времени", "sdTimeLeast": "Меньше времени", "sdProgMost": "Больше прогресса", "sdProgLeast": "Меньше прогресса", "chRadar": "Радар", "chLine": "Линия", "lineT": "Время по дням", "actT": "Активность за месяц", "actB": "Каждый день месяца", "actDay": "{n} миссий · {xp} XP", "actNoDay": "В этот день ничего", "actLess": "Меньше", "actMore": "Больше", "actTot": "{n} активных дней"}, "zh": {"modeTimer": "计时", "modeTick": "仅打勾", "tickBtn": "完成", "doneT": "你已经完成了这个任务", "doneB": "做得好！如果是重复任务，到时间会再次出现。", "planTab": "每周计划", "catsTab": "分类", "planAdd": "加入计划", "planEmpty": "这一天没有安排。", "planFrom": "开始", "planTo": "结束", "planRemb": "提前提醒", "minN": "{n} 分钟", "planNow": "现在", "planMissed": "已错过", "planOpens": "{t} 开始", "planT": "{m} 即将开始", "planB": "{n} 分钟后（{t}）。该准备了。", "planErr": "结束时间必须晚于开始时间", "planTitle": "要做什么？", "catL": "分类", "repOn": "重复日", "sdMore": "详情与图表", "sdTitle": "你的进展", "sdLead": "最近30天你在「{c}」上花的时间最多：{h}", "sdSkills": "你的平衡", "sdBy": "{c} 详情", "sdTop": "最常练习：{x}", "sdBest": "进步最大：{x}", "sdNoData": "数据还不够，先完成几个任务吧。", "sdLast30": "最近30天", "tu1T": "创建任务", "tu1B": "可计时，也可只打勾。可在指定日期重复。一次性任务一天后自动消失。", "tu2T": "保持专注", "tu2B": "任务开始后，其他任务会锁定。时间到了会响铃。", "tu3T": "规划你的一周", "tu3B": "为每件事设定时间段。它会出现在今日任务里，并在开始前提醒你。", "tu4T": "认识你的向导", "tu4B": "每个分类都有一位角色给你发消息、为你加油。", "tu5T": "赚取 XP 升级", "tu5B": "XP 取决于时长和类型。从 1 级一路升到苏格拉底。", "tu6T": "查看你的进展", "tu6B": "在统计里切换雷达图与折线图，进入每个分类，一眼看清整个月。", "tu7T": "手机提醒", "tu7B": "角色偶尔会给你发消息，即使应用已关闭，不会太频繁。", "sdSpent": "用时最多", "sdTimeMost": "用时最多", "sdTimeLeast": "用时最少", "sdProgMost": "进步最大", "sdProgLeast": "进步最小", "chRadar": "雷达", "chLine": "折线", "lineT": "每日用时", "actT": "本月活跃度", "actB": "一眼看遍整月", "actDay": "{n} 个任务 · {xp} XP", "actNoDay": "当天没有记录", "actLess": "少", "actMore": "多", "actTot": "{n} 天有记录"}, "ja": {"modeTimer": "タイマーあり", "modeTick": "チェックのみ", "tickBtn": "完了", "doneT": "このミッションは完了済みです", "doneB": "お疲れさま！繰り返し設定なら、また予定の日に出てきます。", "planTab": "週間プラン", "catsTab": "カテゴリ", "planAdd": "プランに追加", "planEmpty": "この日の予定はありません。", "planFrom": "開始", "planTo": "終了", "planRemb": "事前に通知", "minN": "{n}分", "planNow": "今", "planMissed": "逃した", "planOpens": "{t}から", "planT": "{m} がもうすぐ", "planB": "{n}分後（{t}）。準備しましょう。", "planErr": "終了は開始より後にしてください", "planTitle": "何をする？", "catL": "カテゴリ", "repOn": "繰り返す曜日", "sdMore": "詳細とグラフ", "sdTitle": "あなたの成長", "sdLead": "直近30日で最も時間を使ったのは{c}：{h}", "sdSkills": "バランス", "sdBy": "{c} の内訳", "sdTop": "一番多い：{x}", "sdBest": "一番伸びた：{x}", "sdNoData": "まだデータが足りません。いくつかミッションを完了しましょう。", "sdLast30": "直近30日", "tu1T": "ミッションを作る", "tu1B": "タイマー付きでも、チェックだけでもOK。好きな曜日に繰り返せます。単発のミッションは1日で消えます。", "tu2T": "集中しよう", "tu2B": "開始すると他のミッションはロックされ、時間になるとアラームが鳴ります。", "tu3T": "1週間を計画", "tu3B": "各タスクに時間帯を設定。今日のミッションに表示され、直前に通知が届きます。", "tu4T": "案内人たち", "tu4B": "カテゴリごとにキャラクターが応援メッセージをくれます。", "tu5T": "XPを集めてレベルアップ", "tu5B": "XPは時間と種類で決まります。レベル1からソクラテスまで。", "tu6T": "成長を見る", "tu6B": "統計ではレーダーと折れ線を切り替え、各カテゴリを開いて、月の様子をひと目で確認できます。", "tu7T": "スマホで通知", "tu7B": "アプリを閉じていても、キャラが時々メッセージを送ります。頻繁ではありません。", "sdSpent": "最も多く使った時間", "sdTimeMost": "最長時間", "sdTimeLeast": "最短時間", "sdProgMost": "最も成長", "sdProgLeast": "成長が最小", "chRadar": "レーダー", "chLine": "折れ線", "lineT": "1日あたりの時間", "actT": "月間アクティビティ", "actB": "月の毎日をひと目で", "actDay": "{n}件 · {xp} XP", "actNoDay": "この日は記録なし", "actLess": "少", "actMore": "多", "actTot": "{n}日アクティブ"}, "ko": {"modeTimer": "타이머 사용", "modeTick": "체크만", "tickBtn": "완료", "doneT": "이미 완료한 미션이에요", "doneB": "잘했어요! 반복 미션이면 때가 되면 다시 나와요.", "planTab": "주간 계획", "catsTab": "카테고리", "planAdd": "계획에 추가", "planEmpty": "이 날은 계획이 없어요.", "planFrom": "시작", "planTo": "종료", "planRemb": "시작 전 알림", "minN": "{n}분", "planNow": "지금", "planMissed": "놓침", "planOpens": "{t}부터", "planT": "{m} 곧 시작", "planB": "{n}분 뒤({t}). 준비할 시간이에요.", "planErr": "종료는 시작 이후여야 해요", "planTitle": "무엇을 할까요?", "catL": "카테고리", "repOn": "반복 요일", "sdMore": "자세히 보기", "sdTitle": "나의 성장", "sdLead": "최근 30일 동안 가장 많은 시간은 {c}: {h}", "sdSkills": "균형", "sdBy": "{c} 내부", "sdTop": "가장 많이 한 것: {x}", "sdBest": "가장 늘어난 것: {x}", "sdNoData": "아직 데이터가 부족해요. 미션을 몇 개 완료해 보세요.", "sdLast30": "최근 30일", "tu1T": "미션 만들기", "tu1B": "타이머를 쓰거나 체크만 해도 돼요. 원하는 요일에 반복할 수 있어요. 한 번짜리 미션은 하루 뒤 사라져요.", "tu2T": "집중하기", "tu2B": "시작하면 다른 미션은 잠기고, 시간이 끝나면 알람이 울려요.", "tu3T": "한 주 계획하기", "tu3B": "할 일마다 시간대를 정하세요. 오늘의 미션에 나타나고, 시작 직전에 알림이 와요.", "tu4T": "나의 안내자들", "tu4B": "카테고리마다 응원 메시지를 보내는 캐릭터가 있어요.", "tu5T": "XP를 모아 레벨업", "tu5B": "XP는 시간과 종류에 따라 달라요. 1레벨에서 소크라테스까지.", "tu6T": "성장 확인하기", "tu6B": "통계에서 레이더와 꺾은선 차트를 전환하고, 각 카테고리로 들어가 한 달을 한눈에 확인하세요.", "tu7T": "휴대폰 알림", "tu7B": "앱이 꺼져 있어도 가끔 캐릭터가 메시지를 보내요. 자주는 아니에요.", "sdSpent": "가장 많이 쓴 시간", "sdTimeMost": "가장 많은 시간", "sdTimeLeast": "가장 적은 시간", "sdProgMost": "가장 큰 성장", "sdProgLeast": "가장 작은 성장", "chRadar": "레이더", "chLine": "꺾은선", "lineT": "일별 시간", "actT": "월간 활동", "actB": "한 달을 한눈에", "actDay": "{n}개 · {xp} XP", "actNoDay": "이날은 기록 없음", "actLess": "적음", "actMore": "많음", "actTot": "활동한 날 {n}일"}, "hi": {"modeTimer": "टाइमर के साथ", "modeTick": "सिर्फ़ टिक", "tickBtn": "पूरा हुआ", "doneT": "यह मिशन आप पूरा कर चुके हैं", "doneB": "बहुत बढ़िया! अगर दोहराव है तो सही समय पर फिर आएगा।", "planTab": "साप्ताहिक योजना", "catsTab": "श्रेणियाँ", "planAdd": "योजना में जोड़ें", "planEmpty": "इस दिन के लिए कुछ नहीं है।", "planFrom": "से", "planTo": "तक", "planRemb": "पहले याद दिलाएँ", "minN": "{n} मिनट", "planNow": "अभी", "planMissed": "छूट गया", "planOpens": "{t} से", "planT": "{m} जल्द शुरू", "planB": "{n} मिनट में ({t})। तैयार होने का समय।", "planErr": "समाप्ति समय शुरुआत के बाद होना चाहिए", "planTitle": "आप क्या करेंगे?", "catL": "श्रेणी", "repOn": "दोहराएँ", "sdMore": "विवरण और चार्ट", "sdTitle": "आपकी प्रगति", "sdLead": "पिछले 30 दिनों में सबसे ज़्यादा समय {c} को गया: {h}", "sdSkills": "आपका संतुलन", "sdBy": "{c} के अंदर", "sdTop": "सबसे ज़्यादा: {x}", "sdBest": "सबसे ज़्यादा प्रगति: {x}", "sdNoData": "अभी पर्याप्त डेटा नहीं है। कुछ मिशन पूरे करें।", "sdLast30": "पिछले 30 दिन", "tu1T": "मिशन बनाएँ", "tu1B": "टाइमर के साथ या बस टिक करके। चुने हुए दिनों में दोहराएँ। एक बार वाले मिशन एक दिन बाद हट जाते हैं।", "tu2T": "ध्यान लगाएँ", "tu2B": "मिशन शुरू होते ही बाकी लॉक हो जाते हैं। समय पूरा होने पर अलार्म बजता है।", "tu3T": "सप्ताह की योजना", "tu3B": "हर काम के लिए समय-सीमा तय करें। वह आज के मिशनों में दिखता है और शुरू होने से ठीक पहले याद दिलाया जाता है।", "tu4T": "आपके मार्गदर्शक", "tu4B": "हर श्रेणी का एक पात्र है जो संदेश भेजकर हौसला देता है।", "tu5T": "XP कमाएँ, आगे बढ़ें", "tu5B": "XP समय और प्रकार पर निर्भर है। स्तर 1 से सुकरात तक।", "tu6T": "अपनी प्रगति देखें", "tu6B": "आँकड़ों में रडार और रेखा चार्ट के बीच बदलें, हर श्रेणी में जाएँ और पूरा महीना एक नज़र में देखें।", "tu7T": "फ़ोन पर रिमाइंडर", "tu7B": "ऐप बंद होने पर भी पात्र कभी-कभी संदेश भेजते हैं। बार-बार नहीं।", "sdSpent": "सबसे ज़्यादा समय", "sdTimeMost": "सबसे ज़्यादा समय", "sdTimeLeast": "सबसे कम समय", "sdProgMost": "सबसे ज़्यादा प्रगति", "sdProgLeast": "सबसे कम प्रगति", "chRadar": "रडार", "chLine": "रेखा", "lineT": "प्रतिदिन समय", "actT": "मासिक गतिविधि", "actB": "महीने का हर दिन एक नज़र में", "actDay": "{n} मिशन · {xp} XP", "actNoDay": "उस दिन कुछ नहीं", "actLess": "कम", "actMore": "ज़्यादा", "actTot": "{n} सक्रिय दिन"}};for(const l in N8)Object.assign(T[l]||(T[l]={}),N8[l]);
 
 const LV=[[0,'تازه‌وارد','Newcomer'],[500,'کنجکاو','Curious'],[1200,'شاگرد','Apprentice'],[2200,'رهرو','Seeker'],[3500,'جنگجو','Warrior'],[5200,'استادکار','Craftsman'],[7500,'به پشتکار فردوسی','Ferdowsi’s grit'],[10500,'به دانش ابن‌سینا','Avicenna’s knowledge'],[15000,'به خرد ارسطو','Aristotle’s reason'],[21000,'سقراط','Socrates']];
 
@@ -697,7 +867,7 @@ function portrait(id,bg=0,flip=false){
   p=[head+defs+b+'</svg>',head+fl.join('')+'</svg>',head+defs+f+'</svg>'];PCACHE.set(key,p)}
  return `<span class="pt">${layer(p[0])}${layer(p[1],'fl f'+(bg%3))}${layer(p[2],'',esc(cname(id)))}</span>`;
 }
-const fresh=()=>({theme:'auto',cats:['sport','study','life','art'].map(id=>({id,name:''})),lang:null,name:'',photo:'',xp:0,missions:[],log:[],msgs:[],active:null,offset:0,opens:0,reward:{text:'',every:3,claimed:0},nudged:{}});
+const fresh=()=>({theme:'auto',cats:['sport','study','life','art'].map(id=>({id,name:''})),lang:null,name:'',photo:'',xp:0,missions:[],log:[],msgs:[],active:null,offset:0,opens:0,reward:{text:'',every:3,claimed:0},nudged:{},plan:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('evolve1'));if(s)S=Object.assign(fresh(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem('evolve1',JSON.stringify(S))}catch(e){}};
@@ -759,7 +929,8 @@ T.fa.lv=LV.map(l=>l[1]);T.en.lv=LV.map(l=>l[2]);
 const lvl=()=>LV.reduce((a,l,i)=>S.xp>=l[0]?i:a,0);
 const ltitle=i=>t('lv')[i];
 const doneToday=m=>m.done.some(d=>day(d)===day(now()));
-const openMs=c=>S.missions.filter(m=>(!c||m.cat===c)&&(m.repeat?!doneToday(m):!m.done.length));
+const dueOn=(m,d=new Date(now()))=>!m.repeat||!m.days||!m.days.length||m.days.includes(d.getDay());
+const openMs=c=>S.missions.filter(m=>(!c||m.cat===c)&&dueOn(m)&&(m.repeat?!doneToday(m):!m.done.length));
 function streak(){const d=new Set(S.log.map(l=>day(l.ts)));let n=0,x=now();if(!d.has(day(x)))x-=DAY;while(d.has(day(x))){n++;x-=DAY}return n}
 function levelCard(){const i=lvl(),a=LV[i][0],b=(LV[i+1]||LV[i])[0],p=b>a?(S.xp-a)/(b-a)*100:100;return `<div class="card col" style="gap:8px"><div class="row sb"><b>✦ ${t('level')} ${nf(i+1)} · ${ltitle(i)}</b><span class="mu">${nf(S.xp)}${b>a?' / '+nf(b):''} XP</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}
 const myAva=()=>S.photo?`<span class="ava"><img src="${S.photo}" alt=""></span>`:`<span class="ava">${esc((S.name||'?')[0])}</span>`;
@@ -768,7 +939,7 @@ fire:`<path d="M17 2C19 9 27 12 27 20a11 11 0 0 1-22 0c0-5 3-7 4-11 2 2 3 4 3 6 
 cup:`<path d="M9 7H4v3c0 4 3 6 7 6M23 7h5v3c0 4-3 6-7 6" stroke="url(#gG)" stroke-width="2.500" fill="none"/><path d="M8 4h16v8a8 8 0 0 1-16 0z" fill="url(#gG)"/><path d="M14 19h4v6h-4zM9 25h14v4H9z" fill="url(#gG)"/><path d="M16 7l1.400 3 3 .400-2.200 2 .600 3-2.800-1.500-2.800 1.500.600-3-2.200-2 3-.400z" fill="#fff6c8"/>`,
 clock:`<circle cx="16" cy="16" r="12" fill="#a36bff33" stroke="url(#gP)" stroke-width="3"/><path d="M16 9v7.500l5 3" stroke="#eaddff" stroke-width="3" fill="none" stroke-linecap="round"/>`};
 const gi=k=>`<svg class="gi" viewBox="0 0 32 32" aria-hidden="true">${GI[k]}</svg>`;
-function tiles(){const h=S.log.filter(l=>now()-l.ts<7*DAY).reduce((a,l)=>a+l.min,0)/60;return `<div class="tiles">${[['done','#5a8cff',nf(S.log.length),t('done')],['fire','#ff8a3d',nf(streak()),t('streak')],['cup','#ffc64a',t('level')+' '+nf(lvl()+1),ltitle(lvl())],['clock','#b07aff',nf(Math.round(h*10)/10)+(lang()==='en'?'h':''),t('week')]].map(x=>`<div style="--c:${x[1]}">${gi(x[0])}<span><b>${x[2]}</b>${x[3]}</span></div>`).join('')}</div>`}
+function tiles(){const h=S.log.filter(l=>now()-l.ts<7*DAY).reduce((a,l)=>a+l.min,0)/60;return `<div class="tiles">${[['done','#6f86d6',nf(S.log.length),t('done')],['fire','#d98a5c',nf(streak()),t('streak')],['cup','#d1b36b',t('level')+' '+nf(lvl()+1),ltitle(lvl())],['clock','#9a86d0',nf(Math.round(h*10)/10)+(lang()==='en'?'h':''),t('week')]].map(x=>`<div style="--c:${x[1]}">${gi(x[0])}<span><b>${x[2]}</b>${x[3]}</span></div>`).join('')}</div>`}
 function statsRow(){return tiles()}
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',missions:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l8-8"/>',stats:'<path d="M5 21v-7M12 21V4M19 21V10"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6z"/>'};
@@ -800,7 +971,7 @@ function render(){
  clearTimeout(render.t);if(!same)render.t=setTimeout(()=>{const c=app.firstElementChild;if(c){c.classList.remove('enter');c.classList.add('still')}},1100);
 }
 function heroArt(){
- const k=tod(),P={day:{sky:['#5aa9ff','#bfe4ff','#eef6ff'],orb:['#fffbe0','#ffd94a','#ffb52e'],glow:'#ffe066',cloud:'#ffffff',b1:'#7fa8e6',b2:'#5f8bd6',fig:'#1e3a6e',win:'#fff3b0',rim:'#ffd94a'},eve:{sky:['#5a1f3a','#e8743a','#2b150c'],orb:['#fff0c8','#ffb04a','#e8641e'],glow:'#ff9a3d',cloud:'#c4562e',b1:'#5a2414',b2:'#46190e',fig:'#22100a',win:'#ffd28a',rim:'#ffb46a'},night:{sky:['#14104a','#4b2a94','#0c0a1f'],orb:['#f3ecff','#b79bf5','#6a47c0'],glow:'#a36bff',cloud:'#3b2784',b1:'#231a58',b2:'#2c2070',fig:'#0f0a2c',win:'#c9a8ff',rim:'#b79bf5'}}[k];
+ const k=tod(),P={day:{sky:['#5aa9ff','#bfe4ff','#eef6ff'],orb:['#fffbe0','#ffd94a','#ffb52e'],glow:'#ffe066',cloud:'#ffffff',b1:'#7fa8e6',b2:'#5f8bd6',fig:'#1e3a6e',win:'#fff3b0',rim:'#ffd94a'},eve:{sky:['#3b2a33','#b07a58','#17120f'],orb:['#f6e6c8','#d9a468','#a8643a'],glow:'#c98a55',cloud:'#8a5a40',b1:'#3a2519',b2:'#2e1d14',fig:'#1a110c',win:'#e6c392',rim:'#d9a468'},night:{sky:['#101018','#2a2940','#0b0b10'],orb:['#f1eef8','#b4aed0','#6c668f'],glow:'#8a84b8',cloud:'#2c2b45',b1:'#1a1a2a',b2:'#212135',fig:'#0b0b12',win:'#cfc6e6',rim:'#b4aed0'}}[k];
  let stars='',sky='';for(let i=0;i<40;i++)if(Math.hypot((i*97)%390-300,(i*53)%170-62)>104)stars+=`<circle cx="${(i*97)%390}" cy="${(i*53)%170}" r="${i%5?.8:1.5}" fill="#fff" opacity="${.3+(i%4)*.18}"/>`;
  for(let i=0;i<24;i++){const x=i*17-4,h=24+((i*41)%58)+(i>14?20:0);sky+=`<path d="M${x} 270V${238-h}h6v-9h2v9h6V270z" fill="${i%2?P.b1:P.b2}"/>`;for(let y=242-h;y<232;y+=13)if((i+y)%3===0)sky+=`<rect x="${x+4}" y="${y}" width="2" height="3" fill="${P.win}"/>`}
  const head='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 270" preserveAspectRatio="xMaxYMax slice">';
@@ -812,14 +983,14 @@ function heroArt(){
 }
 function levelBtn(){const i=lvl(),a=LV[i][0],b=(LV[i+1]||LV[i])[0],p=b>a?(S.xp-a)/(b-a)*100:100;return `<button class="card lv" data-a="tab" data-v="stats"><div class="row"><svg class="emblem" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3L54 17V43L30 57L6 43V17Z" fill="url(#gP)" opacity=".35" stroke="url(#gP)" stroke-width="2"/><path d="M19 28L30 17L41 28M19 41L30 30L41 41" fill="none" stroke="url(#gS)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="grow"><b style="font-size:19px">${t('level')} ${nf(i+1)}</b><div class="mu">${nf(S.xp)}${b>a?' / '+nf(b):''} XP · ${ltitle(i)}</div></div><span style="font-size:26px;color:var(--mu)">${isRtl()?'‹':'›'}</span></div><div class="bar"><i style="width:${p}%"></i></div></button>`}
 const who=m=>charFor(m.cat,m.title,Math.max(0,S.missions.indexOf(m)));
-function mcard(m,i){const ch=who(m),d=doneToday(m);return `<div class="ms${S.active?(S.active.id===m.id?' live':' lockd'):''}" style="animation-delay:${i*.06}s"><button class="open" data-a="open" data-v="${m.id}" aria-label="${esc(m.title)}">${portrait(ch,seed+i,(seed+i)%2)}</button>${icon(iconFor(m.cat,m.title))}${S.active&&S.active.id!==m.id?LOCKI:''}<span class="who">${cname(ch)}</span><div class="txt"><b>${esc(cn(m.cat))}</b><span>${esc(m.title)}</span><em><svg viewBox="0 0 24 24"><path d="${IP.star}" fill="url(#gS)"/></svg>${nf(xpOf(m))} XP</em></div><button class="ck ${d?'on':''}" data-a="${d?'open':'start'}" data-v="${m.id}" aria-label="${t('start')}">${d?'✓':''}</button></div>`}
+function mcard(m,i){const ch=who(m),d=doneToday(m);return `<div class="ms${S.active?(S.active.id===m.id?' live':' lockd'):''}${d?' donec':''}" data-mid="${m.id}" style="animation-delay:${i*.06}s"><button class="open" data-a="open" data-v="${m.id}" aria-label="${esc(m.title)}">${portrait(ch,seed+i,(seed+i)%2)}</button>${icon(iconFor(m.cat,m.title))}${S.active&&S.active.id!==m.id?LOCKI:''}<span class="who">${cname(ch)}</span><div class="txt"><b>${esc(cn(m.cat))}</b><span>${esc(m.title)}</span><em><svg viewBox="0 0 24 24"><path d="${IP.star}" fill="url(#gS)"/></svg>${nf(xpOf(m))} XP</em></div><button class="ck ${d?'on':''}" data-a="${d?'open':m.kind==='tick'?'tick':'start'}" data-v="${m.id}" aria-label="${m.kind==='tick'?t('tickBtn'):t('start')}">${d?'✓':''}</button></div>`}
 function home(){
  const h={day:9,eve:18,night:23}[S.theme]??new Date(now()).getHours(),g=h>=5&&h<12?'morning':h>=12&&h<17?'noon':h>=17&&h<21?'evening':'night';
- const list=[...openMs(),...S.missions.filter(doneToday)],last=S.msgs[0],hrs=S.log.filter(l=>now()-l.ts<7*DAY).reduce((a,l)=>a+l.min,0)/60;
+ const plans=homePlans(),list=[...openMs(),...S.missions.filter(doneToday)],last=S.msgs[0],hrs=S.log.filter(l=>now()-l.ts<7*DAY).reduce((a,l)=>a+l.min,0)/60;
  return `<header class="hero">${heroArt()}<div class="brand"><h1 class="logo">${logoMark(34,'lmh')}<span>Evolve</span></h1><small>Level up your real life.</small></div><button class="plus" data-a="quick" aria-label="${t('add')}">+</button><div class="hi"><span dir="auto">${t(g)}</span><b dir="auto">${esc(S.name)}</b></div></header>
  ${levelBtn()}
- <div class="row sb"><h2 style="font-size:19px">${t('todayM')}</h2><span class="pill">● ${t('active',{n:nf(openMs().length)})}</span></div>
- ${list.length?`<div class="grid">${list.map(mcard).join('')}</div>`:`<button class="card mu" data-a="quick">${t('noToday')}</button>`}
+ <div class="row sb"><h2 style="font-size:19px">${t('todayM')}</h2><span class="pill">● ${t('active',{n:nf(openMs().length+plans.filter(p=>planState(p,new Date().getDay())!=='done').length)})}</span></div>
+ ${list.length||plans.length?`<div class="grid">${list.map(mcard).join('')}${plans.map((p,i)=>pcard(p,list.length+i)).join('')}</div>`:`<button class="card mu" data-a="quick">${t('noToday')}</button>`}
  ${rewardCard()}
  ${last?`<button data-a="tab" data-v="inbox" class="card row" style="text-align:start"><span class="ava" style="width:58px;height:58px">${portrait(last.ch,last.bg)}</span><span class="grow" style="border-inline-start:2px solid var(--vi);padding-inline-start:10px"><b style="color:var(--vi)">${t('msgFrom',{n:cname(last.ch)})}${last.read?'':' <span style="color:var(--gold)">●</span>'}</b><span class="mu when">${now()-last.ts<6e4?t('now'):new Date(last.ts).toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'})}</span><br><i>${esc(msgText(last))}</i></span></button>`:''}
  <div class="row sb"><h2 style="font-size:16px">${t('yours')}</h2><button data-a="tab" data-v="stats" style="color:var(--vi)">${t('all')} ${isRtl()?'←':'→'}</button></div>
@@ -828,31 +999,30 @@ function home(){
 }
 const QUOTES=[['plato','آغاز، مهم‌ترین بخش هر کاره.','The beginning is the most important part of the work.','Republic','جمهور'],['socrates','زندگیِ نیازموده ارزش زیستن نداره.','The unexamined life is not worth living.','Plato, Apology','افلاطون، آپولوژی'],['aristotle','یک پرستو بهار نمی‌سازه، یک روز هم همین‌طور.','One swallow does not make a spring, nor does one day.','Nicomachean Ethics','اخلاق نیکوماخوس'],['rumi','بشنو از نی چون حکایت می‌کند','Listen to the reed, how it tells its tale.','Masnavi','مثنوی']];
 function quoteCard(){const q=QUOTES[seed%QUOTES.length];return `<figure class="card quote"><span class="ava" style="width:66px;height:66px;border-radius:50%">${portrait(q[0])}</span><div class="grow"><b>${cname(q[0])}</b><blockquote>“${lang()==='fa'?q[1]:lang()==='en'?q[2]:t('quotes')[QUOTES.indexOf(q)]}”</blockquote><figcaption class="mu">${lang()==='fa'?q[4]:q[3]}</figcaption></div></figure>`}
-function missions(){
- return `<h2>${t('missions')}</h2><div class="grid">${S.cats.map((c,i)=>{const id=charFor(c.id,'',i),n=openMs(c.id).length;return `<button class="cat" data-a="cat" data-v="${c.id}">${portrait(id,seed+i,(seed+i)%2)}<div class="txt"><b>${esc(cn(c.id))}</b><div class="mu">${cname(id)}${n?' · '+t('active',{n:nf(n)}):''}</div></div></button>`}).join('')}<button class="cat card" data-a="newcat" style="text-align:center;border-style:dashed"><span style="font-size:40px;color:var(--vi)">+</span><br>${t('newCat')}</button></div>`;
+function catsView(){
+ return `<div class="grid">${S.cats.map((c,i)=>{const id=charFor(c.id,'',i),n=openMs(c.id).length;return `<button class="cat" data-a="cat" data-v="${c.id}">${portrait(id,seed+i,(seed+i)%2)}<div class="txt"><b>${esc(cn(c.id))}</b><div class="mu">${cname(id)}${n?' · '+t('active',{n:nf(n)}):''}</div></div></button>`}).join('')}<button class="cat card" data-a="newcat" style="text-align:center;border-style:dashed"><span style="font-size:40px;color:var(--vi)">+</span><br>${t('newCat')}</button></div>`;
 }
 function sum(from,to,c){const l=S.log.filter(x=>{const d=new Date(x.ts).setHours(0,0,0,0);return d>=from&&d<=to&&(!c||x.cat===c)});return {xp:l.reduce((a,x)=>a+x.xp,0),n:l.length,min:l.reduce((a,x)=>a+x.min,0)}}
 const delta=(a,b)=>`<span class="dl ${a>b?'up':a<b?'dn':''}">${a>b?'▲':a<b?'▼':'●'} ${nf(Math.abs(Math.round(a-b)))}</span>`;
 function stats(){
+ if(sdv)return sdView();
  const t0=new Date(now()).setHours(0,0,0,0),at=n=>new Date(t0).setDate(new Date(t0).getDate()-n);
  const T0=sum(t0,t0),Y=sum(at(1),at(1));
  const msg=!S.log.length?'zero':T0.xp>Y.xp?'up':T0.xp<Y.xp?'down':'same';
  const areas=S.cats.map(c=>({c,a:sum(at(6),t0,c.id).xp,b:sum(at(13),at(7),c.id).xp})).sort((x,y)=>y.a-x.a),mxa=Math.max(1,...areas.flatMap(x=>[x.a,x.b]));
  const d=[...Array(7)].map((_,i)=>[at(6-i),sum(at(6-i),at(6-i)).min]),mx=Math.max(1,...d.map(x=>x[1]));
- return `<h2>${t('stats')}</h2>${levelCard()}
+ return `<h2>${t('stats')}</h2>${levelCard()}${sdCard()}
  <div class="card col"><b>${t('vs')}</b><p>${t(msg)}</p><div class="cmp">${[['xp','xpW'],['n','misW'],['min','minW']].map(([k,l])=>`<div><span class="mu">${t(l)}</span><b>${nf(T0[k])}</b>${delta(T0[k],Y[k])}<span class="mu">${t('yest')}: ${nf(Y[k])}</span></div>`).join('')}</div></div>
- <div class="card col"><b>${t('areas')}</b>${areas[0]&&areas[0].a?`<p>✦ ${t('evolved',{c:esc(cn(areas[0].c.id))})}</p>`:''}${areas.map(x=>`<div><div class="row sb"><span>${esc(cn(x.c.id))}</span><span>${nf(x.a)} ${delta(x.a,x.b)}</span></div><div class="bar"><i style="width:${x.a/mxa*100}%"></i></div><div class="bar old" title="${t('prev')}"><i style="width:${x.b/mxa*100}%"></i></div></div>`).join('')}<span class="mu">▬ ${t('thin')} = ${t('prev')}</span></div>
- ${tiles()}<div class="card col"><b>${t('last7')}</b><div class="chart">${d.map(x=>`<div><span class="mu">${nf(x[1])}</span><i style="height:${x[1]/mx*60}px"></i><span class="mu">${new Date(x[0]).toLocaleDateString(locale(),{weekday:'narrow'})}</span></div>`).join('')}</div></div>${city()}<div class="card col" style="gap:6px"><b>${t('ladder')}</b>${LV.map((l,k)=>`<div class="row sb ${k>lvl()?'locked':''}"><span>${k===lvl()?'➤':k<lvl()?'✓':'🔒'} ${nf(k+1)}. ${ltitle(k)}</span><span class="mu">${nf(l[0])} XP</span></div>`).join('')}</div>`;
+ <div class="card col"><b>${t('areas')}</b>${areas[0]&&areas[0].a?`<p>✦ ${t('evolved',{c:esc(cn(areas[0].c.id))})}</p>`:''}${areas.map(x=>`<div><div class="row sb"><span class="ell">${esc(cn(x.c.id))}</span><span class="nw">${nf(x.a)} ${delta(x.a,x.b)}</span></div><div class="bar"><i style="width:${x.a/mxa*100}%"></i></div><div class="bar old" title="${t('prev')}"><i style="width:${x.b/mxa*100}%"></i></div></div>`).join('')}<span class="mu">▬ ${t('thin')} = ${t('prev')}</span></div>
+ ${hmCard()}${tiles()}<div class="card col"><b>${t('last7')}</b><div class="chart">${d.map(x=>`<div><span class="mu">${nf(x[1])}</span><i style="height:${x[1]/mx*60}px"></i><span class="mu">${new Date(x[0]).toLocaleDateString(locale(),{weekday:'narrow'})}</span></div>`).join('')}</div></div>${city()}<div class="card col" style="gap:6px"><b>${t('ladder')}</b>${LV.map((l,k)=>`<div class="row sb ${k>lvl()?'locked':''}"><span>${k===lvl()?'➤':k<lvl()?'✓':'🔒'} ${nf(k+1)}. ${ltitle(k)}</span><span class="mu">${nf(l[0])} XP</span></div>`).join('')}</div>`;
 }
 function rewardCard(){const r=S.reward;if(!r.text)return '';const got=S.log.length-r.claimed;
  return got>=r.every?`<div class="card row sb" style="border-color:var(--gold)"><b class="grow">${t('claim',{r:esc(r.text)})}</b><button class="btn" data-a="claim">${t('claimBtn')}</button></div>`:`<div class="card row sb"><span class="grow">🎁 ${esc(r.text)}</span><span class="mu">${t('toGo',{n:nf(r.every-got)})}</span></div>`}
 
-const STORY=[['شهر یه شب کامل خاموش شد. تنها چراغ روشن، پنجره‌ی اتاق توئه. زیر در یه پاکت می‌بینی…','The whole city went dark. Only your window is lit. There is an envelope under the door…'],['توی پاکت نقشه‌ایه با چهار محله. پشتش نوشته: «تو قبلاً اینجا بودی.» دست‌خط خودته.','Inside is a map of four districts. On the back: “You have been here before.” It is your handwriting.'],['برج ساعت دوباره کار افتاد، ولی داره برعکس می‌شمره. نگهبانش اسم تو رو می‌دونه.','The clock tower runs again, but it counts backwards. Its keeper knows your name.'],['نگهبان می‌گه خاموشی تقصیر «سایه‌ی فرداست»، همونی که همیشه می‌گه بعداً.','The keeper blames the Shadow of Tomorrow, the one who always says “later”.'],['رد سایه رو تا کتابخونه می‌گیری. یه صندلی هنوز گرمه.','You track the Shadow to the library. One chair is still warm.'],['سایه برمی‌گرده و صورتشو می‌بینی: خودتی، نسخه‌ای که هیچ‌وقت شروع نکرد.','The Shadow turns around. It is you, the one who never started.']];
 function city(){
  const col=['#ff8fa3','#5a7dff','#5fe0b0','#c08bff','#ffd27a','#6ad4ff'];let svg='';const W=Math.max(4,S.cats.length)*90;
  S.cats.forEach((c,d)=>{const n=S.log.filter(l=>l.cat===c.id).length;for(let i=0;i<4;i++){const x=d*90+6+i*20,h=38+((i*37+d*23)%55),lit=n>i;svg+=`<rect x="${x}" y="${130-h}" width="17" height="${h}" rx="2" fill="${lit?col[d%6]:'var(--off)'}"/>`;for(let y=136-h;y<124;y+=11)svg+=`<path d="M${x+4} ${y}h3v4h-3zM${x+10} ${y}h3v4h-3z" fill="${lit?'#fff6cf':'var(--sf)'}"/>`}svg+=`<text x="${d*90+45}" y="148" text-anchor="middle" fill="var(--mu)" font-size="11">${esc(cn(c.id).slice(0,12))} ${nf(n)}</text>`});
- return `<h2>${t('city')}</h2><div class="card"><div style="overflow-x:auto;direction:ltr"><svg viewBox="0 0 ${W} 154" style="display:block;width:${W/360*100}%"><circle cx="${W-42}" cy="22" r="14" fill="#d9ccff"/>${svg}</svg></div></div><h2 style="font-size:17px">${t('story')}</h2>
- ${STORY.map((s,i)=>{const need=i*3+1-S.log.length;return need<=0?`<div class="card"><span class="tag">${t('chap',{n:nf(i+1)})}</span><p>${lang()==='fa'?s[0]:lang()==='en'?s[1]:t('story6')[i]}</p></div>`:`<div class="card locked">🔒 ${t('chap',{n:nf(i+1)})}<div class="mu">${t('lockedCh',{n:nf(need)})}</div></div>`}).join('')}`;
+ return `<h2>${t('city')}</h2><div class="card"><div style="overflow-x:auto;direction:ltr"><svg viewBox="0 0 ${W} 154" style="display:block;width:${W/360*100}%"><circle cx="${W-42}" cy="22" r="14" fill="#d9ccff"/>${svg}</svg></div></div>`;
 }
 function msgText(m){const v=t(m.k);let s=Array.isArray(v)?v[m.i%v.length]:v;return s.replace('{m}',m.title||'').replace('{c}',m.cat?cn(m.cat):'')}
 function inbox(){
@@ -870,7 +1040,7 @@ function onboard(){
  $('#layer').innerHTML=`<div class="over"><div><div class="face pop">${portrait(rnd(['socrates','aristotle','rumi','sina']),seed)}</div><h2>${t('hello')}! ${t('name')}</h2><form id="of" class="col" style="text-align:start"><label>${t('nameL')}<input id="on" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" required></label><div class="row"><span class="ava me" style="width:64px;height:64px;border-radius:20px">${pending?`<img src="${pending}" alt="">`:'📷'}</span><label class="grow file"><input id="pp" type="file" accept="image/*"><span>📷 ${t('photo')}</span></label></div><label class="agree row"><input type="checkbox" id="ag" required><span>${t('agree',{terms:`<button type="button" class="lnk" data-a="doc" data-v="terms">${t('terms')}</button>`,privacy:`<button type="button" class="lnk" data-a="doc" data-v="privacy">${t('privacy')}</button>`})}</span></label><button class="btn">${t('enter')}</button></form><button class="ghost" data-a="relang">${t('lang')}</button></div></div>`;
 }
 const tod=()=>{if(S.theme&&S.theme!=='auto')return S.theme;const h=new Date().getHours();return h>=5&&h<16?'day':h>=16&&h<20?'eve':'night'};
-const applyTod=()=>{const k=tod(),d=document.documentElement;if(d.dataset.tod===k)return false;d.dataset.tod=k;const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',{day:'#eef6ff',eve:'#2b150c',night:'#0c0a1f'}[k]);return true};
+const applyTod=()=>{const k=tod(),d=document.documentElement;if(d.dataset.tod===k)return false;d.dataset.tod=k;const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',{day:'#eef6ff',eve:'#17120f',night:'#0f0f14'}[k]);return true};
 const layerOpen=()=>!!$('#layer>:not(.out)');
 function dismiss(box){const el=$(box+'>:not(.out)');if(!el)return;el.classList.add('out');setTimeout(()=>el.remove(),300)}
 const close=()=>dismiss('#layer');
@@ -904,16 +1074,16 @@ function catSheet(c){
  const list=S.missions.filter(m=>m.cat===c&&(m.repeat||!m.done.length));
  const have=S.missions.map(m=>m.title);
  sheet(`<div class="row sb"><h2>${esc(cn(c))}</h2><button class="ghost" data-a="close">${t('cancel')}</button></div>
- ${list.map((m,i)=>`<button class="card row" style="text-align:start;background:var(--sf2)" data-a="open" data-v="${m.id}"><span class="ava">${portrait(charFor(c,m.title,i),seed+i)}</span><span class="grow"><b>${esc(m.title)}</b><br><span class="mu">${doneToday(m)?t('doneToday'):nf(m.min)+' ′'}</span></span><span class="tag">${nf(xpOf(m))} XP</span></button>`).join('')||`<p class="mu">${t('empty')}</p>`}
+ ${list.map((m,i)=>`<button class="card row" style="text-align:start;background:var(--sf2)" data-a="open" data-v="${m.id}"><span class="ava">${portrait(charFor(c,m.title,i),seed+i)}</span><span class="grow"><b>${esc(m.title)}</b><br><span class="mu">${doneToday(m)?t('doneToday'):nf(m.min)+' ′'}${m.kind==='tick'?' · ✓':''}${daysTxt(m)}</span></span><span class="tag">${nf(xpOf(m))} XP</span></button>`).join('')||`<p class="mu">${t('empty')}</p>`}
  <div class="mu">${t('suggest')}</div><div class="row" style="flex-wrap:wrap">${(SUG[c]||[]).map((s,i)=>sugT(c,i)).map((s,i)=>have.includes(s)?'':`<button class="ghost" data-a="sug" data-v="${c}:${i}">+ ${s}</button>`).join('')}</div>
- <form id="af" data-c="${c}" class="col"><b>${t('add')}</b><label>${t('title')}<input id="at" maxlength="60" required enterkeyhint="next" autocapitalize="sentences"></label><label>${t('mins')}<input id="am" type="number" inputmode="numeric" min="1" max="240" value="30" required enterkeyhint="next"></label><label>${t('place')}<input id="ap" maxlength="80" autocomplete="off" value="${esc(placeIdeas(c,'')[0])}"></label><div class="chips" id="chips">${chips(c,'',placeIdeas(c,'')[0])}</div><label class="chk"><input id="ar" type="checkbox" ${c==='life'?'':'checked'}>${t('repeat')}</label><button class="btn">${t('save')}</button></form>${S.cats.length>1?`${holdBtn('delcat',c,t('holdCat'),'ghost danger')}`:''}`);
+ <form id="af" data-c="${c}" class="col"><b>${t('add')}</b><div class="seg2 sm" role="group"><button type="button" class="sel" data-a="mode" data-v="timer">${t('modeTimer')}</button><button type="button" data-a="mode" data-v="tick">${t('modeTick')}</button></div><label>${t('title')}<input id="at" maxlength="60" required enterkeyhint="next" autocapitalize="sentences"></label><label>${t('mins')}<input id="am" type="number" inputmode="numeric" min="1" max="240" value="30" required enterkeyhint="next"></label><label>${t('place')}<input id="ap" maxlength="80" autocomplete="off" value="${esc(placeIdeas(c,'')[0])}"></label><div class="chips" id="chips">${chips(c,'',placeIdeas(c,'')[0])}</div><label class="chk"><input id="ar" type="checkbox" ${c==='life'?'':'checked'}>${t('repeat')}</label><div id="dayrow" ${c==='life'?'hidden':''}><div class="mu">${t('repOn')}</div>${dayChips([],'dchip')}</div><button class="btn">${t('save')}</button></form>${S.cats.length>1?`${holdBtn('delcat',c,t('holdCat'),'ghost danger')}`:''}`);
 }
 function missionSheet(id){
  const m=S.missions.find(x=>x.id===id);const ch=who(m);
  sheet(`<div class="face">${portrait(ch,seed+2)}</div><h2 style="text-align:center">${esc(m.title)}</h2><p style="text-align:center" class="mu">${cname(ch)} · ${nf(m.min)} ′ · ${nf(xpOf(m))} XP</p>
  <div class="card" style="background:var(--sf2)">💡 <b>${t('hint')}:</b> ${hint(m)}</div>
  ${m.place&&atHome(m.place)?`<p class="mu" style="text-align:center">📍 ${esc(m.place)}</p>`:m.place?`<a class="ghost" style="text-align:center;color:var(--fg);text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.place)}">📍 ${t('map')}: ${esc(m.place)}</a>`:''}
- ${doneToday(m)?`<p style="text-align:center">${t('doneToday')}</p>`:`<button class="btn" data-a="start" data-v="${m.id}">▶ ${t('start')}</button>`}
+ ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn" data-a="start" data-v="${m.id}">▶ ${t('start')}</button>`}
  <div class="grid"><button class="ghost" data-a="cat" data-v="${m.cat}">${t('cancel')}</button>${holdBtn('del',m.id,t('holdDel'),'ghost danger')}</div>`);
 }
 const elapsed=()=>(S.active.acc||0)+(S.active.start?Math.max(0,Date.now()-S.active.start):0);
@@ -990,15 +1160,15 @@ function nudges(user){
    if(!user)return}
  }
 }
-function finish(){
- const m=actM();if(!m||elapsed()<m.min*6e4)return tick();
+function finish(tid){
+ const tk=typeof tid==='string',m=tk?findM(tid):actM();if(!m)return;if(tk){if(doneToday(m))return}else if(elapsed()<m.min*6e4)return tick();
  const before=lvl(),ch=who(m),mins=m.min;
- const xp=xpOf(m),bonus=bonusOf(xp),oldCh=Math.ceil(S.log.length/3);
- S.xp+=xp+bonus;m.done.push(now());S.log.push({cat:m.cat,ts:now(),min:mins,xp:xp+bonus});S.active=null;save();
- focusHidden=false;rmMini();nat('cancelAlarm');syncTick();planReminders();
+ const xp=tk?tickXp(m):xpOf(m),bonus=bonusOf(xp),oldCh=Math.ceil(S.log.length/3);
+ S.xp+=xp+bonus;m.done.push(now());S.log.push({cat:m.cat,ts:now(),min:mins,xp:xp+bonus,t:m.title});if(!tk)S.active=null;save();
+ if(!tk){focusHidden=false;rmMini();nat('cancelAlarm');syncTick()}planReminders();
  dismiss('#focus');
- const up=lvl()>before,chap=Math.ceil(S.log.length/3)>oldCh&&Math.ceil(S.log.length/3)<=STORY.length;
- $('#layer').innerHTML=`<div class="over"><div><h1 class="pop" style="font-size:30px;color:var(--gold)">★ ${t('passed')} ★</h1><div class="face pop">${portrait(ch,seed+3)}</div><h2>${esc(m.title)}</h2><div class="clock">+${nf(xp)} XP</div>${bonus?`<p>${t('streakB',{d:nf(streakDays()),n:nf(bonus)})}</p>`:''}${up?`<p class="pop"><b>${t('levelup',{t:ltitle(lvl())})}</b></p>`:''}${chap?`<p>${t('chapter')}</p>`:''}${levelCard()}<button class="btn" data-a="go">${t('go')}</button></div></div>`;
+ const up=lvl()>before,chap=false;
+ $('#layer').innerHTML=`<div class="over"><div><h1 class="pop" style="font-size:30px;color:var(--gold)">★ ${t('passed')} ★</h1><div class="face pop">${portrait(ch,seed+3)}</div><h2>${esc(m.title)}</h2><div class="clock">+${nf(xp)} XP</div>${bonus?`<p>${t('streakB',{d:nf(streakDays()),n:nf(bonus)})}</p>`:''}${up?`<p class="pop"><b>${t('levelup',{t:ltitle(lvl())})}</b></p>`:''}${levelCard()}<button class="btn" data-a="go">${t('go')}</button></div></div>`;
  confetti();countUp($('#layer .clock'),xp);
  render();
  const all=!S.missions.some(x=>x.cat===m.cat&&(x.repeat?!doneToday(x):!x.done.length));
@@ -1013,7 +1183,6 @@ function countUp(el,to){
  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();
  const step=n=>{const p=Math.min(1,(n-t0)/900);el.textContent='+'+nf(Math.round(to*(1-Math.pow(1-p,3))))+' XP';if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step);
 }
-function addMission(c,title,min,place,repeat){S.missions.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),cat:c,title,min,place,repeat,done:[]});save();render();catSheet(c)}
 const quick=()=>sheet(`<div class="row sb"><h2>${t('pick')}</h2><button class="ghost" data-a="close">${t('cancel')}</button></div>${S.cats.map(c=>`<button class="ghost row" data-a="cat" data-v="${c.id}">${icon(iconFor(c.id))}<b>${esc(cn(c.id))}</b></button>`).join('')}<button class="btn" data-a="newcat">+ ${t('newCat')}</button>`);
 const newCat=()=>sheet(`<div class="row sb"><h2>${t('newCat')}</h2><button class="ghost" data-a="close">${t('cancel')}</button></div><form id="cf" class="col"><label>${t('catName')}<input id="cname" maxlength="24" required></label><div id="prev" class="col" style="text-align:center"></div><button class="btn">${t('save')}</button></form>`);
 document.addEventListener('input',e=>{if(e.target.id!=='cname')return;const k=KEY.find(r=>r[0].test(e.target.value)),id=(k?k[1]:CATS.guide)[0];$('#prev').innerHTML=e.target.value.trim()?`<div class="face">${portrait(id,seed)}</div><p>${t('guide',{n:cname(id)})}</p>`:''});
@@ -1023,7 +1192,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
  if(a==='bg'){if(e.target===el)close()}
  else if(a==='close')close();
- else if(a==='tab'){const moved=tab!==v;tab=v;close();render();if(moved)scrollTo(0,0)}
+ else if(a==='tab'){const moved=tab!==v;if(moved||(v==='stats'&&sdv))sdv=null;tab=v;close();render();if(moved)scrollTo(0,0)}
  else if(a==='lang'){S.lang=v;PCACHE.clear();save();close();render()}
  else if(a==='relang'){S.lang=null;save();render()}
  else if(a==='place'){const ap=$('#ap');ap.value=v;ap.dataset.own=1;$('#chips').innerHTML=chips($('#af').dataset.c,$('#at').value,v)}
@@ -1040,7 +1209,27 @@ document.addEventListener('click',e=>{
  else if(a==='claim'){S.reward.claimed=S.log.length;save();render()}
  else if(a==='skip'){S.offset+=2*DAY;seed++;save();send({ch:'franklin',cat:'life',k:'skipped'},true);nudges(true);tab='home';render()}
  else if(a==='wise')wise(true);
- else if(a==='theme'){S.theme=v;save();render()}
+ else if(a==='theme'){const r=el.getBoundingClientRect();themeSwitch(()=>{S.theme=v;save();render.last='';render()},r.left+r.width/2,r.top+r.height/2)}
+
+ else if(a==='tick'){if(S.active)lockPop();else finish(v)}
+ else if(a==='ptick'){const p=(S.plan||[]).find(x=>x.id===v);if(!p||planState(p,new Date().getDay())!=='now')return;if(S.active)lockPop();else finish(v)}
+ else if(a==='mode'){const f=el.closest('form');f.dataset.mode=v;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===el))}
+ else if(a==='dchip'||a==='pdc'){el.classList.toggle('on');el.setAttribute('aria-pressed',el.classList.contains('on'))}
+ else if(a==='pcat'){const f=el.closest('form');f.dataset.c=v;el.parentNode.querySelectorAll('.dc').forEach(b=>b.classList.toggle('on',b===el))}
+ else if(a==='prem'){const f=el.closest('form');f.dataset.rem=v;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===el))}
+ else if(a==='mview'){mview=v;render()}
+ else if(a==='pday'){planDay=+v;render()}
+ else if(a==='padd')planForm(planDay);
+ else if(a==='pedit')planEdit(v);
+ else if(a==='gplan'){tab='missions';mview='plan';planDay=new Date().getDay();render();scrollTo(0,0)}
+ else if(a==='sdchart')setChart(v)
+ else if(a==='hmopen'){sdv={m:1,o:0};render();scrollTo(0,0)}
+ else if(a==='hmnav'){sdv.o=Math.max(-24,Math.min(0,(sdv.o||0)+(+v)));render()}
+ else if(a==='hmday')hmPick(v)
+ else if(a==='popen')planSheet(v)
+ else if(a==='sdopen'){sdv={c:null};render();scrollTo(0,0)}
+ else if(a==='sdcat'){sdv={c:v};render();scrollTo(0,0)}
+ else if(a==='sdback'){sdv=sdv&&sdv.c?{c:null}:null;render();scrollTo(0,0)}
  else if(a==='minfocus')hideFocus();
  else if(a==='showfocus')showFocus();
  else if(a==='popbg'){if(e.target===el)closePop()}
@@ -1098,7 +1287,8 @@ document.addEventListener('submit',async e=>{
  if(f.id==='of'){const n=$('#on').value.trim();if(!n||!$('#ag').checked)return;S.name=n;S.agreed=Date.now();if(pending)S.photo=pending;pending='';save();close();render();if(!S.tut)tutorial();setTimeout(()=>{if(S.name)wise()},2e4)}
  if(f.id==='pf'){S.name=$('#pn').value.trim()||S.name;const rt=$('#pr').value.trim();if(rt!==S.reward.text)S.reward.claimed=S.log.length;S.reward.text=rt;S.reward.every=Math.max(1,+$('#pe').value||3);save();tab='home';render();scrollTo(0,0)}
  if(f.id==='cf'){const n=$('#cname').value.trim();if(!n)return;const id='c'+Date.now().toString(36);S.cats.push({id,name:n});save();tab='missions';render();catSheet(id)}
- if(f.id==='af'){const n=$('#at').value.trim();if(!n)return;const rep=$('#ar').checked&&!oneOff.test(n);addMission(f.dataset.c,n,Math.max(1,Math.min(240,+$('#am').value||30)),$('#ap').value.trim(),rep)}
+ if(f.id==='af'){const n=$('#at').value.trim();if(!n)return;const rep=$('#ar').checked&&!oneOff.test(n),days=[...f.querySelectorAll('#dayrow .dc.on')].map(x=>+x.dataset.d);addMission(f.dataset.c,n,Math.max(1,Math.min(240,+$('#am').value||30)),$('#ap').value.trim(),rep,{kind:f.dataset.mode==='tick'?'tick':'timer',days:days.length<7?days:[]})}
+ if(f.id==='plf'){const ti=$('#plt').value.trim(),a=$('#plb').value,b=$('#ple').value,days=[...f.querySelectorAll('.days .dc.on')].map(x=>+x.dataset.d);if(!ti||!a||!b||!days.length)return;if(toMin(b)<=toMin(a)){$('#plerr').hidden=false;return}S.plan.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),cat:f.dataset.c,title:ti,days,from:a,to:b,rem:+f.dataset.rem||10,min:toMin(b)-toMin(a),kind:'tick',done:[]});save();close();if(!days.includes(planDay))planDay=days[0];render();planReminders()}
 });
 
 function back(){
@@ -1106,6 +1296,7 @@ function back(){
  if($('#doc')){closeDoc();return 'stay'}
  if($('#pop')){closePop();return 'stay'}
  if($('#tut')){if(tutI>0){tutI--;tutSet();return 'stay'}return 'leave'}
+ if(sdv){sdv=sdv.c?{c:null}:null;render();return 'stay'}
  if(!S.lang||!S.name)return 'leave';
  if(S.active&&!focusHidden){hideFocus();return 'stay'}
  if(layerOpen()){close();render();return 'stay'}
@@ -1116,10 +1307,10 @@ function back(){
 const NATIVE=typeof EvolveNative!=='undefined'?EvolveNative:null;
 const nat=(f,...a)=>{try{return NATIVE?NATIVE[f](...a):undefined}catch(e){}};
 let focusHidden=false,tk=0,alarmKey='',planT=0,tutI=0;
-const TUTN=5,HOLD_MS=850;
+const TUTN=7,HOLD_MS=850;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const LOCKI='<span class="lk"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg></span>';
-const DOCS={"en": {"privacy": "\nLast updated: 16 December 2026\nEvolve is a personal app. It works on your phone and needs no account.\n## What the app stores\n- The name you type, your profile photo (only the square you crop), your categories, missions, progress (XP, levels, history), settings and language.\n- All of it stays inside the app on your phone. It is never sent to us or to anyone else. There are no servers, no accounts, no analytics, no advertising and no tracking.\n## Permissions\n- Notifications: to ring when a mission ends and to show a few reminders. Optional. Turn them off any time in Profile or in your phone settings.\n- Alarms and restart: to ring on time when the app is closed, and to plan reminders again after the phone restarts.\n- Photos: only the one picture you choose with the system picker. The app cannot see your other photos.\n- The app does not use your location, contacts, microphone or camera.\n## Other services\nIf you tap “Show on map”, your phone opens Google Maps with the place name you typed. From there Google’s own privacy policy applies.\n## Your choices\nYou can change your information in Profile. “Delete all my data” erases everything the app stored. Uninstalling the app does the same.\n## Children\nNothing leaves your phone, so we collect no personal data from anyone, including children.\n## Changes\nIf this policy changes, the new text comes with an app update and a new date.\n## Contact\nHirad Mojtabaei, github.com/HiradMOJ/evolve (Issues).\n", "terms": "\nLast updated: 16 December 2026\nBy ticking the box and using Evolve you agree to these terms and to the Privacy Policy.\n## Use\nEvolve is for personal, non-commercial use.\n## Not professional advice\nWorkout, study and wellbeing hints are general ideas. They are not medical, health or professional advice. Stop if you feel pain, and talk to a professional when you need to. You exercise at your own risk.\n## Characters and messages\nThe characters are stylised drawings of historical people, used for inspiration. They have no connection with, and no endorsement from, those people or their heirs. The messages are written for the app and are not real quotes.\n## Your content\nWhat you type belongs to you and stays on your phone.\n## Ownership\nThe app, its code, texts and drawings are © 2026 Hirad Mojtabaei. The fonts have their own open licences (see Credits & copyright).\n## No warranty\nEvolve is provided “as is”. We do not promise that it is free of errors or always available. We are not responsible for lost data, or for harm from missed alarms or reminders. Do not rely on it for anything critical, such as medicine or deadlines with serious consequences.\n## Changes\nThese terms may change with an update. The date above shows the latest version.\n## Contact\nHirad Mojtabaei, github.com/HiradMOJ/evolve (Issues).\n", "cookies": "\nEvolve does not use cookies and does not track you.\nIt saves your progress in the app’s local storage on your phone. This storage is strictly necessary for the app to work, so no consent banner is needed.\nNo third-party cookies, scripts, advertising or embedded content are used.\nClearing the app’s data, or using “Delete all my data” in Profile, removes it.\n", "credits": "\nCreated by Hirad Mojtabaei.\n## Images\nAll portraits, scenes and icons are original drawings made by the app’s own code. No photographs and no third-party images are used. The people shown are historical figures who lived long ago. The pictures are stylised and are not photographs or exact likenesses.\n## Fonts\n- Estedad, SIL Open Font License 1.1.\n- Space Grotesk, SIL Open Font License 1.1.\nBoth are built into the app.\n## No third-party embeds\nThere are no maps, videos or social widgets inside the app. A map opens outside the app, only when you ask for it.\n## Business details\nEvolve is made by an individual developer, Hirad Mojtabaei. Contact: github.com/HiradMOJ/evolve.\n"}, "fa": {"privacy": "\nآخرین به‌روزرسانی: ۲۵ آذر ۱۴۰۵ (16 December 2026)\nEvolve یه برنامه‌ی شخصیه. روی گوشی خودت کار می‌کنه و حساب کاربری نمی‌خواد.\n## برنامه چی ذخیره می‌کنه\n- اسمی که می‌نویسی، عکس پروفایل (فقط همون مربعی که برش می‌زنی)، دسته‌ها، ماموریت‌ها، پیشرفتت (XP، لول، تاریخچه)، تنظیمات و زبان.\n- همه‌ی اینا فقط داخل برنامه روی گوشیت می‌مونه. هیچ‌وقت برای ما یا کس دیگه‌ای فرستاده نمی‌شه. سرور، حساب کاربری، آمارگیری، تبلیغ و ردیابی وجود نداره.\n## دسترسی‌ها\n- نوتیفیکیشن: برای زنگ آخر ماموریت و چند یادآوری. اختیاریه و هر وقت خواستی از پروفایل یا تنظیمات گوشی خاموشش می‌کنی.\n- آلارم و راه‌اندازی مجدد: برای اینکه وقتی برنامه بسته‌ست سر وقت زنگ بزنه و بعد از ریستارت گوشی یادآورها دوباره برنامه‌ریزی بشن.\n- عکس: فقط همون یه تصویری که با انتخاب‌گر سیستم برمی‌داری. برنامه بقیه‌ی عکس‌هات رو نمی‌بینه.\n- برنامه از موقعیت مکانی، مخاطبین، میکروفون و دوربین استفاده نمی‌کنه.\n## سرویس‌های دیگه\nاگه «نمایش روی نقشه» رو بزنی، گوشیت گوگل مپ رو با اسم مکانی که نوشتی باز می‌کنه. از اون‌جا به بعد سیاست حریم خصوصی خود گوگل اعمال می‌شه.\n## اختیار خودت\nمی‌تونی اطلاعاتت رو از پروفایل عوض کنی. «پاک کردن همه‌ی داده‌هام» هر چیزی که برنامه ذخیره کرده رو پاک می‌کنه. حذف برنامه هم همین کارو می‌کنه.\n## کودکان\nچیزی از گوشیت بیرون نمی‌ره، پس ما از هیچ‌کس، از جمله کودکان، داده‌ی شخصی جمع نمی‌کنیم.\n## تغییرات\nاگه این سیاست عوض بشه، متن جدید با آپدیت برنامه و تاریخ تازه میاد.\n## تماس\nهیراد مجتبایی، github.com/HiradMOJ/evolve (بخش Issues).\n", "terms": "\nآخرین به‌روزرسانی: ۲۵ آذر ۱۴۰۵ (16 December 2026)\nبا تیک زدن کادر و استفاده از Evolve، این شرایط و سیاست حریم خصوصی رو قبول می‌کنی.\n## استفاده\nEvolve برای استفاده‌ی شخصی و غیرتجاریه.\n## توصیه‌ی حرفه‌ای نیست\nراهنمایی‌های ورزش، درس و حال دل فقط ایده‌های کلیه. توصیه‌ی پزشکی، سلامت یا تخصصی نیست. اگه درد داشتی وایسا و هر وقت لازم شد با متخصص صحبت کن. ورزش کردن با مسئولیت خودته.\n## شخصیت‌ها و پیام‌ها\nشخصیت‌ها نقاشی‌های سبک‌دار از آدم‌های تاریخی‌ان که برای انگیزه استفاده شدن. هیچ ارتباط یا تأییدی از طرف اون آدم‌ها یا وارثانشون وجود نداره. پیام‌ها برای برنامه نوشته شدن و نقل‌قول واقعی نیستن.\n## محتوای تو\nچیزی که می‌نویسی مال خودته و روی گوشیت می‌مونه.\n## مالکیت\nبرنامه، کد، متن‌ها و نقاشی‌هاش © 2026 هیراد مجتبایی. فونت‌ها مجوز آزاد خودشون رو دارن (بخش سازنده و کپی‌رایت).\n## بدون ضمانت\nEvolve «همین‌که هست» ارائه می‌شه. قول نمی‌دیم بدون خطا باشه یا همیشه در دسترس باشه. مسئول از دست رفتن داده یا زیان ناشی از آلارم یا یادآور از دست رفته نیستیم. برای کارهای حیاتی مثل دارو یا موعدهای حساس بهش تکیه نکن.\n## تغییرات\nاین شرایط ممکنه با آپدیت عوض بشه. تاریخ بالا آخرین نسخه رو نشون می‌ده.\n## تماس\nهیراد مجتبایی، github.com/HiradMOJ/evolve (بخش Issues).\n", "cookies": "\nEvolve از کوکی استفاده نمی‌کنه و ردیابیت نمی‌کنه.\nپیشرفتت رو توی حافظه‌ی محلی برنامه روی گوشی ذخیره می‌کنه. این حافظه برای کار کردن برنامه کاملاً ضروریه، برای همین بنر رضایت لازم نیست.\nهیچ کوکی، اسکریپت، تبلیغ یا محتوای تعبیه‌شده‌ی شخص ثالثی استفاده نشده.\nپاک کردن داده‌های برنامه یا «پاک کردن همه‌ی داده‌هام» تو پروفایل، همه‌ش رو برمی‌داره.\n", "credits": "\nCreated by Hirad Mojtabaei.\n## تصاویر\nهمه‌ی چهره‌ها، صحنه‌ها و آیکن‌ها نقاشی‌های اورجینالی‌ان که کد خود برنامه می‌کشه. هیچ عکس یا تصویر شخص ثالثی استفاده نشده. آدم‌های نشون‌داده‌شده شخصیت‌های تاریخی هستن که خیلی وقت پیش زندگی کردن. تصاویر سبک‌دارن و عکس یا شبیه‌سازی دقیق نیستن.\n## فونت‌ها\n- استعداد (Estedad)، مجوز SIL Open Font License 1.1.\n- Space Grotesk، مجوز SIL Open Font License 1.1.\nهر دو داخل برنامه جاسازی شدن.\n## بدون محتوای تعبیه‌شده\nداخل برنامه نقشه، ویدیو یا ابزارک شبکه‌های اجتماعی وجود نداره. نقشه فقط وقتی خودت بخوای بیرون از برنامه باز می‌شه.\n## مشخصات سازنده\nEvolve رو یه توسعه‌دهنده‌ی مستقل، هیراد مجتبایی، ساخته. تماس: github.com/HiradMOJ/evolve.\n"}};
+const DOCS={"en": {"privacy": "\nLast updated: 16 December 2026\nEvolve is a personal app. It works on your phone and needs no account.\n## What the app stores\n- The name you type, your profile photo (only the square you crop), your categories, missions, progress (XP, levels, history), settings and language.\n- All of it stays inside the app on your phone. It is never sent to us or to anyone else. There are no servers, no accounts, no analytics, no advertising and no tracking.\n## Permissions\n- Notifications: to ring when a mission ends and to show a few reminders. Optional. Turn them off any time in Profile or in your phone settings.\n- Alarms and restart: to ring on time when the app is closed, and to plan reminders again after the phone restarts.\n- Photos: only the one picture you choose with the system picker. The app cannot see your other photos.\n- The app does not use your location, contacts, microphone or camera.\n## Other services\nIf you tap “Show on map”, your phone opens Google Maps with the place name you typed. From there Google’s own privacy policy applies.\n## Your choices\nYou can change your information in Profile. “Delete all my data” erases everything the app stored. Uninstalling the app does the same.\n## Children\nNothing leaves your phone, so we collect no personal data from anyone, including children.\n## Changes\nIf this policy changes, the new text comes with an app update and a new date.\n## Contact\nHirad Mojtabaei, realevolve.devsupport@gmail.com.\n", "terms": "\nLast updated: 16 December 2026\nBy ticking the box and using Evolve you agree to these terms and to the Privacy Policy.\n## Use\nEvolve is for personal, non-commercial use.\n## Not professional advice\nWorkout, study and wellbeing hints are general ideas. They are not medical, health or professional advice. Stop if you feel pain, and talk to a professional when you need to. You exercise at your own risk.\n## Characters and messages\nThe characters are stylised drawings of historical people, used for inspiration. They have no connection with, and no endorsement from, those people or their heirs. The messages are written for the app and are not real quotes.\n## Your content\nWhat you type belongs to you and stays on your phone.\n## Ownership\nThe app, its code, texts and drawings are © 2026 Hirad Mojtabaei. The fonts have their own open licences (see Credits & copyright).\n## No warranty\nEvolve is provided “as is”. We do not promise that it is free of errors or always available. We are not responsible for lost data, or for harm from missed alarms or reminders. Do not rely on it for anything critical, such as medicine or deadlines with serious consequences.\n## Changes\nThese terms may change with an update. The date above shows the latest version.\n## Contact\nHirad Mojtabaei, realevolve.devsupport@gmail.com.\n", "cookies": "\nEvolve does not use cookies and does not track you.\nIt saves your progress in the app’s local storage on your phone. This storage is strictly necessary for the app to work, so no consent banner is needed.\nNo third-party cookies, scripts, advertising or embedded content are used.\nClearing the app’s data, or using “Delete all my data” in Profile, removes it.\n", "credits": "\nCreated by Hirad Mojtabaei.\n## Images\nAll portraits, scenes and icons are original drawings made by the app’s own code. No photographs and no third-party images are used. The people shown are historical figures who lived long ago. The pictures are stylised and are not photographs or exact likenesses.\n## Fonts\n- Estedad, SIL Open Font License 1.1.\n- Space Grotesk, SIL Open Font License 1.1.\nBoth are built into the app.\n## No third-party embeds\nThere are no maps, videos or social widgets inside the app. A map opens outside the app, only when you ask for it.\n## Business details\nEvolve is made by an individual developer, Hirad Mojtabaei. Contact: realevolve.devsupport@gmail.com.\n"}, "fa": {"privacy": "\nآخرین به‌روزرسانی: ۲۵ آذر ۱۴۰۵ (16 December 2026)\nEvolve یه برنامه‌ی شخصیه. روی گوشی خودت کار می‌کنه و حساب کاربری نمی‌خواد.\n## برنامه چی ذخیره می‌کنه\n- اسمی که می‌نویسی، عکس پروفایل (فقط همون مربعی که برش می‌زنی)، دسته‌ها، ماموریت‌ها، پیشرفتت (XP، لول، تاریخچه)، تنظیمات و زبان.\n- همه‌ی اینا فقط داخل برنامه روی گوشیت می‌مونه. هیچ‌وقت برای ما یا کس دیگه‌ای فرستاده نمی‌شه. سرور، حساب کاربری، آمارگیری، تبلیغ و ردیابی وجود نداره.\n## دسترسی‌ها\n- نوتیفیکیشن: برای زنگ آخر ماموریت و چند یادآوری. اختیاریه و هر وقت خواستی از پروفایل یا تنظیمات گوشی خاموشش می‌کنی.\n- آلارم و راه‌اندازی مجدد: برای اینکه وقتی برنامه بسته‌ست سر وقت زنگ بزنه و بعد از ریستارت گوشی یادآورها دوباره برنامه‌ریزی بشن.\n- عکس: فقط همون یه تصویری که با انتخاب‌گر سیستم برمی‌داری. برنامه بقیه‌ی عکس‌هات رو نمی‌بینه.\n- برنامه از موقعیت مکانی، مخاطبین، میکروفون و دوربین استفاده نمی‌کنه.\n## سرویس‌های دیگه\nاگه «نمایش روی نقشه» رو بزنی، گوشیت گوگل مپ رو با اسم مکانی که نوشتی باز می‌کنه. از اون‌جا به بعد سیاست حریم خصوصی خود گوگل اعمال می‌شه.\n## اختیار خودت\nمی‌تونی اطلاعاتت رو از پروفایل عوض کنی. «پاک کردن همه‌ی داده‌هام» هر چیزی که برنامه ذخیره کرده رو پاک می‌کنه. حذف برنامه هم همین کارو می‌کنه.\n## کودکان\nچیزی از گوشیت بیرون نمی‌ره، پس ما از هیچ‌کس، از جمله کودکان، داده‌ی شخصی جمع نمی‌کنیم.\n## تغییرات\nاگه این سیاست عوض بشه، متن جدید با آپدیت برنامه و تاریخ تازه میاد.\n## تماس\nهیراد مجتبایی، realevolve.devsupport@gmail.com.\n", "terms": "\nآخرین به‌روزرسانی: ۲۵ آذر ۱۴۰۵ (16 December 2026)\nبا تیک زدن کادر و استفاده از Evolve، این شرایط و سیاست حریم خصوصی رو قبول می‌کنی.\n## استفاده\nEvolve برای استفاده‌ی شخصی و غیرتجاریه.\n## توصیه‌ی حرفه‌ای نیست\nراهنمایی‌های ورزش، درس و حال دل فقط ایده‌های کلیه. توصیه‌ی پزشکی، سلامت یا تخصصی نیست. اگه درد داشتی وایسا و هر وقت لازم شد با متخصص صحبت کن. ورزش کردن با مسئولیت خودته.\n## شخصیت‌ها و پیام‌ها\nشخصیت‌ها نقاشی‌های سبک‌دار از آدم‌های تاریخی‌ان که برای انگیزه استفاده شدن. هیچ ارتباط یا تأییدی از طرف اون آدم‌ها یا وارثانشون وجود نداره. پیام‌ها برای برنامه نوشته شدن و نقل‌قول واقعی نیستن.\n## محتوای تو\nچیزی که می‌نویسی مال خودته و روی گوشیت می‌مونه.\n## مالکیت\nبرنامه، کد، متن‌ها و نقاشی‌هاش © 2026 هیراد مجتبایی. فونت‌ها مجوز آزاد خودشون رو دارن (بخش سازنده و کپی‌رایت).\n## بدون ضمانت\nEvolve «همین‌که هست» ارائه می‌شه. قول نمی‌دیم بدون خطا باشه یا همیشه در دسترس باشه. مسئول از دست رفتن داده یا زیان ناشی از آلارم یا یادآور از دست رفته نیستیم. برای کارهای حیاتی مثل دارو یا موعدهای حساس بهش تکیه نکن.\n## تغییرات\nاین شرایط ممکنه با آپدیت عوض بشه. تاریخ بالا آخرین نسخه رو نشون می‌ده.\n## تماس\nهیراد مجتبایی، realevolve.devsupport@gmail.com.\n", "cookies": "\nEvolve از کوکی استفاده نمی‌کنه و ردیابیت نمی‌کنه.\nپیشرفتت رو توی حافظه‌ی محلی برنامه روی گوشی ذخیره می‌کنه. این حافظه برای کار کردن برنامه کاملاً ضروریه، برای همین بنر رضایت لازم نیست.\nهیچ کوکی، اسکریپت، تبلیغ یا محتوای تعبیه‌شده‌ی شخص ثالثی استفاده نشده.\nپاک کردن داده‌های برنامه یا «پاک کردن همه‌ی داده‌هام» تو پروفایل، همه‌ش رو برمی‌داره.\n", "credits": "\nCreated by Hirad Mojtabaei.\n## تصاویر\nهمه‌ی چهره‌ها، صحنه‌ها و آیکن‌ها نقاشی‌های اورجینالی‌ان که کد خود برنامه می‌کشه. هیچ عکس یا تصویر شخص ثالثی استفاده نشده. آدم‌های نشون‌داده‌شده شخصیت‌های تاریخی هستن که خیلی وقت پیش زندگی کردن. تصاویر سبک‌دارن و عکس یا شبیه‌سازی دقیق نیستن.\n## فونت‌ها\n- استعداد (Estedad)، مجوز SIL Open Font License 1.1.\n- Space Grotesk، مجوز SIL Open Font License 1.1.\nهر دو داخل برنامه جاسازی شدن.\n## بدون محتوای تعبیه‌شده\nداخل برنامه نقشه، ویدیو یا ابزارک شبکه‌های اجتماعی وجود نداره. نقشه فقط وقتی خودت بخوای بیرون از برنامه باز می‌شه.\n## مشخصات سازنده\nEvolve رو یه توسعه‌دهنده‌ی مستقل، هیراد مجتبایی، ساخته. تماس: realevolve.devsupport@gmail.com.\n"}};
 const BY='Created by Hirad Mojtabaei';
 const logoMark=(px,id)=>`<svg class="lmk" width="${px}" height="${px}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f86ff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs><rect width="100" height="100" rx="30" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M28 55L50 33L72 55"/><path d="M28 75L50 53L72 75" opacity=".55"/></g></svg>`;
 
@@ -1138,9 +1329,9 @@ document.addEventListener('pointermove',e=>{if(holdEl&&Math.hypot(e.clientX-hold
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-h]'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){const el=e.target.closest&&e.target.closest('[data-h]');if(el){e.preventDefault();holdStart(el,0,0)}}});
 document.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')holdStop()});
-function doHold(a,v){if(a==='del')delMission(v);else if(a==='quit')quitMission();else if(a==='delcat')delCat(v);else if(a==='wipe')wipe()}
+function doHold(a,v){if(a==='del')delMission(v);else if(a==='quit')quitMission();else if(a==='delcat')delCat(v);else if(a==='wipe')wipe();else if(a==='pdel')delPlan(v)}
 function dropActiveIfGone(){if(S.active&&!S.missions.some(m=>m.id===S.active.id)){S.active=null;focusHidden=false;dismiss('#focus');rmMini();nat('cancelAlarm');syncTick()}}
-function delMission(id){const m=S.missions.find(x=>x.id===id);if(!m)return;const c=m.cat;S.missions=S.missions.filter(x=>x.id!==id);save();dropActiveIfGone();render();catSheet(c);planReminders()}
+function delMission(id){const m=S.missions.find(x=>x.id===id);if(!m)return;const c=m.cat,el=tab==='home'?document.querySelector(`.ms[data-mid="${id}"]`):null;const go=()=>{S.missions=S.missions.filter(x=>x.id!==id);save();dropActiveIfGone();render.last='';render();if(!el)catSheet(c);planReminders()};if(el){close();dustOut(el,go)}else go()}
 function delCat(id){S.cats=S.cats.filter(c=>c.id!==id);S.missions=S.missions.filter(m=>m.cat!==id);save();dropActiveIfGone();close();render();planReminders()}
 function quitMission(){S.active=null;save();focusHidden=false;dismiss('#focus');closePop();rmMini();nat('cancelAlarm');syncTick();render();planReminders()}
 function wipe(){
@@ -1239,7 +1430,7 @@ const TUTART=[
 function tutorial(){
  if($('#tut'))return;tutI=0;
  const dir=isRtl()?'rtl':'ltr';
- document.body.insertAdjacentHTML('beforeend',`<div id="tut" class="over"><div class="tutc"><div class="trow"><span></span><button class="ghost skip" data-a="tutskip">${t('tutSkip')}</button></div><div class="tview"><div class="ttrack">${TUTART.map((a,i)=>`<section class="tslide" dir="${dir}"><div class="tart">${a()}</div><h2>${t('tut'+(i+1)+'T')}</h2><p>${t('tut'+(i+1)+'B')}</p></section>`).join('')}</div></div><div class="dots">${TUTART.map((_,i)=>'<i></i>').join('')}</div><button class="btn" id="tutb" data-a="tutnext"></button></div></div>`);
+ document.body.insertAdjacentHTML('beforeend',`<div id="tut" class="over"><div class="tutc"><div class="trow"><span></span><button class="ghost skip" data-a="tutskip">${t('tutSkip')}</button></div><div class="tview"><div class="ttrack">${TUTART.map((a,i)=>`<section class="tslide" dir="${dir}"><div class="tart">${a()}</div><h2>${t('tu'+(i+1)+'T')}</h2><p>${t('tu'+(i+1)+'B')}</p></section>`).join('')}</div></div><div class="dots">${TUTART.map((_,i)=>'<i></i>').join('')}</div><button class="btn" id="tutb" data-a="tutnext"></button></div></div>`);
  tutSet();
 }
 function tutSet(){
@@ -1269,20 +1460,352 @@ function profile(){
  <p class="by">${BY}</p>`;
 }
 
+/* ===== v8 ===== */
+let mview='cats',planDay=new Date().getDay(),sdv=null;
+const findM=id=>S.missions.find(x=>x.id===id)||(S.plan||[]).find(x=>x.id===id);
+const tickXp=m=>Math.max(20,Math.round(xpOf(m)*2/15)*5);
+const WS=()=>['fa','ar'].includes(S.lang||'fa')?6:S.lang==='en'?0:1;
+const wdOrder=()=>[...Array(7)].map((_,i)=>(WS()+i)%7);
+const wdName=(i,w='narrow')=>new Date(2024,0,7+i).toLocaleDateString(locale(),{weekday:w});
+const tm=s=>String(s).replace(/\d/g,d=>nf(+d));
+const toMin=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const daysTxt=m=>m.repeat&&m.days&&m.days.length&&m.days.length<7?' · '+wdOrder().filter(d=>m.days.includes(d)).map(d=>wdName(d)).join(' '):'';
+const hrs=min=>{const h=min/60;try{return new Intl.NumberFormat(locale(),{style:'unit',unit:'hour',unitDisplay:'narrow',maximumFractionDigits:1}).format(Math.round(h*10)/10)}catch(e){return Math.round(h*10)/10+'h'}};
+const dur=min=>min>=60?hrs(min):t('minN',{n:nf(Math.round(min))});
+
+/* ---- housekeeping: one-off missions live for a day ---- */
+function cleanup(){
+ S.plan=S.plan||[];let ch=false;const keep=S.missions.filter(m=>{
+  if(m.repeat||(S.active&&S.active.id===m.id))return true;
+  if(!m.created){m.created=now();ch=true}
+  if(m.done.length&&!doneToday(m))return false;
+  return day(m.created)===day(now())||doneToday(m);
+ });
+ if(keep.length!==S.missions.length){S.missions=keep;ch=true}
+ if(ch)save();return ch;
+}
+function donePane(m){return `<div class="donep"><span class="dk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span><b>${t('doneT')}</b><span class="mu">${t('doneB')}</span></div>`}
+
+/* ---- add-mission form pieces ---- */
+const dayChips=(sel,act)=>`<div class="days" role="group">${wdOrder().map(d=>`<button type="button" class="dc ${sel.includes(d)?'on':''}" data-a="${act}" data-d="${d}" aria-pressed="${sel.includes(d)}" aria-label="${wdName(d,'long')}">${wdName(d)}</button>`).join('')}</div>`;
+function addMission(c,title,min,place,repeat,ex={}){S.missions.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),cat:c,title,min,place,repeat,kind:ex.kind||'timer',days:repeat?(ex.days||[]):[],created:now(),done:[]});save();render();catSheet(c)}
+document.addEventListener('change',e=>{if(e.target.id==='ar'){const r=$('#dayrow');if(r)r.hidden=!e.target.checked}});
+
+/* ---- missions tab with weekly plan ---- */
+function missions(){
+ return `<h2>${t('missions')}</h2><div class="seg2" role="tablist">${['cats','plan'].map(k=>`<button role="tab" aria-selected="${mview===k}" class="${mview===k?'sel':''}" data-a="mview" data-v="${k}">${t(k==='cats'?'catsTab':'planTab')}</button>`).join('')}</div><div class="pv">${mview==='plan'?planView():catsView()}</div>`;
+}
+function planState(p,wd){
+ if(wd!==new Date().getDay())return 'plain';
+ if(doneToday(p))return 'done';
+ const n=nowMin(),a=toMin(p.from),b=toMin(p.to);
+ return n<a?'soon':n<b?'now':'missed';
+}
+const planSort=(a,b)=>toMin(a.from)-toMin(b.from);
+function planView(){
+ const items=(S.plan||[]).filter(p=>p.days.includes(planDay)).sort(planSort),today=new Date().getDay();
+ const strip=wdOrder().map(d=>{const has=(S.plan||[]).some(p=>p.days.includes(d));return `<button class="wd ${d===planDay?'sel':''} ${d===today?'td':''}" data-a="pday" data-v="${d}" aria-label="${wdName(d,'long')}"><span>${wdName(d)}</span><i class="${has?'on':''}"></i></button>`}).join('');
+ const rows=items.map(p=>{
+  const st=planState(p,planDay),ch=charFor(p.cat,p.title,0);
+  const side=st==='plain'?'':st==='done'?`<span class="ck on" aria-hidden="true">✓</span>`:st==='now'?`<button class="ck" data-a="ptick" data-v="${p.id}" aria-label="${t('tickBtn')}"></button>`:`<span class="ck lkc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg></span>`;
+  const note=st==='now'?t('planNow'):st==='soon'?t('planOpens',{t:tm(p.from)}):st==='missed'?t('planMissed'):st==='done'?t('doneT'):`${cn(p.cat)}`;
+  return `<div class="pr ${st}" data-pid="${p.id}"><button class="pb" data-a="pedit" data-v="${p.id}"><span class="tmc"><b>${tm(p.from)}</b><span>${tm(p.to)}</span></span><span class="pbar"></span><span class="pt2"><b>${esc(p.title)}</b><span class="mu">${esc(cn(p.cat))} · ${note}</span></span></button>${side}</div>`;
+ }).join('');
+ return `<div class="wstrip">${strip}</div><div class="plist">${rows||`<p class="mu pe">${t('planEmpty')}</p>`}</div><button class="card padd" data-a="padd">+ ${t('planAdd')}</button>`;
+}
+function planNextCard(){
+ const wd=new Date().getDay(),n=nowMin();
+ const c=(S.plan||[]).filter(p=>p.days.includes(wd)&&!doneToday(p)).sort(planSort).find(p=>toMin(p.to)>n&&toMin(p.from)-n<=90);
+ if(!c)return '';
+ const now_=toMin(c.from)<=n;
+ return `<button class="card row plancard ${now_?'now':''}" data-a="gplan"><span class="pdot"></span><span class="grow"><b>${esc(c.title)}</b><span class="mu">${tm(c.from)} – ${tm(c.to)}</span></span><span class="pill">${now_?t('planNow'):t('planOpens',{t:tm(c.from)})}</span></button>`;
+}
+function planForm(selDay){
+ const d=new Date(),h=Math.min(22,d.getHours()+1),p2=x=>String(x).padStart(2,'0');
+ sheet(`<div class="row sb"><h2>${t('planAdd')}</h2><button class="ghost" data-a="close">${t('cancel')}</button></div><form id="plf" class="col" data-rem="10" data-c="${S.cats[0].id}"><label>${t('planTitle')}<input id="plt" maxlength="60" required enterkeyhint="done" autocapitalize="sentences"></label><div class="mu">${t('catL')}</div><div class="cchips">${S.cats.map((c,i)=>`<button type="button" class="dc wide ${i?'':'on'}" data-a="pcat" data-v="${c.id}">${esc(cn(c.id))}</button>`).join('')}</div><div class="mu">${t('repOn')}</div>${dayChips([selDay],'pdc')}<div class="two"><label>${t('planFrom')}<input id="plb" type="time" value="${p2(h)}:00" required></label><label>${t('planTo')}<input id="ple" type="time" value="${p2(Math.min(23,h+1))}:00" required></label></div><div class="mu">${t('planRemb')}</div><div class="seg2 sm">${[10,15].map((n,i)=>`<button type="button" class="${i?'':'sel'}" data-a="prem" data-v="${n}">${t('minN',{n:nf(n)})}</button>`).join('')}</div><p class="err" id="plerr" hidden>${t('planErr')}</p><button class="btn">${t('save')}</button></form>`);
+}
+function planEdit(id){
+ const p=(S.plan||[]).find(x=>x.id===id);if(!p)return;
+ sheet(`<div class="row sb"><h2>${esc(p.title)}</h2><button class="ghost" data-a="close">${t('cancel')}</button></div><p class="mu">${esc(cn(p.cat))} · ${tm(p.from)} – ${tm(p.to)}</p>${dayChips(p.days,'noop')}<p class="mu">${t('planRemb')}: ${t('minN',{n:nf(p.rem||10)})}</p>${lostToday(p)?`<p class="mu" style="text-align:center">${t('planMissed')}</p>`:holdBtn('pdel',p.id,t('holdDel'),'ghost danger')}`);
+}
+function delPlan(id){
+ const p=(S.plan||[]).find(x=>x.id===id);if(!p||lostToday(p))return;
+ const el=document.querySelector(`[data-mid="${id}"],[data-pid="${id}"]`);
+ const go=()=>{S.plan=(S.plan||[]).filter(x=>x.id!==id);save();render.last='';render();planReminders()};
+ close();if(el)dustOut(el,go);else go();
+}
+const lostToday=p=>p.days.includes(new Date().getDay())&&planState(p,new Date().getDay())==='missed';
+/* plan items that belong on today's home screen: not yet over, or already done */
+function homePlans(){
+ const wd=new Date().getDay();
+ return (S.plan||[]).filter(p=>p.days.includes(wd)&&planState(p,wd)!=='missed').sort(planSort);
+}
+const LOCKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg>';
+function pcard(p,i){
+ const ch=charFor(p.cat,p.title,0),st=planState(p,new Date().getDay()),busy=S.active;
+ const ck=st==='done'?`<button class="ck on" data-a="popen" data-v="${p.id}" aria-label="${esc(p.title)}">✓</button>`:st==='now'?`<button class="ck" data-a="ptick" data-v="${p.id}" aria-label="${t('tickBtn')}"></button>`:`<button class="ck lkc" data-a="popen" data-v="${p.id}" aria-label="${esc(p.title)}">${LOCKSVG}</button>`;
+ return `<div class="ms plan p${st}${st==='done'?' donec':''}" data-mid="${p.id}" style="animation-delay:${i*.06}s"><button class="open" data-a="popen" data-v="${p.id}" aria-label="${esc(p.title)}">${portrait(ch,seed+i,(seed+i)%2)}</button>${icon(iconFor(p.cat,p.title))}<span class="who">${cname(ch)}</span><div class="txt"><b>${esc(cn(p.cat))}</b><span>${esc(p.title)}</span><em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.500V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span dir="ltr">${tm(p.from)}–${tm(p.to)}</span></em></div>${ck}</div>`;
+}
+function planSheet(id){
+ const p=(S.plan||[]).find(x=>x.id===id);if(!p)return;
+ const ch=charFor(p.cat,p.title,0),st=planState(p,new Date().getDay());
+ const body=st==='done'?donePane(p):st==='now'?`<button class="btn" data-a="ptick" data-v="${p.id}">✓ ${t('tickBtn')}</button>`:`<p class="mu" style="text-align:center">${st==='soon'?t('planOpens',{t:tm(p.from)}):t('planMissed')}</p>`;
+ sheet(`<div class="face">${portrait(ch,seed+2)}</div><h2 style="text-align:center">${esc(p.title)}</h2><p style="text-align:center" class="mu">${cname(ch)} · ${esc(cn(p.cat))} · <span dir="ltr">${tm(p.from)}–${tm(p.to)}</span></p>${body}<div class="grid"><button class="ghost" data-a="close">${t('cancel')}</button>${lostToday(p)?'':holdBtn('pdel',p.id,t('holdDel'),'ghost danger')}</div>`);
+}
+
+
+/* ---- phone reminders: weekly plan first, then gentle nudges ---- */
+async function doPlan(){
+ if(!NATIVE||!S.lang||!S.name||window.__noplan)return;
+ if(S.push===false){nat('reminders','[]');return}
+ const n0=Date.now(),out=[];
+ for(let d=0;d<3;d++){
+  const x=new Date();x.setDate(x.getDate()+d);const wd=x.getDay();
+  for(const p of (S.plan||[])){
+   if(!p.days.includes(wd)||(d===0&&doneToday(p)))continue;
+   const [h,mi]=p.from.split(':').map(Number),st=new Date(x);st.setHours(h,mi,0,0);
+   const rem=p.rem||10,at=st.getTime()-rem*6e4;if(at<=n0+3e4)continue;
+   out.push({at,k:1,title:t('planT',{m:p.title}),text:t('planB',{n:nf(rem),t:tm(p.from)}),ch:charFor(p.cat,p.title,0)});
+  }
+ }
+ out.sort((a,b)=>a.at-b.at);out.length=Math.min(out.length,4);
+ if(!S.active){
+  const open=openMs(),lastDone=S.log.length?Math.max(...S.log.map(l=>l.ts)):0,slots=[],w=t('wise');
+  for(let d=0;d<3&&slots.length<4;d++)for(const [h,mi] of [[11,30],[18,40]]){
+   const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,mi+((d*13+h)%25),0,0);
+   const at=x.getTime();if(at>n0+36e5&&at>lastDone+3*36e5&&slots.length<4&&!out.some(o=>Math.abs(o.at-at)<45*6e4))slots.push(at);
+  }
+  for(let i=0;i<slots.length;i++){
+   let ch,title,text;
+   if(open.length&&i%3!==2){const m=open[(i+seed)%open.length];ch=charFor(m.cat,m.title,i);title=t('pushT',{n:cname(ch)});text=t('pushB',{m:m.title})}
+   else{ch=CATS.wisdom[(i+seed)%CATS.wisdom.length];title=cname(ch);text=w[(i+seed)%w.length]}
+   out.push({at:slots[i],title,text,ch});
+  }
+ }
+ out.sort((a,b)=>a.at-b.at);out.length=Math.min(out.length,6);
+ const fin=[];for(const o of out)fin.push({at:o.at,title:o.title,text:o.text,icon:await avatarPng(o.ch)});
+ nat('reminders',JSON.stringify(fin));
+}
+
+/* ---- stats: details, charts, monthly activity ---- */
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+let sdm='radar';
+const pad2=n=>String(n).padStart(2,'0');
+const nf1=v=>new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(v);
+const fmtH=min=>{let h=Math.floor(min/60),m=Math.round(min%60);if(m===60){h++;m=0}return `<span dir="ltr">${tm(h+':'+pad2(m))}h</span>`};
+const dk=ms=>{const d=new Date(ms);return d.getFullYear()*400+d.getMonth()*32+d.getDate()};
+/* wrap a label into at most two short lines, never wider than ~7 characters */
+function wrapLbl(s,per=7){
+ const pieces=[];
+ for(const w of String(s).trim().split(/\s+/)){if(w.length<=per)pieces.push(w);else for(let i=0;i<w.length;i+=per)pieces.push(w.slice(i,i+per))}
+ const lines=[];
+ for(const p of pieces){const c=lines[lines.length-1];if(c!==undefined&&(c+' '+p).length<=per)lines[lines.length-1]=c+' '+p;else lines.push(p)}
+ if(lines.length>2){lines.length=2;lines[1]=lines[1].slice(0,per-1)+'…'}
+ return lines.length?lines:[''];
+}
+function radar(vals,labels,o={}){
+ const show=labels&&labels.length,W=o.size||300,H=o.size||(show?272:300),cx=W/2,cy=H/2,n=vals.length;
+ const R=show?Math.min(86,cy-34):Math.min(W,H)/2-7,fs=10.5,lh=12;
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+ const f=v=>v.toFixed(1),ring=k=>vals.map((_,i)=>pt(i,R*k).map(f).join(',')).join(' ');
+ const poly=vals.map((v,i)=>pt(i,R*Math.max(.12,v)).map(f).join(',')).join(' ');
+ const dots=vals.map((v,i)=>{const p=pt(i,R*Math.max(.12,v));return `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${show?3.2:2}"/>`}).join('');
+ const axes=vals.map((_,i)=>{const p=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${f(p[0])}" y2="${f(p[1])}"/>`}).join('');
+ const lab=show?labels.map((l,i)=>{
+  const ls=wrapLbl(l),p=pt(i,R+13),dx=p[0]-cx,dy=p[1]-cy,w=Math.max(...ls.map(x=>x.length))*fs*.62;
+  let an=Math.abs(dx)<8?'middle':dx>0?'start':'end',x=p[0];
+  if(an==='start')x=Math.min(x,W-3-w);else if(an==='end')x=Math.max(x,3+w);else x=Math.min(Math.max(x,3+w/2),W-3-w/2);
+  let y=p[1]+4-(ls.length-1)*lh/2;if(dy<-R*.8)y=p[1]-(ls.length-1)*lh;else if(dy>R*.8)y=p[1]+9;
+  return `<text text-anchor="${an}" x="${f(x)}" y="${f(y)}">${ls.map((s,k)=>`<tspan x="${f(x)}" dy="${k?lh:0}">${esc(s)}</tspan>`).join('')}</text>`}).join(''):'';
+ return `<svg class="rd" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((labels||[]).join(', '))}"><g class="rg"><polygon points="${ring(1)}"/><polygon points="${ring(.66)}"/><polygon points="${ring(.33)}"/>${axes}</g><g class="rv" style="transform-origin:${cx}px ${cy}px"><polygon class="pl" points="${poly}"/>${dots}</g>${lab}</svg>`;
+}
+/* broken-line chart: minutes per day */
+function lineChart(ser,id){
+ const W=300,H=272,L=38,Rr=12,T=16,B=30,pw=W-L-Rr,ph=H-T-B,N=ser.length,mx=Math.max(...ser,1);
+ const steps=[10,20,30,60,90,120,180,240,360,480,720,960],nice=steps.find(s=>s>=mx)||Math.ceil(mx/240)*240;
+ const X=i=>L+i*pw/(N-1),Y=v=>T+ph-v/nice*ph,f=v=>v.toFixed(1);
+ const lbl=v=>v===0?tm(0):v>=60?nf1(v/60)+'h':nf(v)+'m';
+ const grid=[0,.5,1].map(k=>{const y=Y(nice*k);return `<line class="gl" x1="${L}" x2="${W-Rr}" y1="${f(y)}" y2="${f(y)}"/><text class="yl" x="${L-7}" y="${f(y+3.5)}" text-anchor="end">${lbl(nice*k)}</text>`}).join('');
+ const t0=new Date(now());
+ const xl=ser.map((_,i)=>{if(i%3!==1)return '';const d=new Date(t0);d.setDate(d.getDate()-(N-1-i));return `<text class="xl" x="${f(X(i))}" y="${H-9}" text-anchor="middle">${tm(d.getDate())}</text>`}).join('');
+ const pts=ser.map((v,i)=>f(X(i))+','+f(Y(v)));
+ const line=pts.join(' '),area=`M${pts[0]} L${pts.join(' L')} L${f(X(N-1))},${f(Y(0))} L${f(X(0))},${f(Y(0))}Z`;
+ const dots=ser.map((v,i)=>v>0&&i!==N-1?`<circle class="pd" cx="${f(X(i))}" cy="${f(Y(v))}" r="2.4"/>`:'').join('');
+ const e=ser[N-1],last=`<circle class="pe" cx="${f(X(N-1))}" cy="${f(Y(e))}" r="4.6"/><circle class="pe2" cx="${f(X(N-1))}" cy="${f(Y(e))}" r="8"/>`;
+ return `<svg class="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('lineT')}"><defs><linearGradient id="lg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>${grid}${xl}<path class="ar" d="${area}" fill="url(#lg${id})"/><polyline class="ln" pathLength="1" points="${line}"/>${dots}${last}</svg>`;
+}
+function daily(cat,N=14){
+ const t0=new Date(now()),out=[];
+ for(let i=N-1;i>=0;i--){const d=new Date(t0);d.setDate(d.getDate()-i);out.push(dk(d.getTime()))}
+ const m=out.map(()=>0);
+ for(const l of S.log){if(cat&&l.cat!==cat)continue;const i=out.indexOf(dk(l.ts));if(i>=0)m[i]+=l.min}
+ return m;
+}
+function sdData(){
+ const t0=now(),r=S.cats.map(c=>({c,min:0,xp:0,r14:0,p14:0,subs:{}}));
+ for(const l of S.log){
+  const age=(t0-l.ts)/DAY;if(age>30)continue;const o=r.find(x=>x.c.id===l.cat);if(!o)continue;
+  o.min+=l.min;o.xp+=l.xp||0;if(age<=14)o.r14+=l.min;else o.p14+=l.min;
+  const k=(l.t||'').trim();if(k){const s=o.subs[k]||(o.subs[k]={t:k,min:0,xp:0,r14:0,p14:0});s.min+=l.min;s.xp+=l.xp||0;if(age<=14)s.r14+=l.min;else s.p14+=l.min}
+ }
+ r.forEach(o=>{o.list=Object.values(o.subs).sort((a,b)=>b.min-a.min)});
+ return r;
+}
+function sdCard(){
+ return `<button class="card row sdcard" data-a="sdopen"><span class="grow"><b>${t('sdTitle')}</b><span class="mu">${t('sdMore')}</span></span><span class="mini">${radar([.9,.55,.75,.4,.65],null,{size:84})}</span><span class="chev">${isRtl()?'‹':'›'}</span></button>`;
+}
+function previewVals(o){
+ const base=o.list.slice(0,6).map(s=>s.min),mx=Math.max(1,...base),vals=base.map(v=>.25+.75*v/mx);
+ let i=0;while(vals.length<5){vals.push(.22+((hash(o.c.id+i++)%40)/100))}
+ return vals;
+}
+const cseg=can=>can?`<div class="cseg" data-m="${sdm}" role="tablist">${['radar','line'].map(k=>`<button role="tab" aria-selected="${sdm===k}" class="${sdm===k?'sel':''}" data-a="sdchart" data-v="${k}">${t(k==='radar'?'chRadar':'chLine')}</button>`).join('')}<i></i></div>`:'';
+const chartBox=(radarSvg,lineSvg)=>radarSvg?`<div class="cv" data-m="${sdm}"><div class="pn p-radar">${radarSvg}</div><div class="pn p-line">${lineSvg}</div></div>`:`<div class="cv" data-m="line"><div class="pn p-line">${lineSvg}</div></div>`;
+const fact=(l,v)=>`<div class="fr"><span>${l}</span><b>${esc(v)}</b></div>`;
+function sdView(){
+ if(sdv.m)return hmView();
+ const data=sdData(),back=`<button class="roundb" data-a="sdback" aria-label="${t('cancel')}"><svg viewBox="0 0 24 24"><path d="${isRtl()?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg></button>`;
+ if(!sdv.c){
+  const tot=data.reduce((a,x)=>a+x.min,0),top=[...data].sort((a,b)=>b.min-a.min)[0],mx=Math.max(1,...data.map(x=>x.min));
+  const head=`<div class="row sdh">${back}<h2>${t('sdTitle')}</h2></div>`;
+  if(!tot)return head+`<div class="card mu sdnone">${t('sdNoData')}</div>`;
+  const can=data.length>=3,rs=can?radar(data.map(x=>x.min/mx),data.map(x=>cn(x.c.id))):'';
+  return head+`<div class="card col sdc"><div class="col" style="gap:2px"><b>${t('sdSkills')}</b><span class="mu">${t('sdLast30')}</span></div>${cseg(can)}${chartBox(rs,lineChart(daily(null),'a'))}<div class="sumb"><b>${t('sdSpent')}</b><span>${esc(cn(top.c.id))} <i>·</i> ${fmtH(top.min)}</span></div></div>
+  <div class="sdgrid">${data.map(o=>`<button class="sdr" data-a="sdcat" data-v="${o.c.id}" aria-label="${esc(cn(o.c.id))}"><span class="a">${radar(previewVals(o),null,{size:120})}</span><span class="b">${radar(previewVals(o),null,{size:120})}</span><span class="lb">${icon(iconFor(o.c.id))}<b>${esc(cn(o.c.id))}</b><span class="mu">${o.min?fmtH(o.min):'–'}</span></span></button>`).join('')}</div>`;
+ }
+ const o=data.find(x=>x.c.id===sdv.c);if(!o){sdv={c:null};return sdView()}
+ const head=`<div class="row sdh">${back}<h2 class="ell">${esc(cn(o.c.id))}</h2></div>`;
+ if(!o.min)return head+`<div class="card mu sdnone">${t('sdNoData')}</div>`;
+ const subs=o.list,mx=Math.max(1,...subs.map(s=>s.min));
+ const can=subs.length>=3,rs=can?radar(subs.slice(0,6).map(s=>s.min/mx),subs.slice(0,6).map(s=>s.t)):'';
+ let facts='';
+ if(subs.length){
+  const byT=[...subs].sort((a,b)=>b.min-a.min),byX=[...subs].sort((a,b)=>b.xp-a.xp);
+  facts=fact(t('sdTimeMost'),byT[0].t)+fact(t('sdProgMost'),byX[0].t)+(subs.length>1?fact(t('sdTimeLeast'),byT[byT.length-1].t)+fact(t('sdProgLeast'),byX[byX.length-1].t):'');
+ }
+ return head+`<div class="card col sdc"><div class="col" style="gap:2px"><b class="ell">${t('sdBy',{c:esc(cn(o.c.id))})}</b><span class="mu">${t('sdLast30')} · ${fmtH(o.min)}</span></div>${cseg(can)}${chartBox(rs,lineChart(daily(o.c.id),'b'))}${facts?`<div class="facts">${facts}</div>`:`<div class="sumb"><b>${t('sdSpent')}</b><span>${fmtH(o.min)}</span></div>`}</div>
+ ${subs.length?`<div class="card col sdl">${subs.map(s=>`<div><div class="row sb"><span class="ell">${esc(s.t)}</span><span class="nw">${fmtH(s.min)} ${delta(s.r14,s.p14)}</span></div><div class="bar"><i style="width:${s.min/mx*100}%"></i></div></div>`).join('')}</div>`:''}`;
+}
+
+/* ---- monthly activity (calendar heat map, follows the language's calendar) ---- */
+let hmF=null,hmSel=null;
+function dparts(d){hmF=hmF||new Intl.DateTimeFormat(locale()+'-u-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});const o={};for(const p of hmF.formatToParts(d))o[p.type]=p.value;return +o.day}
+const noon=d=>{const x=new Date(d);x.setHours(12,0,0,0);return x};
+function monthStart(off){
+ let d=noon(now());while(dparts(d)!==1)d.setDate(d.getDate()-1);
+ for(let i=0;i<-off;i++){d.setDate(d.getDate()-1);while(dparts(d)!==1)d.setDate(d.getDate()-1)}
+ return d;
+}
+function monthDays(off){
+ const s=monthStart(off),out=[],d=new Date(s);
+ do{out.push(new Date(d));d.setDate(d.getDate()+1)}while(dparts(d)!==1&&out.length<32);
+ return out;
+}
+function monthData(days){
+ const m={};for(const l of S.log){const k=dk(l.ts);(m[k]||(m[k]={n:0,xp:0}));m[k].n++;m[k].xp+=l.xp||0}
+ const mx=Math.max(1,...days.map(d=>(m[dk(d)]||{xp:0}).xp)),td=dk(now());
+ return days.map(d=>{const v=m[dk(d)]||{n:0,xp:0};return {d,n:v.n,xp:v.xp,lv:v.xp?Math.max(1,Math.min(4,Math.ceil(v.xp/mx*4))):0,fut:dk(d)>td,today:dk(d)===td}});
+}
+const lead=days=>(days[0].getDay()-WS()+7)%7;
+function hmCard(){
+ const cells=monthData(monthDays(0)),pre=lead(cells.map(c=>c.d)),act=cells.filter(c=>c.xp).length;
+ return `<button class="card row hmcard" data-a="hmopen"><span class="grow"><b>${t('actT')}</b><span class="mu">${t('actB')}</span><span class="pill">${t('actTot',{n:nf(act)})}</span></span><span class="hmmini">${'<i class="hc e"></i>'.repeat(pre)}${cells.map(c=>`<i class="hc l${c.lv}${c.fut?' fut':''}"></i>`).join('')}</span><span class="chev">${isRtl()?'‹':'›'}</span></button>`;
+}
+function hmView(){
+ const back=`<button class="roundb" data-a="sdback" aria-label="${t('cancel')}"><svg viewBox="0 0 24 24"><path d="${isRtl()?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg></button>`;
+ const off=Math.min(0,Math.max(-24,sdv.o||0)),days=monthDays(off),cells=monthData(days),pre=lead(days);
+ const title=days[0].toLocaleDateString(locale(),{month:'long',year:'numeric'}),act=cells.filter(c=>c.xp).length;
+ const arr=(dir,dis)=>`<button class="roundb sm" data-a="hmnav" data-v="${dir}" ${dis?'disabled':''} aria-label="${dir<0?'‹':'›'}"><svg viewBox="0 0 24 24"><path d="${(dir<0)!==isRtl()?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"/></svg></button>`;
+ const hd=wdOrder().map(d=>`<span>${wdName(d)}</span>`).join('');
+ sdv.sel=null;
+ return `<div class="row sdh">${back}<h2>${t('actT')}</h2></div>
+ <div class="card col hmv"><div class="row sb hmnav">${arr(-1,off<=-24)}<b>${esc(title)}</b>${arr(1,off>=0)}</div>
+ <div class="hmg hmh">${hd}</div><div class="hmg">${'<i class="hc e"></i>'.repeat(pre)}${cells.map((c,i)=>`<button class="hc l${c.lv}${c.fut?' fut':''}${c.today?' td':''}" data-a="hmday" data-v="${i}" ${c.fut?'disabled':''}><span>${tm(i+1)}</span></button>`).join('')}</div>
+ <div class="hmd" id="hmd" aria-live="polite">${t('actTot',{n:nf(act)})}</div>
+ <div class="hmleg"><span>${t('actLess')}</span>${[0,1,2,3,4].map(k=>`<i class="hc l${k}"></i>`).join('')}<span>${t('actMore')}</span></div></div>`;
+}
+function hmPick(i){
+ const off=Math.min(0,sdv.o||0),c=monthData(monthDays(off))[+i];if(!c||c.fut)return;
+ const el=$('#hmd');if(!el)return;
+ document.querySelectorAll('.hmg .hc.pick').forEach(x=>x.classList.remove('pick'));
+ const b=document.querySelector(`.hmg .hc[data-v="${i}"]`);b&&b.classList.add('pick');
+ el.innerHTML=`<b>${c.d.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'})}</b> <span>${c.n?t('actDay',{n:nf(c.n),xp:nf(c.xp)}):t('actNoDay')}</span>`;
+}
+
+/* ---- chart switch (no re-render, so the transition can play) ---- */
+function setChart(v){
+ sdm=v;document.querySelectorAll('.sdc .cseg').forEach(s=>{s.dataset.m=v;s.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on)})});
+ document.querySelectorAll('.sdc .cv').forEach(c=>{if(c.querySelector('.p-radar'))c.dataset.m=v});
+}
+
+/* ---- delete with a dust-away effect ---- */
+function dustOut(el,done){
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(reduce||!el||!el.animate){done();return}
+ const r=el.getBoundingClientRect(),host=document.createElement('div');
+ host.className='dust';host.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+ const dir=isRtl()?-1:1,cols=['var(--vi)','var(--fg)','var(--mu)','var(--vi)'];
+ for(let i=0;i<44;i++){
+  const p=document.createElement('i'),x=Math.random()*r.width,y=Math.random()*r.height,s=2+Math.random()*4.5;
+  p.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${cols[i%4]}`;host.appendChild(p);
+  const fr=dir>0?x/r.width:1-x/r.width;
+  p.animate([{transform:'translate(0,0) scale(1)',opacity:.95},{transform:`translate(${dir*(30+Math.random()*90)}px,${-(14+Math.random()*80)+Math.random()*34}px) scale(.15) rotate(${Math.random()*200-100}deg)`,opacity:0}],{duration:620+Math.random()*420,delay:60+fr*300,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+ }
+ document.body.appendChild(host);
+ el.animate([{opacity:1,filter:'blur(0px)',transform:'scale(1)'},{opacity:0,filter:'blur(8px)',transform:'scale(.96)'}],{duration:560,delay:40,easing:'ease-in',fill:'forwards'});
+ setTimeout(()=>{host.remove();done()},1150);
+}
+
+/* ---- theme change with a soft circular reveal ---- */
+let vtBusy=0;
+function themeSwitch(fn,x,y){
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!document.startViewTransition||reduce||vtBusy){fn();return}
+ const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ let ran=0;const go=()=>{if(!ran){ran=1;fn()}};
+ try{
+  vtBusy=1;
+  const vt=document.startViewTransition(go),tm_=setTimeout(go,700);
+  const end=()=>{vtBusy=0;clearTimeout(tm_);go()};
+  vt.finished.then(end,end);
+  vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:760,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+ }catch(e){vtBusy=0;go()}
+}
+function autoTheme(){
+ const d=document.documentElement;
+ if(!S.lang||!S.name||layerOpen()||$('#tut')){applyTod();return}
+ if(tod()!==d.dataset.tod)themeSwitch(()=>{render.last='';render()},innerWidth-30,34);
+}
+
+/* ---- a minute clock keeps plan states and one-off missions fresh ---- */
+let planSig='';
+const sigNow=()=>(S.plan||[]).map(p=>planState(p,new Date().getDay())).join()+'|'+day(now());
+function minute(){
+ if(document.hidden||!S.lang||!S.name)return;
+ const ch=cleanup(),s=sigNow(),moved=s!==planSig;planSig=s;
+ if((ch||moved)&&!layerOpen()&&!S.active&&!$('#tut')&&!$('#focus>*')&&(tab==='home'||(tab==='missions'&&mview==='plan')))render();
+}
+
+/* ---- guide art for the new slides ---- */
+const planArt=()=>`<svg viewBox="0 0 240 180" aria-hidden="true"><g class="c1"><rect x="26" y="14" width="42" height="34" rx="10" fill="#ffffff1c"/><rect x="76" y="14" width="138" height="34" rx="12" fill="url(#gB)"/><rect x="88" y="26" width="70" height="8" rx="4" fill="#fff"/></g><g class="c2"><rect x="26" y="62" width="42" height="34" rx="10" fill="#ffffff1c"/><rect x="76" y="62" width="138" height="34" rx="12" fill="url(#gP)"/><rect x="88" y="74" width="52" height="8" rx="4" fill="#fff"/></g><g class="c3"><rect x="26" y="110" width="42" height="34" rx="10" fill="#ffffff12"/><rect x="76" y="110" width="138" height="34" rx="12" fill="#ffffff22"/><rect x="88" y="122" width="60" height="8" rx="4" fill="#fff" opacity=".45"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M196 123v-4a6 6 0 0 1 12 0v4M194 123h16v11h-16z"/></g></g><g class="bell" transform="translate(120 158)"><path d="M0-12a8 8 0 0 0-8 8c0 8-4 10-4 10h24s-4-2-4-10a8 8 0 0 0-8-8z" fill="url(#gS)"/></g></svg>`;
+const statsArt=()=>`<svg viewBox="0 0 240 180" aria-hidden="true"><g class="c1" fill="none" stroke="#ffffff30" stroke-width="2"><polygon points="120,20 178,62 156,130 84,130 62,62"/><polygon points="120,56 150,78 139,112 101,112 90,78"/></g><g class="c2"><polygon class="starp" points="120,28 168,66 146,120 96,126 78,70" fill="url(#gP)" fill-opacity=".55" stroke="url(#gP)" stroke-width="3" stroke-linejoin="round"/></g><g class="c3"><rect x="46" y="150" width="148" height="10" rx="5" fill="#ffffff22"/><rect class="barv" x="46" y="150" width="148" height="10" rx="5" fill="url(#gB)"/></g></svg>`;
+TUTART.splice(2,0,planArt);TUTART.splice(5,0,statsArt);
+
 /* splash */
 $('#word').innerHTML=[...'Evolve'].map((c,i)=>`<span style="animation-delay:${.45+i*.09}s">${c}</span>`).join('');
 for(let i=0;i<28;i++)$('#splash').insertAdjacentHTML('beforeend',`<i class="tw" style="left:${(i*37)%100}%;top:${(i*53+7)%100}%;animation-delay:${(i%7)*.3}s"></i>`);
 let booted=false;
 function boot(){if(booted)return;booted=true;$('#splash').classList.add('out');setTimeout(()=>$('#splash')?.remove(),600);
  if(S.lang&&S.name){if(!S.tut&&!S.active)setTimeout(tutorial,700);nudges();if(wiseDue()&&Math.random()<.5)setTimeout(()=>{if(S.name&&wiseDue())wise()},45e3)}}
-render();if(S.active)focusView();syncTick();armAlarm();planReminders();
+cleanup();planSig=sigNow();render();if(S.active)focusView();syncTick();armAlarm();planReminders();
 $('#splash').addEventListener('click',boot);setTimeout(boot,2800);
 document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=range]):not([type=checkbox]):not([type=file])'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),320)});
 addEventListener('resize',()=>{if(!$('#nav').hidden)renderNav()});
-setInterval(()=>{if(applyTod()&&S.lang&&S.name&&!layerOpen()){render.last='';render()}},3e4);
+setInterval(autoTheme,3e4);setInterval(minute,6e4);
 setInterval(()=>{if(!document.hidden&&S.lang&&S.name){nudges();if(!S.active&&wiseDue()&&Math.random()<.1)wise()}},6e4);
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();planReminders()}else if(hiddenAt&&Date.now()-hiddenAt>6e4){seed++;if(!layerOpen())render();nudges()}syncTick();tick();pump()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();planReminders()}else if(hiddenAt&&Date.now()-hiddenAt>6e4){seed++;cleanup();if(!layerOpen()){if(tod()!==document.documentElement.dataset.tod)autoTheme();else render()}nudges()}syncTick();tick();pump()});
 </script>
 
 </body>
