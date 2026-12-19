@@ -1,0 +1,53 @@
+PASS install the published version
+PASS install the new release
+Starting: Intent { cmp=com.hiradmoj.evolve/.MainActivity } Status: ok LaunchState: COLD Activity: com.hiradmoj.evolve/.MainActivity TotalTime: 1657 WaitTime: 1679 Complete
+PASS release app is still on screen after start 1
+Starting: Intent { cmp=com.hiradmoj.evolve/.MainActivity } Status: ok LaunchState: COLD Activity: com.hiradmoj.evolve/.MainActivity TotalTime: 2339 WaitTime: 2344 Complete
+PASS release app is still on screen after start 2
+Starting: Intent { cmp=com.hiradmoj.evolve/.MainActivity } Status: ok LaunchState: COLD Activity: com.hiradmoj.evolve/.MainActivity TotalTime: 2291 WaitTime: 2303 Complete
+PASS release app is still on screen after start 3
+Starting: Intent { cmp=com.hiradmoj.evolve/.MainActivity } Status: ok LaunchState: COLD Activity: com.hiradmoj.evolve/.MainActivity TotalTime: 2282 WaitTime: 2291 Complete
+PASS release app is still on screen after start 4
+Starting: Intent { cmp=com.hiradmoj.evolve/.MainActivity } Status: ok LaunchState: COLD Activity: com.hiradmoj.evolve/.MainActivity TotalTime: 2450 WaitTime: 2483 Complete
+PASS release app is still on screen after start 5
+screen 1080x2400
+PASS release app covers the whole screen ['[0,0][1080,2400]']
+PASS install the test build
+PASS language screen loads
+PASS page is as tall as the screen
+PASS Persian selected by touch
+PASS Persian font loaded
+PASS keyboard opens
+PASS name field stays above the keyboard
+PASS photo picker opens
+could not choose a picture in this emulator picker; the cropper itself is tested below
+PASS back from the photo picker returns to the app
+PASS cropper opens
+PASS photo can be dragged with a finger
+PASS cropper confirms
+PASS home opens
+PASS first-run guide opens
+PASS guide can be skipped
+PASS a place is suggested
+PASS mission name stays above the keyboard
+PASS mission saved by touch
+save took 5.0s on the emulator, including the tap
+PASS back closes the sheet
+PASS back keeps the app open
+PASS mission starts
+PASS finish is locked while time runs
+PASS pause works
+PASS paused mission is back after closing the app
+PASS paused time did not move (00:51)
+PASS finish unlocks when the time is done
+PASS mission finished and XP given
+PASS missions tab opens
+PASS stats tab opens
+PASS profile tab opens
+PASS home tab opens
+PASS notification permission granted
+PASS reminder shows up as a phone notification
+PASS app is back after the reminder
+PASS alarm mission starts
+PASS mission-end alarm shows up while the app is in the background
+PASS no app crash and no script error
