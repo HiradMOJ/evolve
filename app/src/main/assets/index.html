@@ -680,6 +680,19 @@ button.hc.l0{background:transparent}
 button[data-a=tab][data-v=inbox].card{padding-block:9px;font-size:.95em}
 button[data-a=tab][data-v=inbox].card .ava{width:50px!important;height:50px!important}
 
+/* v12 focus polish */
+.fv .ring{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--blue) 38%,transparent));margin-block:4px}
+.fv .ring .trk{opacity:.5}
+.fv .clock{font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fv .ring .mu{display:inline-flex;align-items:center;margin-top:8px;padding:4px 13px;border-radius:99px;background:color-mix(in srgb,var(--fg) 8%,transparent);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--fg);letter-spacing:.02em}
+.fv #over{margin:0;align-self:center;padding:7px 16px;border-radius:99px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--fg) 7%,transparent);border:1px solid var(--line);color:var(--fg)}
+.fv #over:empty{display:none}
+.fv #over.pl{background:linear-gradient(135deg,#2f9e6e33,#2f9e6e1a);border-color:#2f9e6e66;color:#5fd6a0}
+:root[data-tod=day] .fv #over.pl{color:#14774f}
+.fv .face.sm{box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 10%,transparent),0 14px 34px color-mix(in srgb,var(--blue) 30%,transparent)}
+.fv .fhead h2{letter-spacing:-.01em}
+.fv .frow{gap:12px}
+
 </style>
 
 <div id="splash" aria-label="Evolve">
@@ -1143,7 +1156,7 @@ function tick(){
  $('#clock').textContent=txt;
  $('#val').style.strokeDashoffset=659.73*(1-Math.min(1,e/total));
  $('#ring').classList.toggle('full',full);$('#ring').classList.toggle('paused',paused&&!full);
- $('#over').textContent=full?t('timeup'):paused?t('paused'):t('locktime');
+ $('#over').textContent=full?t('timeup'):paused?t('paused'):'';$('#over').classList.toggle('pl',full)
  const pz=$('#pz'),st=paused?'r':'p';pz.hidden=full;
  if(pz.dataset.s!==st){pz.dataset.s=st;pz.innerHTML=paused?PLAYI:PAUSEI;pz.setAttribute('aria-label',paused?t('resume'):t('pause'))}
  const fin=$('#fin');$('#ffill').style.transform=`scaleX(${Math.min(1,e/total)})`;if(full&&fin.disabled){fin.disabled=false;fin.classList.add('ready');try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(x){}}
