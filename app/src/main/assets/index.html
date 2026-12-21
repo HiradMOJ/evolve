@@ -705,6 +705,22 @@ button[data-a=tab][data-v=inbox].card .ava{width:50px!important;height:50px!impo
 .startb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05em}
 .startb svg{width:20px;height:20px;fill:currentColor}
 
+/* v13 mission sheet: grouped list */
+.msh{gap:8px}
+.msh .face{width:104px;height:114px;border-radius:30px}
+.msh h2{font-size:1.38em;margin:10px 0 4px}
+.msh .ml{width:100%;margin-top:8px;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--line);text-align:start}
+.msh .ml>div{display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:600;font-size:.95em}
+.msh .ml>div+div{border-top:1px solid var(--line)}
+.msh .ml i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#5b6ec2,#7d70c4);color:#fff}
+.msh .ml i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.msh .ml i svg.st{fill:currentColor;stroke:none}
+.msh .ml span{min-width:0;overflow-wrap:anywhere}
+.sheet .msh~.grid{margin-top:6px}
+.sheet .msh~.grid .ghost{background:transparent;border-color:transparent;min-height:46px}
+.msh .ml i .ic{all:unset;display:grid;place-items:center;width:100%;height:100%}
+.msh .ml i .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 
 <div id="splash" aria-label="Evolve">
@@ -1143,7 +1159,7 @@ function catSheet(c){
 }
 function missionSheet(id){
  const m=S.missions.find(x=>x.id===id);const ch=who(m);
- sheet(`<div class="msh"><div class="face">${portrait(ch,seed+2)}</div><h2>${esc(m.title)}</h2><div class="chs"><span class="ch">${esc(cn(m.cat))}</span>${m.kind==='tick'?'':'<span class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'+nf(m.min)+' ′</span>'}<span class="ch xp"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 15.8 6.800 19l1.400-5.900-4.600-4 6-.5z"/></svg>${nf(rewardOf(m))} XP</span></div><p class="wh2">${cname(ch)}</p></div>
+ sheet(`<div class="msh"><div class="face">${portrait(ch,seed+2)}</div><h2>${esc(m.title)}</h2><div class="ml"><div><i>${icon(iconFor(m.cat))}</i><span>${esc(cn(m.cat))}</span></div>${m.kind==='tick'?'':'<div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></i><span>'+nf(m.min)+' ′</span></div>'}<div><i><svg class="st" viewBox="0 0 24 24"><path d="M12 3l2.400 5.600 6 .5-4.600 4 1.400 5.900L12 15.800 6.800 19l1.400-5.900-4.600-4 6-.5z"/></svg></i><span>${nf(rewardOf(m))} XP</span></div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.8-3.500 3.600-5 7-5s6.200 1.500 7 5"/></svg></i><span>${cname(ch)}</span></div></div></div>
  ${m.place&&atHome(m.place)?`<p class="mu" style="text-align:center">📍 ${esc(m.place)}</p>`:m.place?`<a class="ghost" style="text-align:center;color:var(--fg);text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.place)}">📍 ${t('map')}: ${esc(m.place)}</a>`:''}
  ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn startb" data-a="start" data-v="${m.id}"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>${t('start')}</button>`}
  <div class="grid"><button class="ghost" data-a="cat" data-v="${m.cat}">${t('cancel')}</button>${holdBtn('del',m.id,t('holdDel'),'ghost danger')}</div>`);
@@ -1680,7 +1696,7 @@ const nf1=v=>new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(v)
 const fmtH=min=>{let h=Math.floor(min/60),m=Math.round(min%60);if(m===60){h++;m=0}return `<span dir="ltr">${tm(h+':'+pad2(m))}h</span>`};
 const dk=ms=>{const d=new Date(ms);return d.getFullYear()*400+d.getMonth()*32+d.getDate()};
 /* wrap a label into at most two short lines, never wider than ~7 characters */
-function wrapLbl(s,per=7){
+function wrapLbl(s,per=10){
  const pieces=[];
  for(const w of String(s).trim().split(/\s+/)){if(w.length<=per)pieces.push(w);else for(let i=0;i<w.length;i+=per)pieces.push(w.slice(i,i+per))}
  const lines=[];
@@ -1726,12 +1742,33 @@ function daily(cat,N=14){
  for(const l of S.log){if(cat&&l.cat!==cat)continue;const i=out.indexOf(dk(l.ts));if(i>=0)m[i]+=l.min}
  return m;
 }
+/* one subject per topic: "test physics", "read physics" and "Solve 20 physics problems" all become "physics" */
+const SJ_STOP=new Set(('خواندن خوندن بخون بخوان مطالعه مرور حل تست تستی تشریحی تمرین تمرینات کار کردن درس درسنامه کلاس جلسه سوال سوالات مسئله مسائل مساله آزمون امتحان جزوه ویدیو فیلم کتاب فصل آموزش یادگیری نوشتن یاد گرفتن دوره و از با برای رو را یه ساعت دقیقه صفحه بخش مبحث '+
+ 'read reading study studying solve solving test tests testing practice practicing practise exercise exercises problem problems question questions review revising revise homework learn learning watch watching lesson lessons class course chapter chapters book books notes note quiz exam exams page pages hour hours min mins minute minutes session work do doing new').split(' '));
+const SJ_FW=new Set('the a an of and for to on in my with some more و از با برای رو را یه'.split(' '));
+const subjNorm=w=>w.replace(/[يٱ]/g,'ی').replace(/ك/g,'ک').replace(/ۀ/g,'ه').replace(/[\u064B-\u0652\u0640]/g,'');
+function subjOf(title){
+ const clean=subjNorm(String(title||'').replace(/[\u200c\u200f]/g,' ')).replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g,' ').replace(/[^\p{L}\s]/gu,' ');
+ const toks=clean.split(/\s+/).filter(Boolean),keep=toks.filter(w=>!SJ_STOP.has(w.toLowerCase()));while(keep.length&&SJ_FW.has(keep[0].toLowerCase()))keep.shift();while(keep.length&&SJ_FW.has(keep[keep.length-1].toLowerCase()))keep.pop();
+ const use=keep.length?keep:toks;if(!use.length)return{k:'',t:''};
+ const stem=w=>{w=w.toLowerCase();return /^[a-z]+$/.test(w)&&w.length>4&&w.endsWith('s')?w.slice(0,-1):w};
+ const k=use.map(stem).join(' '),lbl=use.join(' ');
+ return{k,t:/^[a-z]/.test(lbl)?lbl[0].toUpperCase()+lbl.slice(1):lbl};
+}
+/* every subject of a category: what was practised, what the user added as missions or plan items, then a few suggestions so the radar always has real axes */
+function axesOf(o){
+ const ax=[...o.list.map(s=>({t:s.t,v:s.min}))],seen=new Set(o.list.map(s=>s.k));
+ const add=title=>{const j=subjOf(title);if(j.k&&!seen.has(j.k)){seen.add(j.k);ax.push({t:j.t,v:0})}};
+ S.missions.filter(m=>m.cat===o.c.id).forEach(m=>add(m.title));(S.plan||[]).filter(x=>x.cat===o.c.id).forEach(x=>add(x.title));
+ try{for(let i=0;ax.length<3&&i<(SUG[o.c.id]||[]).length;i++)add(sugT(o.c.id,i))}catch(e){}
+ return ax.slice(0,7);
+}
 function sdData(){
  const t0=now(),r=S.cats.map(c=>({c,min:0,xp:0,r14:0,p14:0,subs:{}}));
  for(const l of S.log){
   const age=(t0-l.ts)/DAY;if(age>30)continue;const o=r.find(x=>x.c.id===l.cat);if(!o)continue;
   o.min+=l.min;o.xp+=l.xp||0;if(age<=14)o.r14+=l.min;else o.p14+=l.min;
-  const k=(l.t||'').trim();if(k){const s=o.subs[k]||(o.subs[k]={t:k,min:0,xp:0,r14:0,p14:0});s.min+=l.min;s.xp+=l.xp||0;if(age<=14)s.r14+=l.min;else s.p14+=l.min}
+  const sj=subjOf(l.t),k=sj.k;if(k){const s=o.subs[k]||(o.subs[k]={k,t:sj.t,min:0,xp:0,r14:0,p14:0});s.min+=l.min;s.xp+=l.xp||0;if(age<=14)s.r14+=l.min;else s.p14+=l.min}
  }
  r.forEach(o=>{o.list=Object.values(o.subs).sort((a,b)=>b.min-a.min)});
  return r;
@@ -1770,7 +1807,7 @@ function sdView(){
  const head=`<div class="row sdh">${back}<h2 class="${fz(cn(o.c.id)).trim()}">${esc(cn(o.c.id))}</h2></div>`;
  if(!o.min)return head+`<div class="card mu sdnone">${t('sdNoData')}</div>`;
  const subs=o.list,mx=Math.max(1,...subs.map(s=>s.min));
- const rs=subs.length>=3?radar(subs.slice(0,6).map(s=>s.min/mx),subs.slice(0,6).map(s=>s.t)):byWeekday(o.c.id);
+ const ax=axesOf(o),rs=ax.length>=3?radar(ax.map(a=>a.v/mx),ax.map(a=>a.t)):byWeekday(o.c.id);
  let facts='';
  if(subs.length){
   const byT=[...subs].sort((a,b)=>b.min-a.min),byX=[...subs].sort((a,b)=>b.xp-a.xp);
