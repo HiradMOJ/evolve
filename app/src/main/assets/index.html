@@ -693,6 +693,18 @@ button[data-a=tab][data-v=inbox].card .ava{width:50px!important;height:50px!impo
 .fv .fhead h2{letter-spacing:-.01em}
 .fv .frow{gap:12px}
 
+/* v12 mission sheet */
+.msh{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:4px}
+.msh h2{margin:6px 0 0;font-size:1.45em;line-height:1.25;overflow-wrap:anywhere}
+.msh .chs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
+.msh .ch{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;font-size:.88em;font-weight:600;color:var(--mu);background:color-mix(in srgb,var(--fg) 7%,transparent);border:1px solid var(--line)}
+.msh .ch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.msh .ch.xp{color:var(--fg);background:linear-gradient(135deg,#5b6ec233,#7d70c433);border-color:#7d70c455}
+.msh .ch.xp svg{fill:currentColor;stroke:none;color:#a79bef}
+.msh .wh2{margin:0;font-size:.86em;color:var(--mu);opacity:.85}
+.startb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05em}
+.startb svg{width:20px;height:20px;fill:currentColor}
+
 </style>
 
 <div id="splash" aria-label="Evolve">
@@ -1131,10 +1143,9 @@ function catSheet(c){
 }
 function missionSheet(id){
  const m=S.missions.find(x=>x.id===id);const ch=who(m);
- sheet(`<div class="face">${portrait(ch,seed+2)}</div><h2 style="text-align:center">${esc(m.title)}</h2><p style="text-align:center" class="mu">${cname(ch)} · ${nf(m.min)} ′ · ${nf(rewardOf(m))} XP</p>
- <div class="card" style="background:var(--sf2)">💡 <b>${t('hint')}:</b> ${hint(m)}</div>
+ sheet(`<div class="msh"><div class="face">${portrait(ch,seed+2)}</div><h2>${esc(m.title)}</h2><div class="chs"><span class="ch">${esc(cn(m.cat))}</span>${m.kind==='tick'?'':'<span class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'+nf(m.min)+' ′</span>'}<span class="ch xp"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 15.8 6.800 19l1.400-5.900-4.600-4 6-.5z"/></svg>${nf(rewardOf(m))} XP</span></div><p class="wh2">${cname(ch)}</p></div>
  ${m.place&&atHome(m.place)?`<p class="mu" style="text-align:center">📍 ${esc(m.place)}</p>`:m.place?`<a class="ghost" style="text-align:center;color:var(--fg);text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.place)}">📍 ${t('map')}: ${esc(m.place)}</a>`:''}
- ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn" data-a="start" data-v="${m.id}">▶ ${t('start')}</button>`}
+ ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn startb" data-a="start" data-v="${m.id}"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>${t('start')}</button>`}
  <div class="grid"><button class="ghost" data-a="cat" data-v="${m.cat}">${t('cancel')}</button>${holdBtn('del',m.id,t('holdDel'),'ghost danger')}</div>`);
 }
 const elapsed=()=>(S.active.acc||0)+(S.active.start?Math.max(0,Date.now()-S.active.start):0);
