@@ -1160,9 +1160,9 @@ function catSheet(c){
 }
 function missionSheet(id){
  const m=S.missions.find(x=>x.id===id);const ch=who(m);
- sheet(`<div class="msh"><div class="face">${portrait(ch,seed+2)}</div><h2>${esc(m.title)}</h2><div class="ml"><div><i>${icon(iconFor(m.cat))}</i><span>${esc(cn(m.cat))}</span></div>${m.kind==='tick'?'':'<div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></i><span>'+nf(m.min)+' ′</span></div>'}<div><i><svg class="st" viewBox="0 0 24 24"><path d="M12 3l2.400 5.600 6 .5-4.600 4 1.400 5.900L12 15.800 6.800 19l1.400-5.900-4.600-4 6-.5z"/></svg></i><span>${nf(rewardOf(m))} XP</span></div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.8-3.500 3.600-5 7-5s6.200 1.500 7 5"/></svg></i><span>${cname(ch)}</span></div></div></div>
+ sheet(`<div class="face">${portrait(ch,seed+2)}</div><h2 style="text-align:center">${esc(m.title)}</h2><p style="text-align:center" class="mu">${cname(ch)}${m.kind==='tick'?'':' · '+nf(m.min)+' ′'} · ${nf(rewardOf(m))} XP</p>
  ${m.place&&atHome(m.place)?`<p class="mu" style="text-align:center">📍 ${esc(m.place)}</p>`:m.place?`<a class="ghost" style="text-align:center;color:var(--fg);text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.place)}">📍 ${t('map')}: ${esc(m.place)}</a>`:''}
- ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn startb" data-a="start" data-v="${m.id}"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>${t('start')}</button>`}
+ ${doneToday(m)?donePane(m):m.kind==='tick'?`<button class="btn" data-a="tick" data-v="${m.id}">✓ ${t('tickBtn')}</button>`:`<button class="btn" data-a="start" data-v="${m.id}">▶ ${t('start')}</button>`}
  <div class="grid"><button class="ghost" data-a="cat" data-v="${m.cat}">${t('cancel')}</button>${holdBtn('del',m.id,t('holdDel'),'ghost danger')}</div>`);
 }
 const elapsed=()=>(S.active.acc||0)+(S.active.start?Math.max(0,Date.now()-S.active.start):0);
@@ -1745,7 +1745,7 @@ function daily(cat,N=14){
 }
 /* one subject per topic: "test physics", "read physics" and "Solve 20 physics problems" all become "physics" */
 const SJ_STOP=new Set(('خواندن خوندن بخون بخوان مطالعه مرور حل تست تستی تشریحی تمرین تمرینات کار کردن درس درسنامه کلاس جلسه سوال سوالات مسئله مسائل مساله آزمون امتحان جزوه ویدیو فیلم کتاب فصل آموزش یادگیری نوشتن یاد گرفتن دوره و از با برای رو را یه ساعت دقیقه صفحه بخش مبحث '+
- 'read reading study studying solve solving test tests testing practice practicing practise exercise exercises problem problems question questions review revising revise homework learn learning watch watching lesson lessons class course chapter chapters book books notes note quiz exam exams page pages hour hours min mins minute minutes session work do doing new').split(' '));
+ 'read reading study studying solve solving test tests testing practice practicing practise exercise exercises problem problems question questions review revising revise homework learn learning watch watching lesson lessons class course chapter chapters book books notes note quiz exam exams km kg cm lb reps rep sets set times کیلومتر کیلو متر بار تکرار ست دور لیتر page pages hour hours min mins minute minutes session work do doing new').split(' '));
 const SJ_FW=new Set('the a an of and for to on in my with some more و از با برای رو را یه'.split(' '));
 const subjNorm=w=>w.replace(/[يٱ]/g,'ی').replace(/ك/g,'ک').replace(/ۀ/g,'ه').replace(/[\u064B-\u0652\u0640]/g,'');
 function subjOf(title){
@@ -1759,10 +1759,21 @@ function subjOf(title){
 /* every subject of a category: what was practised, what the user added as missions or plan items, then a few suggestions so the radar always has real axes */
 function axesOf(o){
  const ax=[...o.list.map(s=>({t:s.t,v:s.min}))],seen=new Set(o.list.map(s=>s.k));
- const add=title=>{const j=subjOf(title);if(j.k&&!seen.has(j.k)){seen.add(j.k);ax.push({t:j.t,v:0})}};
+ const add=title=>{const j=subjOf(title);if(!j.k)return;const ts=subjToks(j.k);if([...seen].some(k=>subjSub(subjToks(k),ts)||subjSub(ts,subjToks(k))))return;seen.add(j.k);ax.push({t:j.t,v:0})};
  S.missions.filter(m=>m.cat===o.c.id).forEach(m=>add(m.title));(S.plan||[]).filter(x=>x.cat===o.c.id).forEach(x=>add(x.title));
  try{for(let i=0;ax.length<3&&i<(SUG[o.c.id]||[]).length;i++)add(sugT(o.c.id,i))}catch(e){}
  return ax.slice(0,7);
+}
+const subjToks=k=>new Set(k.split(' '));
+/* "Run km" and "Run in the park" belong to "Run": a subject whose words contain a shorter subject's words is merged into it */
+function subjSub(a,b){for(const x of a)if(!b.has(x))return false;return a.size>0}
+function mergeSubs(list){
+ const out=[];
+ [...list].sort((a,b)=>a.k.split(' ').length-b.k.split(' ').length||b.min-a.min).forEach(s=>{
+  const ts=subjToks(s.k),host=out.find(h=>subjSub(subjToks(h.k),ts));
+  if(host){host.min+=s.min;host.xp+=s.xp;host.r14+=s.r14;host.p14+=s.p14}else out.push({...s});
+ });
+ return out.sort((a,b)=>b.min-a.min);
 }
 function sdData(){
  const t0=now(),r=S.cats.map(c=>({c,min:0,xp:0,r14:0,p14:0,subs:{}}));
@@ -1771,7 +1782,7 @@ function sdData(){
   o.min+=l.min;o.xp+=l.xp||0;if(age<=14)o.r14+=l.min;else o.p14+=l.min;
   const sj=subjOf(l.t),k=sj.k;if(k){const s=o.subs[k]||(o.subs[k]={k,t:sj.t,min:0,xp:0,r14:0,p14:0});s.min+=l.min;s.xp+=l.xp||0;if(age<=14)s.r14+=l.min;else s.p14+=l.min}
  }
- r.forEach(o=>{o.list=Object.values(o.subs).sort((a,b)=>b.min-a.min)});
+ r.forEach(o=>{o.list=mergeSubs(Object.values(o.subs))});
  return r;
 }
 function sdCard(){
@@ -1783,7 +1794,7 @@ function previewVals(o){
  return vals;
 }
 const cseg=()=>`<div class="cseg" data-m="${sdm}" role="tablist">${['radar','line'].map(k=>`<button role="tab" aria-selected="${sdm===k}" class="${sdm===k?'sel':''}" data-a="sdchart" data-v="${k}">${t(k==='radar'?'chRadar':'chLine')}</button>`).join('')}<i></i></div>`;
-const chartBox=(radarSvg,lineSvg)=>`<div class="cv" data-m="${sdm}"><div class="pn p-radar">${radarSvg}</div><div class="pn p-line">${lineSvg}</div></div>`;
+const chartBox=(radarSvg,lineSvg)=>`<div class="cv" data-m="${radarSvg?sdm:'line'}"><div class="pn p-radar">${radarSvg}</div><div class="pn p-line">${lineSvg}</div></div>`;
 const fz=s=>{const n=[...String(s)].length;return n>24?' fz2':n>14?' fz1':''};
 const fact=(l,v)=>`<div class="fr"><span>${l}</span><b class="${fz(v).trim()}">${esc(v)}</b></div>`;
 /* minutes per weekday over the last 30 days: the radar fallback when there are fewer than 3 axes */
@@ -1792,7 +1803,7 @@ function byWeekday(cat){
  for(const l of S.log){if(cat&&l.cat!==cat)continue;if((t0-l.ts)/DAY>30)continue;v[new Date(l.ts).getDay()]+=l.min}
  const mx=Math.max(1,...v),o=wdOrder();return radar(o.map(d=>v[d]/mx),o.map(d=>wdName(d)));
 }
-const chHead=(title,sub)=>`<div class="chh"><div class="col" style="gap:2px;min-width:0"><b class="${fz(title).trim()}">${title}</b><span class="mu">${sub}</span></div>${cseg()}</div>`;
+const chHead=(title,sub,noR)=>`<div class="chh"><div class="col" style="gap:2px;min-width:0"><b class="${fz(title).trim()}">${title}</b><span class="mu">${sub}</span></div>${noR?'':cseg()}</div>`;
 function sdView(){
  if(sdv.m)return hmView();
  const data=sdData(),back=`<button class="roundb" data-a="sdback" aria-label="${t('cancel')}"><svg viewBox="0 0 24 24"><path d="${isRtl()?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg></button>`;
@@ -1800,21 +1811,21 @@ function sdView(){
   const tot=data.reduce((a,x)=>a+x.min,0),top=[...data].sort((a,b)=>b.min-a.min)[0],mx=Math.max(1,...data.map(x=>x.min));
   const head=`<div class="row sdh">${back}<h2>${t('sdTitle')}</h2></div>`;
   if(!tot)return head+`<div class="card mu sdnone">${t('sdNoData')}</div>`;
-  const rs=data.length>=3?radar(data.map(x=>x.min/mx),data.map(x=>cn(x.c.id))):byWeekday(null);
-  return head+`<div class="card col sdc">${chHead(t('sdSkills'),t('sdLast30'))}${chartBox(rs,lineChart(daily(null),'a'))}<div class="sumb"><b>${t('sdSpent')}</b><span class="${fz(cn(top.c.id)).trim()}">${esc(cn(top.c.id))} <i>·</i> ${fmtH(top.min)}</span></div></div>
+  const rs=data.length>=3?radar(data.map(x=>x.min/mx),data.map(x=>cn(x.c.id))):null;
+  return head+`<div class="card col sdc">${chHead(t('sdSkills'),t('sdLast30'),data.length<3)}${chartBox(rs,lineChart(daily(null),'a'))}<div class="sumb"><b>${t('sdSpent')}</b><span class="${fz(cn(top.c.id)).trim()}">${esc(cn(top.c.id))} <i>·</i> ${fmtH(top.min)}</span></div></div>
   <div class="sdgrid">${data.map(o=>`<button class="sdr" data-a="sdcat" data-v="${o.c.id}" aria-label="${esc(cn(o.c.id))}"><span class="a">${radar(previewVals(o),null,{size:120})}</span><span class="b">${radar(previewVals(o),null,{size:120})}</span><span class="lb">${icon(iconFor(o.c.id))}<b class="${fz(cn(o.c.id)).trim()}">${esc(cn(o.c.id))}</b><span class="mu">${o.min?fmtH(o.min):'–'}</span></span></button>`).join('')}</div>`;
  }
  const o=data.find(x=>x.c.id===sdv.c);if(!o){sdv={c:null};return sdView()}
  const head=`<div class="row sdh">${back}<h2 class="${fz(cn(o.c.id)).trim()}">${esc(cn(o.c.id))}</h2></div>`;
  if(!o.min)return head+`<div class="card mu sdnone">${t('sdNoData')}</div>`;
  const subs=o.list,mx=Math.max(1,...subs.map(s=>s.min));
- const ax=axesOf(o),rs=ax.length>=3?radar(ax.map(a=>a.v/mx),ax.map(a=>a.t)):byWeekday(o.c.id);
+ const ax=axesOf(o),rs=ax.length>=3?radar(ax.map(a=>a.v/mx),ax.map(a=>a.t)):null;
  let facts='';
  if(subs.length){
   const byT=[...subs].sort((a,b)=>b.min-a.min),byX=[...subs].sort((a,b)=>b.xp-a.xp);
   facts=fact(t('sdTimeMost'),byT[0].t)+fact(t('sdProgMost'),byX[0].t)+(subs.length>1?fact(t('sdTimeLeast'),byT[byT.length-1].t)+fact(t('sdProgLeast'),byX[byX.length-1].t):'');
  }
- return head+`<div class="card col sdc">${chHead(t('sdBy',{c:esc(cn(o.c.id))}),t('sdLast30')+' · '+fmtH(o.min))}${chartBox(rs,lineChart(daily(o.c.id),'b'))}${facts?`<div class="facts">${facts}</div>`:`<div class="sumb"><b>${t('sdSpent')}</b><span>${fmtH(o.min)}</span></div>`}</div>
+ return head+`<div class="card col sdc">${chHead(t('sdBy',{c:esc(cn(o.c.id))}),t('sdLast30')+' · '+fmtH(o.min),!rs)}${chartBox(rs,lineChart(daily(o.c.id),'b'))}${facts?`<div class="facts">${facts}</div>`:`<div class="sumb"><b>${t('sdSpent')}</b><span>${fmtH(o.min)}</span></div>`}</div>
  ${subs.length?`<div class="card col sdl">${subs.map(s=>`<div><div class="row sb"><span class="wr${fz(s.t)}">${esc(s.t)}</span><span class="nw">${fmtH(s.min)} ${delta(s.r14,s.p14)}</span></div><div class="bar"><i style="width:${s.min/mx*100}%"></i></div></div>`).join('')}</div>`:''}`;
 }
 
