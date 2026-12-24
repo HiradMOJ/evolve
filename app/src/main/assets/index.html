@@ -582,7 +582,7 @@ label.agree input{margin-top:3px;flex:none}
 .cv{display:grid;width:100%;max-width:340px;margin-inline:auto;aspect-ratio:300/272}
 .cv>.pn{grid-area:1/1;display:grid;place-items:center;transition:opacity .38s var(--ease),transform .5s var(--ease),filter .38s var(--ease),visibility 0s}
 .cv>.pn svg{width:100%;height:100%;display:block}
-.cv[data-m=radar]>.p-line,.cv[data-m=line]>.p-radar{opacity:0;transform:scale(.93);filter:blur(5px);visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease),filter .3s var(--ease),visibility 0s .4s}
+.cv[data-m=radar]>.p-line,.cv[data-m=line]>.p-radar{opacity:0;transform:scale(.93);visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease),visibility 0s .4s}
 .rd{direction:ltr;overflow:visible}
 .rd text{fill:var(--mu);font:600 10.5px var(--f,inherit)}
 .cv[data-m=radar] .rv{animation:rdin .75s var(--ease) both}
@@ -645,7 +645,7 @@ button.hc.l0{background:transparent}
 .addok svg path{stroke-dasharray:20;stroke-dashoffset:20;animation:chkd .5s .25s var(--ease) forwards}
 @keyframes chkd{to{stroke-dashoffset:0}}
 @keyframes chipk{0%{opacity:0;transform:translateY(-26px) scale(.9)}12%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px) scale(.97)}}
-.ms.pop,.pr.pop{animation:addpop .8s var(--spring,cubic-bezier(.34,1.4,.5,1)) both,addglow 1.6s .1s ease-out}
+.ms.pop,.pr.pop{animation:addpop .8s var(--spring,cubic-bezier(.34,1.4,.5,1)) both}
 @keyframes addpop{0%{opacity:0;transform:scale(.6) translateY(26px)}100%{opacity:1;transform:none}}
 @keyframes addglow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--vi) 75%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
 .lv{padding-block:10px}.lv .emblem{width:50px;height:50px}.lv .grow b{font-size:17px!important}.lv .bar{height:9px;margin-top:6px}
@@ -659,7 +659,7 @@ button.hc.l0{background:transparent}
 .fin .fl-lk{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .fin:not(:disabled) .fl-lk{display:none}
 .fin:disabled{cursor:default}
-.fin.ready{color:#fff;border-color:transparent;background:linear-gradient(135deg,#5b6ec2,#7d70c4);box-shadow:0 10px 30px #7d70c455,inset 0 1px 0 #ffffff33;animation:finr 2.4s ease-in-out infinite}
+.fin.ready{color:#fff;border-color:transparent;background:linear-gradient(135deg,#5b6ec2,#7d70c4);box-shadow:0 10px 30px #7d70c455,inset 0 1px 0 #ffffff33;animation:breathe 2.4s ease-in-out infinite}
 .fin.ready .ff{opacity:0}
 .fin:active:not(:disabled){transform:scale(.98)}
 @keyframes finr{50%{box-shadow:0 12px 38px #7d70c488,inset 0 1px 0 #ffffff33}}
@@ -728,6 +728,9 @@ button[data-a=tab][data-v=inbox].card .ava{width:50px!important;height:50px!impo
 :root[dir=rtl] .seg2.sl{--d:-1}
 .seg2.sl button.sel{background:none;box-shadow:none}
 .seg2.sl button{transition:color .3s}
+
+.pv,.sheet,.ov,#nav{backface-visibility:hidden}.pv{will-change:transform,opacity}.sheet{will-change:transform}.ms,.pr,.cat,.card{contain:layout style}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
 
@@ -1611,7 +1614,7 @@ function setMview(v){
  [...seg.querySelectorAll('button')].forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on)});
  const swap=()=>{pv.innerHTML=v==='plan'?planView():catsView();pv.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'})};
  if(!pv.animate){swap();return}
- pv.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dir*28}px)`}],{duration:140,easing:'ease-in',fill:'forwards'}).finished.then(()=>{swap()}).catch(swap);
+ const o=pv.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dir*28}px)`}],{duration:140,easing:'ease-in',fill:'forwards'});o.finished.then(()=>{o.cancel();swap()}).catch(()=>{try{o.cancel()}catch(e){}swap()});
 }
 function planState(p,wd){
  if(wd!==new Date().getDay())return 'plain';
